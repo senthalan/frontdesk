@@ -11,6 +11,31 @@ import { SidePanel } from "./SidePanel";
 const SHOWN = 50;
 const PRS_SHOWN = 30;
 
+type SortKey = "login" | "open" | "merged" | "lastActive";
+type Sort = { key: SortKey; desc: boolean };
+
+const COLUMNS: { key: SortKey; label: string; align: "left" | "right"; width: string; firstDesc: boolean }[] = [
+  { key: "login", label: "Person", align: "left", width: "", firstDesc: false },
+  { key: "open", label: "Open PRs", align: "right", width: "w-28", firstDesc: true },
+  { key: "merged", label: "Merged", align: "right", width: "w-28", firstDesc: true },
+  { key: "lastActive", label: "Last active", align: "left", width: "w-36", firstDesc: true },
+];
+
+const VALUE: Record<Exclude<SortKey, "login">, (p: Person) => number> = {
+  open: (p) => p.open,
+  merged: (p) => p.merged,
+  lastActive: (p) => p.lastActiveAt ?? 0,
+};
+
+function sortPeople(people: Person[], { key, desc }: Sort): Person[] {
+  const byLogin = (a: Person, b: Person) => a.login.localeCompare(b.login, undefined, { sensitivity: "base" });
+  const cmp =
+    key === "login"
+      ? byLogin
+      : (a: Person, b: Person) => VALUE[key](a) - VALUE[key](b) || (desc ? -1 : 1) * byLogin(a, b);
+  return people.slice().sort((a, b) => (desc ? -cmp(a, b) : cmp(a, b)));
+}
+
 export const day = (sec: number) => new Date(sec * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
 // Everyone, by group, laid out like the queue. A row opens the person's
@@ -27,9 +52,17 @@ export function People({
   onOpen: (login: string) => void;
 }) {
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState<Sort>({ key: "merged", desc: true });
   const { changes } = useGroupChanges();
   const text = search.trim().toLowerCase();
-  const matching = text ? people.filter((p) => p.login.toLowerCase().includes(text)) : people;
+  const matching = useMemo(
+    () => sortPeople(text ? people.filter((p) => p.login.toLowerCase().includes(text)) : people, sort),
+    [people, text, sort],
+  );
+  // A new column starts in its natural order (counts and dates biggest first);
+  // the same column again flips it.
+  const onSort = (key: SortKey) =>
+    setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: COLUMNS.find((c) => c.key === key)!.firstDesc }));
   const keys = group === "all" ? [COMMUNITY, ...config.groups.map((g) => g.key)] : [group];
 
   return (
@@ -54,6 +87,8 @@ export function People({
           people={matching.filter((p) => p.group === k)}
           config={config}
           changes={changes}
+          sort={sort}
+          onSort={onSort}
           onOpen={onOpen}
         />
       ))}
@@ -67,6 +102,8 @@ function PeopleSection({
   people,
   config,
   changes,
+  sort,
+  onSort,
   onOpen,
 }: {
   title: string;
@@ -74,6 +111,8 @@ function PeopleSection({
   people: Person[];
   config: PrDeskConfig;
   changes: Record<string, string>;
+  sort: Sort;
+  onSort: (key: SortKey) => void;
   onOpen: (login: string) => void;
 }) {
   const [showAll, setShowAll] = useState(false);
@@ -92,11 +131,26 @@ function PeopleSection({
           <table className="w-full text-sm min-w-[600px]">
             <thead className="text-muted text-xs border-b border-border">
               <tr>
-                <th className="text-left font-normal px-3 py-2">Person</th>
-                <th className="text-right font-normal px-3 py-2 w-24">Open PRs</th>
-                <th className="text-right font-normal px-3 py-2 w-24">Merged</th>
-                <th className="text-left font-normal px-3 py-2 w-32">Last active</th>
-                <th className="text-left font-normal px-3 py-2 w-36">Change</th>
+                {COLUMNS.map((c) => {
+                  const active = sort.key === c.key;
+                  return (
+                    <th
+                      key={c.key}
+                      aria-sort={active ? (sort.desc ? "descending" : "ascending") : "none"}
+                      className={`font-normal px-3 py-2 ${c.width} ${c.align === "right" ? "text-right" : "text-left"}`}
+                    >
+                      <button
+                        onClick={() => onSort(c.key)}
+                        className={`inline-flex items-center gap-1 hover:text-fg ${active ? "text-fg" : ""}`}
+                      >
+                        {c.label}
+                        <span aria-hidden="true" className={active ? "" : "opacity-0"}>
+                          {active && !sort.desc ? "↑" : "↓"}
+                        </span>
+                      </button>
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
@@ -112,14 +166,16 @@ function PeopleSection({
                     <span className="flex items-center gap-2">
                       <Avatar login={p.login} size={20} />
                       <span className="font-mono">@{p.login}</span>
+                      {changes[p.login] && (
+                        <Pill tone="info" title="Pending group change, not requested yet">
+                          → {groupLabel(config, changes[p.login])}
+                        </Pill>
+                      )}
                     </span>
                   </td>
                   <td className="px-3 py-2.5 text-right font-mono text-xs">{p.open || <span className="text-muted">0</span>}</td>
                   <td className="px-3 py-2.5 text-right font-mono text-xs">{p.merged || <span className="text-muted">0</span>}</td>
                   <td className="px-3 py-2.5 text-xs text-muted">{p.lastActiveAt ? day(p.lastActiveAt) : "—"}</td>
-                  <td className="px-3 py-2.5 text-xs">
-                    {changes[p.login] ? <Pill tone="info">→ {groupLabel(config, changes[p.login])}</Pill> : null}
-                  </td>
                 </tr>
               ))}
             </tbody>

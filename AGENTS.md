@@ -210,7 +210,9 @@ Definitions that matter:
   merged PR in `MergedDrawer`. Follows the group tab and repo filter.
 - **People**: everyone from `listPeople` (open-PR authors, merged-PR
   authors, config members; bots left out), in queue-style sections by group;
-  the group tabs count people here. A row opens `PersonDrawer` (group, counts,
+  the group tabs count people here. Column headers sort (one sort for all
+  sections; default merged, most first); a queued change shows as a tag by
+  the login. A row opens `PersonDrawer` (group, counts,
   medians, open PRs → PR drawer, merged PRs → merged drawer).
 - The header switches views (Open PRs / Trends / People); the first-response
   tile also opens Trends. There used to be a Board (kanban) view; it was
