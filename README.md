@@ -40,10 +40,12 @@ On top of that:
 - **Trends** over your whole merged history: merged PRs per month, median
   time to first response per month, and per-group figures (first response
   median and p90, share answered within target, time to merge) for the last
-  90 days, 6 months, 12 months or all time (the **Trends** button at the top,
-  or the first-response tile). Click a month in either chart to
-  list the PRs merged that month, with who merged them, time to first
-  response and time to merge.
+  90 days, 6 months, 12 months or all time (**Trends** at the top, or the
+  first-response tile). Click a month in either chart to list the PRs merged
+  that month; click one of those for its details in a side panel.
+- **People**: everyone who has opened a PR or is listed in the config, by
+  group, with open and merged counts. A person's side panel lists their PRs
+  and lets you change their group (see [Groups from the page](#groups-from-the-page)).
 
 ### What each view covers
 
@@ -51,6 +53,7 @@ On top of that:
 | --- | --- |
 | **Queue** | Every open PR (drafts behind a toggle). No merged PRs. |
 | **Trends** | Every merged PR since the repo's first one, by month and group. |
+| **People** | Everyone with a PR or a config entry, by group. |
 
 Bot PRs (Dependabot, Copilot, your `bots` list, …) are left out everywhere,
 so counts are a little lower than GitHub's.
@@ -68,7 +71,7 @@ so counts are a little lower than GitHub's.
    a commit. After that it runs on a 20-minute schedule on its own.
 5. **Optional: group requests.** Settings → Actions → General → Workflow
    permissions → tick **Allow GitHub Actions to create and approve pull
-   requests**, so group requests from the drawer and Trends can open config PRs
+   requests**, so group changes made on the page can open config PRs
    (see below).
 
 Your desk is then at `https://<owner>.github.io/<repo>/`.
@@ -114,18 +117,21 @@ An author's group comes only from these lists: listed in a group's `members`
 → that group; otherwise → Community. Nothing is inferred from GitHub
 profiles.
 
-To put people in groups without editing JSON: the PR drawer has a group picker
-for an author who isn't listed, and **Trends** (All or Community tab) lists
-everyone with merged PRs in the period who isn't in a group. Click a person to
-open them in a side panel (their merged PRs and response times) and pick a
-group; picks collect in a bar under the list. **Request on GitHub** opens a prefilled issue with one
-``- add `login` to **Group** [key]`` line per person (up to 50). When it's
-submitted, the **Group request** workflow edits `pr-desk.config.json`, opens
-one pull request that closes the issue, and comments the link; a maintainer
-still reviews and merges it. People already in that group, or unknown groups,
-are noted and skipped. Pick several people in one request rather than sending
-many: separate PRs that all append to the same list conflict with each other.
-This needs Issues enabled and the Actions setting in step 5.
+### Groups from the page
+
+Every side panel (open PR, merged PR in Trends, person in People) has the same
+**Group** line: the current group and **Move to [group] · Add to changes**.
+Changes from anywhere collect in a bar at the bottom of the page, and
+**Request on GitHub** sends them as one prefilled issue, with one
+``- add `login` to **Group** [key]`` line per person (up to 50; `community`
+means "in no group"). **or request now** sends just that one person. When the
+issue is submitted, the **Group request** workflow edits
+`pr-desk.config.json`, opens one pull request that closes the issue, and
+comments the link; a maintainer still reviews and merges it. People already in
+that group, or unknown groups, are noted and skipped. Batch changes into one
+request rather than sending many: separate PRs that all edit the same list
+conflict with each other. This needs Issues enabled and the Actions setting in
+step 5.
 
 Run `npm run check-config` to validate the file without calling GitHub; the
 workflow runs the same check before every sync.

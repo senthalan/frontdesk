@@ -1,8 +1,9 @@
 name: Group request
 
-# The PR drawer and the Trends "not in any group" list open a prefilled issue
-# (the page is static and has no token). This turns that issue into a PR that
-# edits pr-desk.config.json; a maintainer still reviews and merges it.
+# Group changes made on the page (any side panel's Group line) go out as a
+# prefilled issue (the page is static and has no token). This turns that issue
+# into a PR that edits pr-desk.config.json; a maintainer still reviews and
+# merges it.
 #
 # Needs Settings → Actions → General → Workflow permissions → "Allow GitHub
 # Actions to create and approve pull requests". Without it the PR step fails

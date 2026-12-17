@@ -2,10 +2,11 @@
 // config.ts so the browser bundle never pulls in zod.
 export const RESERVED_GROUP = "community";
 
-// Group requests: the drawer and Trends open a prefilled GitHub issue (the
-// page has no token, so it can't open a PR); the group-request workflow reads
-// it back and opens the config PR. Each person is one body line
-// "- add `login` to **Label** [key]"; a single-person title carries the same
+// Group requests: every drawer's group picker queues changes, and the changes
+// bar opens one prefilled GitHub issue for them (the page has no token, so it
+// can't open a PR); the group-request workflow reads it back and opens the
+// config PR. Each person is one body line "- add `login` to **Label** [key]";
+// key "community" means "in no group". A single-person title carries the same
 // thing, in case the body was cleared. Logins have no "@" so GitHub doesn't
 // ping contributors about our bookkeeping.
 export const GROUP_REQUEST_PREFIX = "pr-desk: add ";
@@ -29,7 +30,7 @@ export function groupRequestTitle(people: Labeled[]): string {
 
 export function groupRequestBody(people: Labeled[]): string {
   return (
-    `Put ${people.length === 1 ? "this author" : "these authors"} in a PR desk group:\n\n` +
+    `Change the PR desk group for ${people.length === 1 ? "this person" : "these people"}:\n\n` +
     people.map((p) => `- add \`${p.login}\` to **${p.label}** [${p.key}]`).join("\n") +
     "\n\nSubmitting this issue runs a workflow that opens a pull request editing `pr-desk.config.json`; " +
     "a maintainer reviews and merges it. Keep the `- add` lines as they are: the workflow reads them."

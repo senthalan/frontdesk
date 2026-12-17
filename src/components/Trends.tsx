@@ -1,18 +1,17 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import type { PrDeskConfig } from "../lib/config";
-import { COMMUNITY, groupLabel } from "../lib/derive";
+import { groupLabel } from "../lib/derive";
 import {
   PERIODS,
   computeTrends,
   groupKeys,
   mergedInMonth,
-  unlistedAuthors,
+  type MonthPr,
   type Period,
   type Trends as TrendsData,
 } from "../lib/trends";
 import type { HistoryFile } from "../lib/snapshot";
 import { Avatar, formatHours } from "./Parts";
-import { UnlistedPeople } from "./Unlisted";
 
 // Color follows the group, never its rank: community is slot 1, then groups
 // in config order. Past eight, groups share a neutral.
@@ -299,7 +298,7 @@ export function Trends({
   group,
   repo,
   now,
-  host,
+  onOpenPr,
 }: {
   history: HistoryFile | null;
   error: string | null;
@@ -307,7 +306,7 @@ export function Trends({
   group: string;
   repo: string | null;
   now: number;
-  host: string | null;
+  onOpenPr: (pr: MonthPr) => void;
 }) {
   const [period, setPeriod] = useState<Period>("12m");
   const [showTable, setShowTable] = useState(false);
@@ -323,12 +322,6 @@ export function Trends({
     if (month) listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [month]);
   const data = useMemo(() => (history ? computeTrends(history, config, now, period, repo) : null), [history, config, now, period, repo]);
-  // `now` ticks every minute; the period cut-off doesn't need to.
-  const today = Math.floor(now / 86_400_000);
-  const unlisted = useMemo(
-    () => (history ? unlistedAuthors(history, config, today * 86_400_000, period, repo) : []),
-    [history, config, today, period, repo],
-  );
 
   const all = groupKeys(config).map((k) => ({ key: k, label: groupLabel(config, k), color: seriesColor(config, k) }));
   const series = group === ALL ? all : all.filter((s) => s.key === group);
@@ -378,7 +371,7 @@ export function Trends({
           <h2 className="text-sm font-semibold">Merged pull requests per month</h2>
           <Legend series={series} />
         </div>
-        <p className="text-xs text-muted mb-2">Click a month to list the PRs merged in it.</p>
+        <p className="text-xs text-muted mb-2">Click a month to list the PRs merged in it; click a PR for details and its author&apos;s group.</p>
         {data.months.length ? (
           <MergedChart data={data} series={series} selected={month} onSelect={selectMonth} />
         ) : (
@@ -428,14 +421,20 @@ export function Trends({
                 </thead>
                 <tbody>
                   {monthPrs.map((p) => (
-                    <tr key={`${p.repo}#${p.number}`} className="border-b border-border last:border-b-0 align-top">
+                    <tr
+                      key={`${p.repo}#${p.number}`}
+                      tabIndex={0}
+                      onClick={() => onOpenPr(p)}
+                      onKeyDown={(e) => e.key === "Enter" && onOpenPr(p)}
+                      className="border-b border-border last:border-b-0 align-top hover:bg-bg/60 cursor-pointer focus:outline-none focus-visible:bg-bg/60"
+                    >
                       <td className="px-3 py-2 min-w-0">
-                        <a href={p.url} target="_blank" rel="noreferrer" className="hover:underline block truncate max-w-[480px]" title={p.title}>
+                        <div className="truncate max-w-[480px]" title={p.title}>
                           <span className="text-muted font-mono text-xs mr-1.5">
                             {config.repos.length > 1 ? p.repo.split("/")[1] : ""}#{p.number}
                           </span>
                           {p.title}
-                        </a>
+                        </div>
                       </td>
                       <td className="px-3 py-2 text-xs">
                         <span className="flex items-center gap-1.5">
@@ -492,17 +491,6 @@ export function Trends({
             </tbody>
           </table>
         </section>
-      )}
-
-      {host && config.groups.length > 0 && (group === ALL || group === COMMUNITY) && unlisted.length > 0 && (
-        <UnlistedPeople
-          authors={unlisted}
-          history={history}
-          config={config}
-          host={host}
-          repo={repo}
-          period={PERIODS.find((p) => p.key === period)!.label}
-        />
       )}
 
       <div>

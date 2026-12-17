@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { groupRequestUrl } from "../lib/constants";
 import { STAGE_HINTS, type DerivedPr } from "../lib/derive";
+import { GroupField } from "./Groups";
 import {
   Avatar,
   AvatarStack,
@@ -13,22 +12,13 @@ import {
 } from "./Parts";
 import { SidePanel } from "./SidePanel";
 
-const GROUP_SOURCE_LABEL = {
-  member: "listed in config",
-  default: "not in any group",
-} as const;
-
 export function Drawer({
   pr,
-  groupLabel,
-  host,
-  groups,
+  onOpenPerson,
   onClose,
 }: {
   pr: DerivedPr;
-  groupLabel: string;
-  host: string | null;
-  groups: { key: string; label: string }[];
+  onOpenPerson: (login: string) => void;
   onClose: () => void;
 }) {
   const events = pr.timeline.slice().reverse();
@@ -79,18 +69,15 @@ export function Drawer({
             )}
         </>
         <dt className="text-muted">Author</dt>
-        <dd className="flex items-center gap-1.5">
-          <Avatar login={pr.author} />
-          <a href={`https://github.com/${pr.author}`} target="_blank" rel="noreferrer" className="font-mono hover:underline">
-            @{pr.author}
-          </a>
+        <dd>
+          <button onClick={() => onOpenPerson(pr.author)} className="flex items-center gap-1.5 hover:underline" title={`Show @${pr.author}`}>
+            <Avatar login={pr.author} />
+            <span className="font-mono">@{pr.author}</span>
+          </button>
         </dd>
         <dt className="text-muted">Group</dt>
         <dd>
-          {groupLabel} <span className="text-xs text-muted">({GROUP_SOURCE_LABEL[pr.groupSource]})</span>
-          {host && pr.groupSource !== "member" && groups.length > 0 && (
-            <GroupRequest login={pr.author} host={host} groups={groups} />
-          )}
+          <GroupField login={pr.author} group={pr.group} source={pr.groupSource} />
         </dd>
           <>
             <dt className="text-muted">Approved by</dt>
@@ -150,35 +137,5 @@ export function Drawer({
         Open on GitHub ↗
       </a>
     </SidePanel>
-  );
-}
-
-// The page can't open a PR (no server, no token), so this opens GitHub's
-// new-issue form prefilled; the group-request workflow turns the issue into a
-// PR against pr-desk.config.json. Trends has the same for many people at once.
-function GroupRequest({ login, host, groups }: { login: string; host: string; groups: { key: string; label: string }[] }) {
-  const [key, setKey] = useState(groups[0].key);
-  const label = groups.find((g) => g.key === key)?.label ?? key;
-  const href = groupRequestUrl(host, [{ login, key, label }]);
-  return (
-    <div className="mt-1.5 text-xs text-muted">
-      <span>Wrong? Add @{login} to </span>
-      <select
-        value={key}
-        onChange={(e) => setKey(e.target.value)}
-        aria-label={`Group for @${login}`}
-        className="bg-panel border border-border rounded px-1 py-0.5 text-fg"
-      >
-        {groups.map((g) => (
-          <option key={g.key} value={g.key}>
-            {g.label}
-          </option>
-        ))}
-      </select>{" "}
-      <a href={href} target="_blank" rel="noreferrer" className="underline hover:text-fg">
-        Request on GitHub
-      </a>
-      <p className="mt-0.5">Opens a prefilled issue; a workflow turns it into a config PR.</p>
-    </div>
   );
 }

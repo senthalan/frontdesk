@@ -51,10 +51,12 @@ src/
   lib/snapshot.ts            types for the three JSON files, with version constants
   lib/derive.ts              pure: stage / turn / wait time / groups / business days
   lib/trends.ts              pure: monthly and per-group stats from history.json
+  lib/people.ts              pure: everyone (open + merged authors, config members) with their group
   lib/bots.ts                bot detection (built-in list + config `bots`)
   App.tsx                    page shell, data loading, filters, URL state
-  components/                Queue, Drawer (PR), Trends, Unlisted (people not in a group + person
-                             panel), SidePanel (shared drawer shell), Parts (pills, chips, avatars)
+  components/                Queue, Trends, People (page + PersonDrawer), Drawer (open PR),
+                             MergedDrawer, SidePanel (shared drawer shell), Groups (GroupField,
+                             changes bar and their context), Parts (pills, chips, avatars)
 .github/workflows/pr-desk.yml  schedule → sync → build → deploy (+ keepalive)
 .github/workflows/pr-desk-group-request.yml  group-request issue → config PR
 ```
@@ -177,20 +179,22 @@ Definitions that matter:
 - Changing groups re-classifies history too (Trends uses today's config).
 - **Group requests.** The page can't open a PR (no server, no token), and
   GitHub can't prefill an edit to an existing file by URL, only a new issue.
-  So the drawer (one unlisted author) and Trends' *Not in any group* panel
-  (many) open `issues/new` built by `groupRequestUrl` (`lib/constants.ts`):
+  So every side panel has the same `GroupField` (`components/Groups.tsx`),
+  which queues changes in a page-wide context; the changes bar (or a
+  field's "request now") opens `issues/new` built by `groupRequestUrl`
+  (`lib/constants.ts`):
   one ``- add `login` to **Label** [key]`` body line per person, at most
   `GROUP_REQUEST_MAX` (50, for URL length); a one-person title carries the
   same, as a fallback if the body is cleared. `pr-desk-group-request.yml` runs
   `scripts/group-request.ts`, which parses it with `parseGroupRequest`, edits
   the **raw** config JSON (so defaults aren't written in), moves each login
-  out of any other list, skips already-listed people and unknown groups, and
-  validates. The workflow pushes `pr-desk/group-request-<issue>` and opens a
+  out of any other list (key `community` = only that: no group), skips
+  people already there and unknown groups, and validates. The workflow pushes `pr-desk/group-request-<issue>` and opens a
   PR with `Closes #<issue>`. Issue title and body are untrusted: they only
   reach the job through `env`, never `${{ }}` inside `run:`. Logins are
   written without `@` in titles, commits and PRs so contributors aren't
   pinged about bookkeeping. Separate requests append to the same list and
-  conflict, which is why Trends batches. Needs the repo setting "Allow GitHub
+  conflict, which is why changes are batched. Needs the repo setting "Allow GitHub
   Actions to create and approve pull requests".
 
 ## Views
@@ -201,19 +205,22 @@ Definitions that matter:
   then longest wait.
 - **Trends**: full merged history. Period picker (90 d / 6 m / 12 m / all),
   per-group tiles and table, merged-per-month stacked bars, median
-  first-response-per-month lines, monthly data table, and (All or Community
-  tab) a *Not in any group* list of unlisted authors, styled like the queue.
-  A row opens the person in a side panel (merged PRs, medians, group
-  buttons); picks collect in a sticky bar that sends one request for
-  everyone, so there's one config PR. Clicking a month (or
-  Enter on a focused bar) lists that month's merged PRs. Follows the group tab
-  and repo filter.
-  Reached from the **Trends** button in the header (it flips to "← Open PRs")
-  or the first-response tile. There used to be a Board (kanban) view; it was
+  first-response-per-month lines, monthly data table. Clicking a month (or
+  Enter on a focused bar) lists that month's merged PRs; a row opens the
+  merged PR in `MergedDrawer`. Follows the group tab and repo filter.
+- **People**: everyone from `listPeople` (open-PR authors, merged-PR
+  authors, config members; bots left out), in queue-style sections by group;
+  the group tabs count people here. A row opens `PersonDrawer` (group, counts,
+  medians, open PRs → PR drawer, merged PRs → merged drawer).
+- The header switches views (Open PRs / Trends / People); the first-response
+  tile also opens Trends. There used to be a Board (kanban) view; it was
   dropped, and an old `?view=board` link opens the queue.
-- **Drawer**: stage, turn, wait, conflict times, group (with a group picker
-  that requests a config PR for unlisted authors), approvers / reviewers / commenters /
-  requested, last 60 timeline events.
+- **Side panels**: one at a time (`panel` in `App.tsx`), linked: a PR's author
+  opens the person, a person's PRs open the PR. All share `SidePanel` and the
+  same `GroupField`. The changes bar hides while a panel is open (the field
+  shows the pending change).
+- **Drawer** (open PR): stage, turn, wait, conflict times, group,
+  approvers / reviewers / commenters / requested, last 60 timeline events.
 - Filters live in the URL (`group`, `stage`, `repo`, `reviewer`, `view`), so
   `?reviewer=<login>` is a bookmarkable personal queue. View and reviewer are
   also remembered in localStorage (wrapped in try/catch).
@@ -284,7 +291,7 @@ an error instead of misreading an old file, and the sync discards an old
 - TypeScript strict; plain React (no state library); Tailwind 3 with theme
   tokens defined as CSS variables in `src/index.css` (light and dark via
   `data-theme`).
-- `lib/derive.ts` and `lib/trends.ts` stay pure (no I/O) so both the page and
+- `lib/derive.ts`, `lib/trends.ts` and `lib/people.ts` stay pure (no I/O) so both the page and
   scripts can use them.
 - Comments explain *why* (constraints, GitHub quirks), not what.
 - Licensed Apache-2.0.

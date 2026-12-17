@@ -4,20 +4,32 @@ import {
   STAGE_HINTS,
   STAGE_LABELS,
   STAGE_ORDER,
+  classifyAuthor,
   derivePr,
   groupLabel,
   type DerivedPr,
   type Stage,
 } from "./lib/derive";
 import { HISTORY_VERSION, SNAPSHOT_VERSION, type HistoryFile, type Snapshot } from "./lib/snapshot";
-import { computeTrends } from "./lib/trends";
+import { listPeople } from "./lib/people";
+import { computeTrends, type MonthPr } from "./lib/trends";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { Queue, type QueueSection } from "./components/Queue";
 import { Drawer } from "./components/Drawer";
 import { Trends } from "./components/Trends";
+import { People, PersonDrawer } from "./components/People";
+import { MergedDrawer } from "./components/MergedDrawer";
+import { ChangesBar, GroupChangesProvider } from "./components/Groups";
 import { STAGE_TONE, TONE_CLASSES, formatHours, formatRelative, formatSpan, reviewSide } from "./components/Parts";
 
-type View = "queue" | "trends";
+type View = "queue" | "trends" | "people";
+const VIEWS: { key: View; label: string }[] = [
+  { key: "queue", label: "Open PRs" },
+  { key: "trends", label: "Trends" },
+  { key: "people", label: "People" },
+];
+// One side panel at a time; drawers link to each other (PR → author → their PRs).
+type Panel = { kind: "pr"; id: string } | { kind: "merged"; pr: MonthPr } | { kind: "person"; login: string } | null;
 const ALL = "all";
 const DATA_URL = `${import.meta.env.BASE_URL}data/pr-board.json`;
 const HISTORY_URL = `${import.meta.env.BASE_URL}data/history.json`;
@@ -70,14 +82,14 @@ export function App() {
   const [view, setView] = useState<View>(() => {
     const v = readQuery().get("view") ?? readPref("prdesk.view");
     // "board" was a view until it was dropped; old links fall back to the queue.
-    return v === "trends" ? "trends" : "queue";
+    return v === "trends" || v === "people" ? v : "queue";
   });
   const [history, setHistory] = useState<HistoryFile | null>(null);
   const [historyError, setHistoryError] = useState<string | null>(null);
   const [showDrafts, setShowDrafts] = useState(false);
   const [reviewer, setReviewer] = useState(q0.get("reviewer") ?? readPref("prdesk.reviewer") ?? "");
   const [search, setSearch] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [panel, setPanel] = useState<Panel>(null);
 
   const load = useCallback(async () => {
     try {
@@ -191,7 +203,17 @@ export function App() {
     return m;
   }, [filtered]);
 
+  const people = useMemo(
+    () => (snap ? listPeople(snap.config, history, derived, repo || null) : []),
+    [snap, history, derived, repo],
+  );
+
   const tabCounts = useMemo(() => {
+    if (view === "people") {
+      const c: Record<string, number> = { [ALL]: people.length };
+      for (const p of people) c[p.group] = (c[p.group] ?? 0) + 1;
+      return c;
+    }
     const c: Record<string, number> = { [ALL]: 0 };
     for (const p of derived) {
       if (p.stage === "draft" || (repo && p.repo !== repo)) continue;
@@ -199,7 +221,7 @@ export function App() {
       c[p.group] = (c[p.group] ?? 0) + 1;
     }
     return c;
-  }, [derived, repo]);
+  }, [derived, repo, view, people]);
 
   const kpis = useMemo(() => {
     const active = inScope.filter((p) => p.stage !== "draft");
@@ -247,7 +269,20 @@ export function App() {
     window.scrollTo({ top: 0 });
   };
 
-  const openPr = openId ? derived.find((p) => p.id === openId) ?? null : null;
+  const openPr = panel?.kind === "pr" ? derived.find((p) => p.id === panel.id) ?? null : null;
+  // Someone outside the repo filter isn't in `people`; still show them.
+  const openPerson =
+    panel?.kind === "person" && snap
+      ? people.find((p) => p.login.toLowerCase() === panel.login.toLowerCase()) ?? {
+          login: panel.login,
+          ...classifyAuthor(panel.login, snap.config),
+          open: 0,
+          merged: 0,
+          lastActiveAt: null,
+        }
+      : null;
+  const showPerson = (login: string) => setPanel({ kind: "person", login });
+  const closePanel = useCallback(() => setPanel(null), []);
   const stats = recent?.byGroup[activeGroup === ALL ? "all" : activeGroup];
   const configUrl = snap?.host ? `https://github.com/${snap.host}/edit/main/pr-desk.config.json` : null;
   const stale = snap ? now - Date.parse(snap.generatedAt) > STALE_MS : false;
@@ -262,7 +297,8 @@ export function App() {
   }
 
   return (
-    <main className="min-h-screen px-4 sm:px-6 py-6 max-w-7xl mx-auto">
+    <GroupChangesProvider config={snap.config} host={snap.host}>
+    <main className="min-h-screen px-4 sm:px-6 pt-6 pb-24 max-w-7xl mx-auto">
       <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{snap.config.title}</h1>
@@ -278,12 +314,20 @@ export function App() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => switchView(view === "trends" ? "queue" : "trends")}
-            className="px-3 py-1.5 rounded border border-border bg-panel text-sm hover:border-muted"
-          >
-            {view === "trends" ? "← Open PRs" : "Trends"}
-          </button>
+          <nav className="inline-flex rounded border border-border overflow-hidden" aria-label="View">
+            {VIEWS.map((v) => (
+              <button
+                key={v.key}
+                onClick={() => switchView(v.key)}
+                aria-pressed={view === v.key}
+                className={`px-3 py-1.5 text-sm border-l border-border first:border-l-0 ${
+                  view === v.key ? "bg-panel text-fg font-medium" : "text-muted hover:text-fg"
+                }`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </nav>
           <span className="text-xs text-muted" title={new Date(snap.generatedAt).toLocaleString()}>
             Synced {formatRelative(snap.generatedAt)}
           </span>
@@ -333,7 +377,7 @@ export function App() {
         </div>
       </nav>
 
-      {view !== "trends" && (
+      {view === "queue" && (
       <>
       <section className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
         <Kpi label="Waiting on us" value={String(kpis.onUs)} />
@@ -419,9 +463,19 @@ export function App() {
       )}
 
       {view === "trends" ? (
-        <Trends history={history} error={historyError} config={snap.config} group={activeGroup} repo={repo || null} now={now} host={snap.host} />
+        <Trends
+          history={history}
+          error={historyError}
+          config={snap.config}
+          group={activeGroup}
+          repo={repo || null}
+          now={now}
+          onOpenPr={(pr) => setPanel({ kind: "merged", pr })}
+        />
+      ) : view === "people" ? (
+        <People people={people} config={snap.config} group={activeGroup} onOpen={showPerson} />
       ) : (
-        <Queue sections={sections} groupLabel={labelOf} showGroup={activeGroup === ALL} showRepo={multiRepo} onOpen={(p) => setOpenId(p.id)} />
+        <Queue sections={sections} groupLabel={labelOf} showGroup={activeGroup === ALL} showRepo={multiRepo} onOpen={(p) => setPanel({ kind: "pr", id: p.id })} />
       )}
 
       <footer className="mt-10 pt-4 border-t border-border text-xs text-muted flex flex-wrap gap-x-4 gap-y-1">
@@ -441,16 +495,25 @@ export function App() {
         )}
       </footer>
 
-      {openPr && (
-        <Drawer
-          pr={openPr}
-          groupLabel={labelOf(openPr.group)}
-          host={snap.host}
-          groups={snap.config.groups}
-          onClose={() => setOpenId(null)}
+      {openPr && <Drawer pr={openPr} onOpenPerson={showPerson} onClose={closePanel} />}
+      {panel?.kind === "merged" && (
+        <MergedDrawer pr={panel.pr} config={snap.config} onOpenPerson={showPerson} onClose={closePanel} />
+      )}
+      {openPerson && (
+        <PersonDrawer
+          person={openPerson}
+          history={history}
+          config={snap.config}
+          openPrs={derived.filter((p) => p.author.toLowerCase() === openPerson.login.toLowerCase())}
+          repo={repo || null}
+          onOpenPr={(id) => setPanel({ kind: "pr", id })}
+          onOpenMerged={(pr) => setPanel({ kind: "merged", pr })}
+          onClose={closePanel}
         />
       )}
+      <ChangesBar hidden={panel !== null} />
     </main>
+    </GroupChangesProvider>
   );
 }
 
