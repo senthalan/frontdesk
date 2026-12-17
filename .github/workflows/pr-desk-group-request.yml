@@ -1,8 +1,8 @@
 name: Group request
 
-# The PR drawer's "add to a group" button opens a prefilled issue (the page is
-# static and has no token). This turns that issue into a PR that edits
-# pr-desk.config.json; a maintainer still reviews and merges it.
+# The PR drawer and the Trends "not in any group" list open a prefilled issue
+# (the page is static and has no token). This turns that issue into a PR that
+# edits pr-desk.config.json; a maintainer still reviews and merges it.
 #
 # Needs Settings → Actions → General → Workflow permissions → "Allow GitHub
 # Actions to create and approve pull requests". Without it the PR step fails
@@ -30,6 +30,7 @@ jobs:
       # Untrusted text from the issue: only ever read through env, never
       # interpolated into a script.
       ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
       ISSUE: ${{ github.event.issue.number }}
       BASE: ${{ github.event.repository.default_branch }}
       GH_TOKEN: ${{ github.token }}
@@ -50,14 +51,11 @@ jobs:
       - name: Open or update the pull request
         if: steps.edit.outputs.status == 'change'
         env:
-          LOGIN: ${{ steps.edit.outputs.login }}
-          KEY: ${{ steps.edit.outputs.key }}
-          LABEL: ${{ steps.edit.outputs.label }}
+          TITLE: ${{ steps.edit.outputs.title }}
           MESSAGE: ${{ steps.edit.outputs.message }}
         run: |
           npm run check-config
-          branch="pr-desk/group-$(echo "$LOGIN" | tr '[:upper:]' '[:lower:]')"
-          title="Add $LOGIN to the $LABEL group"
+          branch="pr-desk/group-request-$ISSUE"
           body="$MESSAGE
 
           Requested in #$ISSUE from the PR desk. Merging redeploys the site with the new group.
@@ -66,15 +64,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git commit -am "Add $LOGIN to group $KEY" -m "Requested in #$ISSUE."
-          # A newer request for the same login replaces the older one.
+          git commit -am "$TITLE" -m "Requested in #$ISSUE."
           git push --force origin "$branch"
-          url=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')
-          if [ -n "$url" ]; then
-            gh pr edit "$url" --title "$title" --body "$body"
-          else
-            url=$(gh pr create --base "$BASE" --head "$branch" --title "$title" --body "$body")
-          fi
+          url=$(gh pr create --base "$BASE" --head "$branch" --title "$TITLE" --body "$body")
           gh issue comment "$ISSUE" --body "Opened $url. $MESSAGE A maintainer will review it; merging closes this issue."
 
       - name: Explain why nothing changed

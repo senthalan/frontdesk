@@ -186,3 +186,34 @@ export function mergedInMonth(
   }
   return out.sort((a, b) => b.mergedAt - a.mergedAt);
 }
+
+export type UnlistedAuthor = { login: string; merged: number; lastMergedAt: number };
+
+// Authors in no group's member list who had PRs merged in the period, most
+// merged first: the people worth sorting into groups.
+export function unlistedAuthors(
+  history: HistoryFile,
+  config: PrDeskConfig,
+  now: number,
+  period: Period,
+  repo: string | null = null,
+): UnlistedAuthor[] {
+  const days = PERIODS.find((p) => p.key === period)?.days ?? null;
+  const fromSec = days == null ? -Infinity : (now - days * 86_400_000) / 1000;
+  const by = new Map<string, UnlistedAuthor>();
+  for (const [r, h] of Object.entries(history.repos)) {
+    if (repo && r !== repo) continue;
+    for (const [, , author, , mergedAt] of h.rows) {
+      if (mergedAt < fromSec || isBot(author, config.bots)) continue;
+      const key = author.toLowerCase();
+      let a = by.get(key);
+      if (!a) {
+        if (classifyAuthor(author, config).source !== "default") continue;
+        by.set(key, (a = { login: author, merged: 0, lastMergedAt: 0 }));
+      }
+      a.merged++;
+      a.lastMergedAt = Math.max(a.lastMergedAt, mergedAt);
+    }
+  }
+  return [...by.values()].sort((a, b) => b.merged - a.merged || b.lastMergedAt - a.lastMergedAt);
+}

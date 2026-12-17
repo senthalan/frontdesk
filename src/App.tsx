@@ -419,7 +419,7 @@ export function App() {
       )}
 
       {view === "trends" ? (
-        <Trends history={history} error={historyError} config={snap.config} group={activeGroup} repo={repo || null} now={now} />
+        <Trends history={history} error={historyError} config={snap.config} group={activeGroup} repo={repo || null} now={now} host={snap.host} />
       ) : (
         <Queue sections={sections} groupLabel={labelOf} showGroup={activeGroup === ALL} showRepo={multiRepo} onOpen={(p) => setOpenId(p.id)} />
       )}

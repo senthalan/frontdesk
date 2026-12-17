@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { groupRequestTitle } from "../lib/constants";
+import { groupRequestUrl } from "../lib/constants";
 import { STAGE_HINTS, type DerivedPr } from "../lib/derive";
 import {
   Avatar,
@@ -163,17 +163,11 @@ export function Drawer({
 
 // The page can't open a PR (no server, no token), so this opens GitHub's
 // new-issue form prefilled; the group-request workflow turns the issue into a
-// PR against pr-desk.config.json.
+// PR against pr-desk.config.json. Trends has the same for many people at once.
 function GroupRequest({ login, host, groups }: { login: string; host: string; groups: { key: string; label: string }[] }) {
   const [key, setKey] = useState(groups[0].key);
   const label = groups.find((g) => g.key === key)?.label ?? key;
-  const body =
-    `Put \`${login}\` in the **${label}** group of the PR desk.\n\n` +
-    `Submitting this issue runs a workflow that opens a pull request editing \`pr-desk.config.json\`; ` +
-    `a maintainer reviews and merges it. Keep the title as it is: the workflow reads it.`;
-  const href =
-    `https://github.com/${host}/issues/new?` +
-    new URLSearchParams({ title: groupRequestTitle(login, label, key), body }).toString();
+  const href = groupRequestUrl(host, [{ login, key, label }]);
   return (
     <div className="mt-1.5 text-xs text-muted">
       <span>Wrong? Add @{login} to </span>

@@ -44,7 +44,7 @@ scripts/
   sync.ts                    GitHub → public/data/{pr-board,history,state}.json
   github.ts                  GraphQL client, retries on 5xx, small concurrency pool
   check-config.ts            validation + schema generation
-  group-request.ts           group-request issue title → edit pr-desk.config.json
+  group-request.ts           group-request issue → edit pr-desk.config.json
 src/
   lib/config.ts              zod schema + parseConfig (sync/CI only — never imported at runtime by the page)
   lib/constants.ts           RESERVED_GROUP; split out so the page bundle doesn't pull in zod
@@ -176,16 +176,21 @@ Definitions that matter:
 - Changing groups re-classifies history too (Trends uses today's config).
 - **Group requests.** The page can't open a PR (no server, no token), and
   GitHub can't prefill an edit to an existing file by URL, only a new issue.
-  So the drawer's picker opens `issues/new` with a title from
-  `groupRequestTitle` (`lib/constants.ts`); `pr-desk-group-request.yml` runs
-  `scripts/group-request.ts`, which parses it with `parseGroupRequestTitle`,
-  edits the **raw** config JSON (so defaults aren't written in), moves the
-  login out of any other list, and validates. The workflow then pushes
-  `pr-desk/group-<login>` and opens or updates a PR with `Closes #<issue>`.
-  The issue title is untrusted: it only reaches the job through `env`, never
-  `${{ }}` inside `run:`. Logins are written without `@` in titles, commits
-  and PRs so the contributor isn't pinged about bookkeeping. Needs the repo
-  setting "Allow GitHub Actions to create and approve pull requests".
+  So the drawer (one unlisted author) and Trends' *Not in any group* panel
+  (many) open `issues/new` built by `groupRequestUrl` (`lib/constants.ts`):
+  one ``- add `login` to **Label** [key]`` body line per person, at most
+  `GROUP_REQUEST_MAX` (50, for URL length); a one-person title carries the
+  same, as a fallback if the body is cleared. `pr-desk-group-request.yml` runs
+  `scripts/group-request.ts`, which parses it with `parseGroupRequest`, edits
+  the **raw** config JSON (so defaults aren't written in), moves each login
+  out of any other list, skips already-listed people and unknown groups, and
+  validates. The workflow pushes `pr-desk/group-request-<issue>` and opens a
+  PR with `Closes #<issue>`. Issue title and body are untrusted: they only
+  reach the job through `env`, never `${{ }}` inside `run:`. Logins are
+  written without `@` in titles, commits and PRs so contributors aren't
+  pinged about bookkeeping. Separate requests append to the same list and
+  conflict, which is why Trends batches. Needs the repo setting "Allow GitHub
+  Actions to create and approve pull requests".
 
 ## Views
 
@@ -195,7 +200,9 @@ Definitions that matter:
   then longest wait.
 - **Trends**: full merged history. Period picker (90 d / 6 m / 12 m / all),
   per-group tiles and table, merged-per-month stacked bars, median
-  first-response-per-month lines, monthly data table. Clicking a month (or
+  first-response-per-month lines, monthly data table, and (All or Community
+  tab) a *Not in any group* list of unlisted authors with a group picker that
+  requests one config PR for everyone picked. Clicking a month (or
   Enter on a focused bar) lists that month's merged PRs. Follows the group tab
   and repo filter.
   Reached from the **Trends** button in the header (it flips to "← Open PRs")

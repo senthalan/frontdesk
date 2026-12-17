@@ -2,18 +2,53 @@
 // config.ts so the browser bundle never pulls in zod.
 export const RESERVED_GROUP = "community";
 
-// Title of the issue the drawer opens to put an author in a group; the
-// group-request workflow parses it back. The login has no "@" so GitHub
-// doesn't notify the contributor about our bookkeeping.
-const GROUP_REQUEST_PREFIX = "pr-desk: add ";
+// Group requests: the drawer and Trends open a prefilled GitHub issue (the
+// page has no token, so it can't open a PR); the group-request workflow reads
+// it back and opens the config PR. Each person is one body line
+// "- add `login` to **Label** [key]"; a single-person title carries the same
+// thing, in case the body was cleared. Logins have no "@" so GitHub doesn't
+// ping contributors about our bookkeeping.
+export const GROUP_REQUEST_PREFIX = "pr-desk: add ";
+// Keeps the prefilled issue URL well under GitHub's length limit.
+export const GROUP_REQUEST_MAX = 50;
 
-export function groupRequestTitle(login: string, label: string, key: string): string {
-  return `${GROUP_REQUEST_PREFIX}${login} to ${label} [${key}]`;
+export type GroupAssignment = { login: string; key: string };
+type Labeled = GroupAssignment & { label: string };
+
+const LOGIN = "[A-Za-z0-9][A-Za-z0-9-]{0,38}";
+const LINE = new RegExp(`^- add \`(${LOGIN})\` to .+ \\[([a-z0-9-]+)\\]\\s*$`, "gm");
+const TITLE = new RegExp(`^(${LOGIN}) to .+ \\[([a-z0-9-]+)\\]$`);
+
+export function groupRequestTitle(people: Labeled[]): string {
+  if (people.length === 1) {
+    const [p] = people;
+    return `${GROUP_REQUEST_PREFIX}${p.login} to ${p.label} [${p.key}]`;
+  }
+  return `${GROUP_REQUEST_PREFIX}${people.length} people to groups`;
 }
 
-export function parseGroupRequestTitle(title: string): { login: string; key: string } | null {
+export function groupRequestBody(people: Labeled[]): string {
+  return (
+    `Put ${people.length === 1 ? "this author" : "these authors"} in a PR desk group:\n\n` +
+    people.map((p) => `- add \`${p.login}\` to **${p.label}** [${p.key}]`).join("\n") +
+    "\n\nSubmitting this issue runs a workflow that opens a pull request editing `pr-desk.config.json`; " +
+    "a maintainer reviews and merges it. Keep the `- add` lines as they are: the workflow reads them."
+  );
+}
+
+export function groupRequestUrl(host: string, people: Labeled[]): string {
+  const q = new URLSearchParams({ title: groupRequestTitle(people), body: groupRequestBody(people) });
+  return `https://github.com/${host}/issues/new?${q}`;
+}
+
+// Body lines win; the title is the fallback. One entry per login (the last).
+export function parseGroupRequest(title: string, body: string): GroupAssignment[] {
+  const found: GroupAssignment[] = [...body.matchAll(LINE)].map((m) => ({ login: m[1], key: m[2] }));
   const t = title.trim();
-  if (!t.startsWith(GROUP_REQUEST_PREFIX)) return null;
-  const m = /^([A-Za-z0-9][A-Za-z0-9-]{0,38}) to .+ \[([a-z0-9-]+)\]$/.exec(t.slice(GROUP_REQUEST_PREFIX.length));
-  return m ? { login: m[1], key: m[2] } : null;
+  if (!found.length && t.startsWith(GROUP_REQUEST_PREFIX)) {
+    const m = TITLE.exec(t.slice(GROUP_REQUEST_PREFIX.length));
+    if (m) found.push({ login: m[1], key: m[2] });
+  }
+  const byLogin = new Map(found.map((a) => [a.login.toLowerCase(), a]));
+  return [...byLogin.values()];
 }
