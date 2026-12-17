@@ -53,7 +53,8 @@ src/
   lib/trends.ts              pure: monthly and per-group stats from history.json
   lib/bots.ts                bot detection (built-in list + config `bots`)
   App.tsx                    page shell, data loading, filters, URL state
-  components/                Queue, Drawer, Trends, Parts (shared pills, chips, avatars)
+  components/                Queue, Drawer (PR), Trends, Unlisted (people not in a group + person
+                             panel), SidePanel (shared drawer shell), Parts (pills, chips, avatars)
 .github/workflows/pr-desk.yml  schedule → sync → build → deploy (+ keepalive)
 .github/workflows/pr-desk-group-request.yml  group-request issue → config PR
 ```
@@ -201,8 +202,10 @@ Definitions that matter:
 - **Trends**: full merged history. Period picker (90 d / 6 m / 12 m / all),
   per-group tiles and table, merged-per-month stacked bars, median
   first-response-per-month lines, monthly data table, and (All or Community
-  tab) a *Not in any group* list of unlisted authors with a group picker that
-  requests one config PR for everyone picked. Clicking a month (or
+  tab) a *Not in any group* list of unlisted authors, styled like the queue.
+  A row opens the person in a side panel (merged PRs, medians, group
+  buttons); picks collect in a sticky bar that sends one request for
+  everyone, so there's one config PR. Clicking a month (or
   Enter on a focused bar) lists that month's merged PRs. Follows the group tab
   and repo filter.
   Reached from the **Trends** button in the header (it flips to "← Open PRs")

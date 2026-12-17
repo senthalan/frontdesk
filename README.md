@@ -116,8 +116,9 @@ profiles.
 
 To put people in groups without editing JSON: the PR drawer has a group picker
 for an author who isn't listed, and **Trends** (All or Community tab) lists
-everyone with merged PRs in the period who isn't in a group, each with a
-picker. **Request on GitHub** opens a prefilled issue with one
+everyone with merged PRs in the period who isn't in a group. Click a person to
+open them in a side panel (their merged PRs and response times) and pick a
+group; picks collect in a bar under the list. **Request on GitHub** opens a prefilled issue with one
 ``- add `login` to **Group** [key]`` line per person (up to 50). When it's
 submitted, the **Group request** workflow edits `pr-desk.config.json`, opens
 one pull request that closes the issue, and comments the link; a maintainer

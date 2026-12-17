@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import type { PrDeskConfig } from "../lib/config";
-import { GROUP_REQUEST_MAX, groupRequestUrl } from "../lib/constants";
 import { COMMUNITY, groupLabel } from "../lib/derive";
 import {
   PERIODS,
@@ -10,10 +9,10 @@ import {
   unlistedAuthors,
   type Period,
   type Trends as TrendsData,
-  type UnlistedAuthor,
 } from "../lib/trends";
 import type { HistoryFile } from "../lib/snapshot";
 import { Avatar, formatHours } from "./Parts";
+import { UnlistedPeople } from "./Unlisted";
 
 // Color follows the group, never its rank: community is slot 1, then groups
 // in config order. Past eight, groups share a neutral.
@@ -496,7 +495,14 @@ export function Trends({
       )}
 
       {host && config.groups.length > 0 && (group === ALL || group === COMMUNITY) && unlisted.length > 0 && (
-        <UnlistedPanel authors={unlisted} config={config} host={host} period={PERIODS.find((p) => p.key === period)!.label} />
+        <UnlistedPeople
+          authors={unlisted}
+          history={history}
+          config={config}
+          host={host}
+          repo={repo}
+          period={PERIODS.find((p) => p.key === period)!.label}
+        />
       )}
 
       <div>
@@ -535,108 +541,6 @@ export function Trends({
         )}
       </div>
     </div>
-  );
-}
-
-const UNLISTED_SHOWN = 15;
-
-// Community is "everyone not listed", so it quietly absorbs teammates who were
-// never added to the config. This lists them with a group picker; the page
-// can't open a PR (no token), so the button opens one prefilled issue for
-// everyone picked and the group-request workflow turns it into a config PR.
-function UnlistedPanel({ authors, config, host, period }: { authors: UnlistedAuthor[]; config: PrDeskConfig; host: string; period: string }) {
-  const [picked, setPicked] = useState<Record<string, string>>({});
-  const [showAll, setShowAll] = useState(false);
-  const shown = showAll ? authors : authors.slice(0, UNLISTED_SHOWN);
-  const people = Object.entries(picked)
-    .filter(([, key]) => key)
-    .map(([login, key]) => ({ login, key, label: groupLabel(config, key) }));
-  const tooMany = people.length > GROUP_REQUEST_MAX;
-
-  return (
-    <section className="bg-panel border border-border rounded">
-      <div className="px-4 pt-3 pb-2">
-        <h2 className="text-sm font-semibold">
-          Not in any group <span className="font-normal text-muted">· {authors.length} people with merged PRs · {period}</span>
-        </h2>
-        <p className="text-xs text-muted mt-1">
-          These authors count as {config.community.label} because no group lists them. Pick a group for anyone who belongs in
-          one, then request the change: it opens a prefilled GitHub issue, and a workflow turns it into a pull request for a
-          maintainer to merge.
-        </p>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm min-w-[520px]">
-          <thead className="text-muted text-xs border-y border-border">
-            <tr>
-              <th className="text-left font-normal px-3 py-2">Author</th>
-              <th className="text-right font-normal px-3 py-2 w-20">Merged</th>
-              <th className="text-left font-normal px-3 py-2 w-28">Last merged</th>
-              <th className="text-left font-normal px-3 py-2 w-44">Group</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((a) => (
-              <tr key={a.login} className={`border-b border-border last:border-b-0 ${picked[a.login] ? "bg-bg" : ""}`}>
-                <td className="px-3 py-1.5">
-                  <a href={`https://github.com/${a.login}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
-                    <Avatar login={a.login} size={16} />
-                    <span className="font-mono text-xs">@{a.login}</span>
-                  </a>
-                </td>
-                <td className="px-3 py-1.5 text-right font-mono text-xs">{a.merged}</td>
-                <td className="px-3 py-1.5 text-xs text-muted">
-                  {new Date(a.lastMergedAt * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
-                </td>
-                <td className="px-3 py-1.5">
-                  <select
-                    value={picked[a.login] ?? ""}
-                    onChange={(e) => setPicked((p) => ({ ...p, [a.login]: e.target.value }))}
-                    aria-label={`Group for @${a.login}`}
-                    className="w-full bg-panel border border-border rounded px-1 py-0.5 text-xs text-fg"
-                  >
-                    <option value="">{config.community.label} (leave)</option>
-                    {config.groups.map((g) => (
-                      <option key={g.key} value={g.key}>
-                        {g.label}
-                      </option>
-                    ))}
-                  </select>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="flex flex-wrap items-center gap-3 px-4 py-3 border-t border-border text-xs">
-        {authors.length > UNLISTED_SHOWN && (
-          <button onClick={() => setShowAll((v) => !v)} className="text-muted underline hover:text-fg">
-            {showAll ? "Show fewer" : `Show all ${authors.length}`}
-          </button>
-        )}
-        <span className="flex-1" />
-        {people.length > 0 && (
-          <button onClick={() => setPicked({})} className="text-muted underline hover:text-fg">
-            Clear
-          </button>
-        )}
-        {tooMany && <span className="text-danger-fg">At most {GROUP_REQUEST_MAX} people per request.</span>}
-        {people.length > 0 && !tooMany ? (
-          <a
-            href={groupRequestUrl(host, people)}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded border border-border bg-bg px-3 py-1.5 text-fg hover:border-fg"
-          >
-            Request on GitHub · {people.length} {people.length === 1 ? "person" : "people"}
-          </a>
-        ) : (
-          <span className="rounded border border-border px-3 py-1.5 text-muted" aria-disabled="true">
-            {tooMany ? "Too many picked" : "Pick a group for someone"}
-          </span>
-        )}
-      </div>
-    </section>
   );
 }
 

@@ -5,7 +5,7 @@
 import { isBot } from "./bots";
 import type { PrDeskConfig } from "./config";
 import { COMMUNITY, businessDaysBetween, classifyAuthor } from "./derive";
-import type { HistoryFile } from "./snapshot";
+import type { HistoryFile, HistoryRow } from "./snapshot";
 
 export type Period = "90d" | "6m" | "12m" | "all";
 
@@ -152,6 +152,23 @@ export type MonthPr = {
   timeToMergeH: number;
 };
 
+function toMonthPr(repo: string, row: HistoryRow, group: string): MonthPr {
+  const [number, title, author, created, mergedAt, mergedBy, firstAt] = row;
+  return {
+    repo,
+    number,
+    title,
+    url: `https://github.com/${repo}/pull/${number}`,
+    author,
+    group,
+    createdAt: created,
+    mergedAt,
+    mergedBy,
+    firstResponseH: firstAt != null ? Math.max(0, firstAt - created) / 3600 : null,
+    timeToMergeH: Math.max(0, mergedAt - created) / 3600,
+  };
+}
+
 // Merged PRs for one calendar month (in the business timezone), newest first.
 // `group` is a group key, "community", or "all".
 export function mergedInMonth(
@@ -164,28 +181,31 @@ export function mergedInMonth(
   const out: MonthPr[] = [];
   for (const [r, h] of Object.entries(history.repos)) {
     if (repo && r !== repo) continue;
-    for (const [number, title, author, created, mergedAt, mergedBy, firstAt] of h.rows) {
+    for (const row of h.rows) {
+      const author = row[2];
       if (isBot(author, config.bots)) continue;
-      if (monthKey(mergedAt, config.businessDays.timezone) !== month) continue;
+      if (monthKey(row[4], config.businessDays.timezone) !== month) continue;
       const g = classifyAuthor(author, config).group;
       if (group !== "all" && g !== group) continue;
-      out.push({
-        repo: r,
-        number,
-        title,
-        url: `https://github.com/${r}/pull/${number}`,
-        author,
-        group: g,
-        createdAt: created,
-        mergedAt,
-        mergedBy,
-        firstResponseH: firstAt != null ? Math.max(0, firstAt - created) / 3600 : null,
-        timeToMergeH: Math.max(0, mergedAt - created) / 3600,
-      });
+      out.push(toMonthPr(r, row, g));
     }
   }
   return out.sort((a, b) => b.mergedAt - a.mergedAt);
 }
+
+// Every merged PR by one author, newest first.
+export function mergedByAuthor(history: HistoryFile, config: PrDeskConfig, login: string, repo: string | null = null): MonthPr[] {
+  const l = login.toLowerCase();
+  const g = classifyAuthor(login, config).group;
+  const out: MonthPr[] = [];
+  for (const [r, h] of Object.entries(history.repos)) {
+    if (repo && r !== repo) continue;
+    for (const row of h.rows) if (row[2].toLowerCase() === l) out.push(toMonthPr(r, row, g));
+  }
+  return out.sort((a, b) => b.mergedAt - a.mergedAt);
+}
+
+export { median };
 
 export type UnlistedAuthor = { login: string; merged: number; lastMergedAt: number };
 
