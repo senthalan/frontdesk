@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { groupRequestTitle } from "../lib/constants";
 import { STAGE_HINTS, type DerivedPr } from "../lib/derive";
 import {
   Avatar,
@@ -19,12 +20,14 @@ const GROUP_SOURCE_LABEL = {
 export function Drawer({
   pr,
   groupLabel,
-  configUrl,
+  host,
+  groups,
   onClose,
 }: {
   pr: DerivedPr;
   groupLabel: string;
-  configUrl: string | null;
+  host: string | null;
+  groups: { key: string; label: string }[];
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -92,10 +95,8 @@ export function Drawer({
           <dt className="text-muted">Group</dt>
           <dd>
             {groupLabel} <span className="text-xs text-muted">({GROUP_SOURCE_LABEL[pr.groupSource]})</span>
-            {configUrl && pr.groupSource !== "member" && (
-              <a href={configUrl} target="_blank" rel="noreferrer" className="block text-xs text-muted underline hover:text-fg mt-0.5">
-                Wrong? Add @{pr.author} to a group in the config
-              </a>
+            {host && pr.groupSource !== "member" && groups.length > 0 && (
+              <GroupRequest login={pr.author} host={host} groups={groups} />
             )}
           </dd>
             <>
@@ -156,6 +157,42 @@ export function Drawer({
           Open on GitHub ↗
         </a>
       </aside>
+    </div>
+  );
+}
+
+// The page can't open a PR (no server, no token), so this opens GitHub's
+// new-issue form prefilled; the group-request workflow turns the issue into a
+// PR against pr-desk.config.json.
+function GroupRequest({ login, host, groups }: { login: string; host: string; groups: { key: string; label: string }[] }) {
+  const [key, setKey] = useState(groups[0].key);
+  const label = groups.find((g) => g.key === key)?.label ?? key;
+  const body =
+    `Put \`${login}\` in the **${label}** group of the PR desk.\n\n` +
+    `Submitting this issue runs a workflow that opens a pull request editing \`pr-desk.config.json\`; ` +
+    `a maintainer reviews and merges it. Keep the title as it is: the workflow reads it.`;
+  const href =
+    `https://github.com/${host}/issues/new?` +
+    new URLSearchParams({ title: groupRequestTitle(login, label, key), body }).toString();
+  return (
+    <div className="mt-1.5 text-xs text-muted">
+      <span>Wrong? Add @{login} to </span>
+      <select
+        value={key}
+        onChange={(e) => setKey(e.target.value)}
+        aria-label={`Group for @${login}`}
+        className="bg-panel border border-border rounded px-1 py-0.5 text-fg"
+      >
+        {groups.map((g) => (
+          <option key={g.key} value={g.key}>
+            {g.label}
+          </option>
+        ))}
+      </select>{" "}
+      <a href={href} target="_blank" rel="noreferrer" className="underline hover:text-fg">
+        Request on GitHub
+      </a>
+      <p className="mt-0.5">Opens a prefilled issue; a workflow turns it into a config PR.</p>
     </div>
   );
 }

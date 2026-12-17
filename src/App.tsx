@@ -442,7 +442,13 @@ export function App() {
       </footer>
 
       {openPr && (
-        <Drawer pr={openPr} groupLabel={labelOf(openPr.group)} configUrl={configUrl} onClose={() => setOpenId(null)} />
+        <Drawer
+          pr={openPr}
+          groupLabel={labelOf(openPr.group)}
+          host={snap.host}
+          groups={snap.config.groups}
+          onClose={() => setOpenId(null)}
+        />
       )}
     </main>
   );

@@ -66,6 +66,10 @@ so counts are a little lower than GitHub's.
 3. **Turn on Pages.** Settings → Pages → Source: **GitHub Actions**.
 4. **Run it.** Actions → **Sync and publish** → **Run workflow**, or just push
    a commit. After that it runs on a 20-minute schedule on its own.
+5. **Optional: group requests.** Settings → Actions → General → Workflow
+   permissions → tick **Allow GitHub Actions to create and approve pull
+   requests**, so the drawer's "add to a group" button can open config PRs
+   (see below).
 
 Your desk is then at `https://<owner>.github.io/<repo>/`.
 
@@ -108,8 +112,15 @@ Your desk is then at `https://<owner>.github.io/<repo>/`.
 
 An author's group comes only from these lists: listed in a group's `members`
 → that group; otherwise → Community. Nothing is inferred from GitHub
-profiles. The PR drawer links straight to editing the config for anyone who
-isn't listed.
+profiles.
+
+For an author who isn't listed, the PR drawer has a group picker. **Request on
+GitHub** opens a prefilled issue (`pr-desk: add <login> to <Group> [<key>]`);
+when it's submitted, the **Group request** workflow edits
+`pr-desk.config.json`, opens a pull request that closes the issue, and
+comments the link. A maintainer still reviews and merges it. A request for
+someone already in that group, or for a group that doesn't exist, is answered
+and closed. This needs Issues enabled and the Actions setting in step 5.
 
 Run `npm run check-config` to validate the file without calling GitHub; the
 workflow runs the same check before every sync.

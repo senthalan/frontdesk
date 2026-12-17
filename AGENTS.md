@@ -44,6 +44,7 @@ scripts/
   sync.ts                    GitHub → public/data/{pr-board,history,state}.json
   github.ts                  GraphQL client, retries on 5xx, small concurrency pool
   check-config.ts            validation + schema generation
+  group-request.ts           group-request issue title → edit pr-desk.config.json
 src/
   lib/config.ts              zod schema + parseConfig (sync/CI only — never imported at runtime by the page)
   lib/constants.ts           RESERVED_GROUP; split out so the page bundle doesn't pull in zod
@@ -54,6 +55,7 @@ src/
   App.tsx                    page shell, data loading, filters, URL state
   components/                Queue, Drawer, Trends, Parts (shared pills, chips, avatars)
 .github/workflows/pr-desk.yml  schedule → sync → build → deploy (+ keepalive)
+.github/workflows/pr-desk-group-request.yml  group-request issue → config PR
 ```
 
 ## Data flow
@@ -172,6 +174,18 @@ Definitions that matter:
   owner, which leaked onto a public page and made results depend on whose
   token ran the sync, and (b) profiles were unreliable. Don't reintroduce it.
 - Changing groups re-classifies history too (Trends uses today's config).
+- **Group requests.** The page can't open a PR (no server, no token), and
+  GitHub can't prefill an edit to an existing file by URL, only a new issue.
+  So the drawer's picker opens `issues/new` with a title from
+  `groupRequestTitle` (`lib/constants.ts`); `pr-desk-group-request.yml` runs
+  `scripts/group-request.ts`, which parses it with `parseGroupRequestTitle`,
+  edits the **raw** config JSON (so defaults aren't written in), moves the
+  login out of any other list, and validates. The workflow then pushes
+  `pr-desk/group-<login>` and opens or updates a PR with `Closes #<issue>`.
+  The issue title is untrusted: it only reaches the job through `env`, never
+  `${{ }}` inside `run:`. Logins are written without `@` in titles, commits
+  and PRs so the contributor isn't pinged about bookkeeping. Needs the repo
+  setting "Allow GitHub Actions to create and approve pull requests".
 
 ## Views
 
@@ -187,8 +201,8 @@ Definitions that matter:
   Reached from the **Trends** button in the header (it flips to "← Open PRs")
   or the first-response tile. There used to be a Board (kanban) view; it was
   dropped, and an old `?view=board` link opens the queue.
-- **Drawer**: stage, turn, wait, conflict times, group (with an "edit the
-  config" link for unlisted authors), approvers / reviewers / commenters /
+- **Drawer**: stage, turn, wait, conflict times, group (with a group picker
+  that requests a config PR for unlisted authors), approvers / reviewers / commenters /
   requested, last 60 timeline events.
 - Filters live in the URL (`group`, `stage`, `repo`, `reviewer`, `view`), so
   `?reviewer=<login>` is a bookmarkable personal queue. View and reviewer are

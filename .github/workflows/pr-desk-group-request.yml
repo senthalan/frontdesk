@@ -1,0 +1,91 @@
+name: Group request
+
+# The PR drawer's "add to a group" button opens a prefilled issue (the page is
+# static and has no token). This turns that issue into a PR that edits
+# pr-desk.config.json; a maintainer still reviews and merges it.
+#
+# Needs Settings → Actions → General → Workflow permissions → "Allow GitHub
+# Actions to create and approve pull requests". Without it the PR step fails
+# and the issue gets a comment saying so.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-desk-group-request
+  cancel-in-progress: false
+
+jobs:
+  request:
+    if: "startsWith(github.event.issue.title, 'pr-desk: add ')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Untrusted text from the issue: only ever read through env, never
+      # interpolated into a script.
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE: ${{ github.event.issue.number }}
+      BASE: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - id: edit
+        name: Edit pr-desk.config.json
+        run: npx tsx scripts/group-request.ts
+
+      - name: Open or update the pull request
+        if: steps.edit.outputs.status == 'change'
+        env:
+          LOGIN: ${{ steps.edit.outputs.login }}
+          KEY: ${{ steps.edit.outputs.key }}
+          LABEL: ${{ steps.edit.outputs.label }}
+          MESSAGE: ${{ steps.edit.outputs.message }}
+        run: |
+          npm run check-config
+          branch="pr-desk/group-$(echo "$LOGIN" | tr '[:upper:]' '[:lower:]')"
+          title="Add $LOGIN to the $LABEL group"
+          body="$MESSAGE
+
+          Requested in #$ISSUE from the PR desk. Merging redeploys the site with the new group.
+
+          Closes #$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "Add $LOGIN to group $KEY" -m "Requested in #$ISSUE."
+          # A newer request for the same login replaces the older one.
+          git push --force origin "$branch"
+          url=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$url" ]; then
+            gh pr edit "$url" --title "$title" --body "$body"
+          else
+            url=$(gh pr create --base "$BASE" --head "$branch" --title "$title" --body "$body")
+          fi
+          gh issue comment "$ISSUE" --body "Opened $url. $MESSAGE A maintainer will review it; merging closes this issue."
+
+      - name: Explain why nothing changed
+        if: steps.edit.outputs.status == 'skip'
+        env:
+          MESSAGE: ${{ steps.edit.outputs.message }}
+        run: |
+          gh issue comment "$ISSUE" --body "$MESSAGE"
+          gh issue close "$ISSUE" --reason "not planned"
+
+      - name: Report a failure on the issue
+        if: failure()
+        run: |
+          gh issue comment "$ISSUE" --body "The pull request couldn't be opened automatically (see the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})). If the log says GitHub Actions isn't permitted to create pull requests, a maintainer needs to turn on Settings → Actions → General → \"Allow GitHub Actions to create and approve pull requests\"."
