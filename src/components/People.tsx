@@ -52,7 +52,7 @@ export function People({
   onOpen: (login: string) => void;
 }) {
   const [search, setSearch] = useState("");
-  const [sort, setSort] = useState<Sort>({ key: "merged", desc: true });
+  const [sort, setSort] = useState<Sort>({ key: "open", desc: true });
   const { changes } = useGroupChanges();
   const text = search.trim().toLowerCase();
   const matching = useMemo(

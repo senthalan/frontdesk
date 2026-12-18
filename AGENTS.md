@@ -211,7 +211,7 @@ Definitions that matter:
 - **People**: everyone from `listPeople` (open-PR authors, merged-PR
   authors, config members; bots left out), in queue-style sections by group;
   the group tabs count people here. Column headers sort (one sort for all
-  sections; default merged, most first); a queued change shows as a tag by
+  sections; default open PRs, most first); a queued change shows as a tag by
   the login. A row opens `PersonDrawer` (group, counts,
   medians, open PRs → PR drawer, merged PRs → merged drawer).
 - The header switches views (Open PRs / Trends / People); the first-response
