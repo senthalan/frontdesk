@@ -46,6 +46,9 @@ On top of that:
 - **Issues** (optional, see [Issues](#issues)): open and closed issues by
   kind (bugs, improvements, features, others) and group, judged by where they
   ended up — bugs closed, feature requests on your roadmap project.
+- **Discussions** (optional, see [Discussions](#discussions)): discussions by
+  category and group — Q&A answered or not, Ideas turned into issues or not,
+  other categories replied to or not.
 - **People**: everyone who has opened a PR or is listed in the config, by
   group, with open and merged counts. A person's side panel lists their PRs
   and lets you change their group (see [Groups from the page](#groups-from-the-page)).
@@ -56,6 +59,7 @@ On top of that:
 | --- | --- |
 | **Queue** | Every open PR (drafts behind a toggle). No merged PRs. |
 | **Issues** | Every open issue, and every closed one behind the Closed chips. Only with an `issues` block in the config. |
+| **Discussions** | Every discussion in the configured categories, open and closed. Only with a `discussions` block. |
 | **Trends** | Every merged PR since the repo's first one, by month and group. |
 | **People** | Everyone with a PR or a config entry, by group. |
 
@@ -117,6 +121,7 @@ Your desk is then at `https://<owner>.github.io/<repo>/`.
 | `businessDays.weekendDays` | `[5, 6]` | Days off, **Monday-first**: `0` = Mon … `6` = Sun. |
 | `bots` | `[]` | Extra logins to ignore, on top of the built-in list (Dependabot, Renovate, Copilot, CodeRabbit, …). |
 | `issues` | off | Track issues too; see [Issues](#issues). |
+| `discussions` | off | Track discussions too; see [Discussions](#discussions). |
 
 An author's group comes only from these lists: listed in a group's `members`
 → that group; otherwise → Community. Nothing is inferred from GitHub
@@ -179,6 +184,32 @@ can't, so add a `PR_DESK_TOKEN` (fine-grained, organization **Projects: read**,
 plus read access to the repos). Without it the view still works and shows
 roadmap and triage status as unknown.
 
+### Discussions
+
+Add a `discussions` block to get a **Discussions** view. It has the same
+shape as Issues: **category → group → outcome**, 25 per page. Each category
+you list is judged one of three ways; categories you leave out aren't shown.
+
+```jsonc
+"discussions": {
+  "categories": { "Q&A": "answer", "Ideas": "idea", "General": "list", "Design": "list" }
+}
+```
+
+| Mode | Outcomes |
+| --- | --- |
+| `answer` | **Answered** (time to the accepted answer), **Replied, not answered**, **No replies**, **Closed** |
+| `idea` | **Linked to an issue** (shows that issue's outcome), **No issue yet**, **Closed** |
+| `list` | **Replied**, **No replies**, **Closed** |
+
+"Replies" means comments and replies from anyone but the author and bots. An
+Idea counts as linked when a **comment or reply** links an issue (`#123` or
+an issue URL in this repo). Links in the description don't count, because
+they're usually related work rather than a follow-up issue. With `issues` on,
+only references to real issues count (not PRs or other discussions), and the
+issue's outcome is shown. The default is `{ "Q&A": "answer", "Ideas": "idea",
+"General": "list" }`.
+
 ## Private repositories
 
 The workflow's built-in token can read any public repository. To track
@@ -192,7 +223,8 @@ the page is public unless your plan supports private Pages.
 ```
 schedule (every 20 min, best effort)
   └─ npm run sync      scripts/sync.ts → public/data/pr-board.json, history.json, state.json
-                       (+ issue-board.json, issue-history.json with an `issues` block)
+                       (+ issue-board.json, issue-history.json with an `issues` block,
+                          discussion-board.json with a `discussions` block)
   └─ npm run build     Vite → dist/
   └─ deploy            GitHub Pages
 browser
@@ -211,6 +243,9 @@ browser
   issues), run alongside the PR sync, plus a one-time backfill of closed
   issues (closed/50 calls). Both issue files are loaded only when the Issues
   view opens.
+- **Discussions:** every discussion is refetched each run (~n/100 + n/20
+  calls; ~20 for 300 discussions), alongside the PR sync. Only issue numbers
+  referenced in comments are kept, never the comment text.
 - **Conflict tracking:** GitHub has no event for "a conflict started" or
   "was resolved", so each run compares mergeability with the previous run.
   The previous state (and the history) is read back from the published site,

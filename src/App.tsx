@@ -19,8 +19,11 @@ import {
   type IssueBoard,
   type IssueHistoryFile,
   type Snapshot,
+  DISCUSSION_BOARD_VERSION,
+  type DiscussionBoard,
 } from "./lib/snapshot";
-import { KIND_TABS, deriveIssues, type KindTab } from "./lib/issues";
+import { KIND_TABS, deriveIssues, type IssueItem, type KindTab } from "./lib/issues";
+import { deriveDiscussions } from "./lib/discussions";
 import { listPeople } from "./lib/people";
 import { computeTrends, type MonthPr } from "./lib/trends";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -32,12 +35,15 @@ import { MergedDrawer } from "./components/MergedDrawer";
 import { ChangesBar, GroupChangesProvider } from "./components/Groups";
 import { ISSUE_SORTS, IssueKindTabs, Issues, type IssueSort } from "./components/Issues";
 import { IssueDrawer } from "./components/IssueDrawer";
+import { CategoryTabs, Discussions } from "./components/Discussions";
+import { DiscussionDrawer } from "./components/DiscussionDrawer";
 import { STAGE_TONE, TONE_CLASSES, formatHours, formatRelative, formatSpan, reviewSide } from "./components/Parts";
 
-type View = "queue" | "issues" | "trends" | "people";
+type View = "queue" | "issues" | "discussions" | "trends" | "people";
 const VIEWS: { key: View; label: string }[] = [
   { key: "queue", label: "Open PRs" },
   { key: "issues", label: "Issues" },
+  { key: "discussions", label: "Discussions" },
   { key: "trends", label: "Trends" },
   { key: "people", label: "People" },
 ];
@@ -47,12 +53,14 @@ type Panel =
   | { kind: "merged"; pr: MonthPr }
   | { kind: "person"; login: string }
   | { kind: "issue"; id: string }
+  | { kind: "discussion"; id: string }
   | null;
 const ALL = "all";
 const DATA_URL = `${import.meta.env.BASE_URL}data/pr-board.json`;
 const HISTORY_URL = `${import.meta.env.BASE_URL}data/history.json`;
 const ISSUE_BOARD_URL = `${import.meta.env.BASE_URL}data/issue-board.json`;
 const ISSUE_HISTORY_URL = `${import.meta.env.BASE_URL}data/issue-history.json`;
+const DISCUSSION_BOARD_URL = `${import.meta.env.BASE_URL}data/discussion-board.json`;
 // Pages caches for ~10 minutes; re-reading more often buys nothing.
 const RELOAD_MS = 5 * 60_000;
 // Past this, the scheduled sync has probably stopped (GitHub pauses
@@ -102,7 +110,7 @@ export function App() {
   const [view, setView] = useState<View>(() => {
     const v = readQuery().get("view") ?? readPref("prdesk.view");
     // "board" was a view until it was dropped; old links fall back to the queue.
-    return v === "trends" || v === "people" || v === "issues" ? v : "queue";
+    return v === "trends" || v === "people" || v === "issues" || v === "discussions" ? v : "queue";
   });
   const [issueBoard, setIssueBoard] = useState<IssueBoard | null>(null);
   const [issueHistory, setIssueHistory] = useState<IssueHistoryFile | null>(null);
@@ -119,6 +127,10 @@ export function App() {
   });
   const [issuePage, setIssuePage] = useState(() => Math.max(1, Number(q0.get("page")) || 1));
   const [issueSearch, setIssueSearch] = useState("");
+  const [discussionBoard, setDiscussionBoard] = useState<DiscussionBoard | null>(null);
+  const [discussionError, setDiscussionError] = useState<string | null>(null);
+  const [discussionsWanted, setDiscussionsWanted] = useState(false);
+  const [category, setCategory] = useState<string | null>(q0.get("category"));
   const [history, setHistory] = useState<HistoryFile | null>(null);
   const [historyError, setHistoryError] = useState<string | null>(null);
   const [showDrafts, setShowDrafts] = useState(false);
@@ -173,13 +185,41 @@ export function App() {
     }
   }, []);
 
+  const loadDiscussions = useCallback(async () => {
+    try {
+      const r = await fetch(DISCUSSION_BOARD_URL, { cache: "no-cache" });
+      if (!r.ok) throw new Error(r.status === 404 ? "no discussion data yet — it's written by the next sync" : `HTTP ${r.status}`);
+      const board = (await r.json()) as DiscussionBoard;
+      if (board.version !== DISCUSSION_BOARD_VERSION) throw new Error("discussion data was written by a different version of pr-desk");
+      setDiscussionBoard(board);
+      setDiscussionError(null);
+    } catch (e: any) {
+      setDiscussionError(e?.message ?? String(e));
+    }
+  }, []);
+
   const issuesOn = !!snap?.config.issues;
+  const discussionsOn = !!snap?.config.discussions;
   useEffect(() => {
-    if (view !== "issues" || !snap) return;
-    // An old ?view=issues link on a desk that doesn't track issues.
-    if (issuesOn) setIssuesWanted(true);
-    else setView("queue");
-  }, [view, issuesOn, snap]);
+    if (!snap) return;
+    // An old link to a view this desk doesn't have falls back to the queue.
+    if (view === "issues") {
+      if (issuesOn) setIssuesWanted(true);
+      else setView("queue");
+    } else if (view === "discussions") {
+      if (!discussionsOn) return setView("queue");
+      setDiscussionsWanted(true);
+      // Ideas are matched against issues, so load those too.
+      if (issuesOn) setIssuesWanted(true);
+    }
+  }, [view, issuesOn, discussionsOn, snap]);
+
+  useEffect(() => {
+    if (!discussionsWanted) return;
+    void loadDiscussions();
+    const reload = window.setInterval(() => document.visibilityState === "visible" && void loadDiscussions(), RELOAD_MS);
+    return () => window.clearInterval(reload);
+  }, [discussionsWanted, loadDiscussions]);
 
   useEffect(() => {
     if (!issuesWanted) return;
@@ -201,6 +241,8 @@ export function App() {
 
   const config = snap?.config ?? null;
   const activeGroup = group ?? config?.defaultView ?? COMMUNITY;
+  const categories = useMemo(() => Object.keys(config?.discussions?.categories ?? {}), [config]);
+  const activeCategory = category && categories.includes(category) ? category : categories[0] ?? "";
 
   useEffect(() => {
     if (config) document.title = config.title;
@@ -217,13 +259,16 @@ export function App() {
     set("reviewer", reviewer || null);
     set("view", view === "queue" ? null : view);
     const issues = view === "issues" && !!config.issues;
+    const discussions = view === "discussions" && !!config.discussions;
+    const listed = issues || discussions;
     set("kind", issues ? kindTab : null);
-    set("outcome", issues ? outcome : null);
-    set("sort", issues && issueSort !== "oldest" ? issueSort : null);
-    set("page", issues && issuePage > 1 ? String(issuePage) : null);
+    set("category", discussions ? activeCategory : null);
+    set("outcome", listed ? outcome : null);
+    set("sort", listed && issueSort !== "oldest" ? issueSort : null);
+    set("page", listed && issuePage > 1 ? String(issuePage) : null);
     const qs = q.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [config, activeGroup, stage, repo, reviewer, view, kindTab, outcome, issueSort, issuePage]);
+  }, [config, activeGroup, stage, repo, reviewer, view, kindTab, activeCategory, outcome, issueSort, issuePage]);
 
   const derived = useMemo(() => {
     if (!snap) return [] as DerivedPr[];
@@ -245,6 +290,18 @@ export function App() {
   const issuesInScope = useMemo(
     () => issuesInRepo.filter((i) => i.tab === kindTab && (activeGroup === ALL || i.group === activeGroup)),
     [issuesInRepo, kindTab, activeGroup],
+  );
+
+  const issueById = useMemo(() => new Map<string, IssueItem>(issues.map((i) => [i.id, i])), [issues]);
+  const discussions = useMemo(
+    // With issues tracked, Ideas are only judged once the issues are in.
+    () => (snap ? deriveDiscussions(discussionBoard, snap.config, snap.config.issues ? issueById : null, now) : []),
+    [snap, discussionBoard, issueById, now],
+  );
+  const discussionsInRepo = useMemo(() => discussions.filter((d) => !repo || d.repo === repo), [discussions, repo]);
+  const discussionsInScope = useMemo(
+    () => discussionsInRepo.filter((d) => d.category === activeCategory && (activeGroup === ALL || d.group === activeGroup)),
+    [discussionsInRepo, activeCategory, activeGroup],
   );
 
   const labelOf = useCallback((key: string) => (config ? groupLabel(config, key) : key), [config]);
@@ -310,6 +367,15 @@ export function App() {
       }
       return c;
     }
+    if (view === "discussions") {
+      const c: Record<string, number> = { [ALL]: 0 };
+      for (const d of discussionsInRepo) {
+        if (!d.open || d.category !== activeCategory) continue;
+        c[ALL]++;
+        c[d.group] = (c[d.group] ?? 0) + 1;
+      }
+      return c;
+    }
     const c: Record<string, number> = { [ALL]: 0 };
     for (const p of derived) {
       if (p.stage === "draft" || (repo && p.repo !== repo)) continue;
@@ -317,7 +383,7 @@ export function App() {
       c[p.group] = (c[p.group] ?? 0) + 1;
     }
     return c;
-  }, [derived, repo, view, people, issuesInRepo, kindTab]);
+  }, [derived, repo, view, people, issuesInRepo, kindTab, discussionsInRepo, activeCategory]);
 
   const kpis = useMemo(() => {
     const active = inScope.filter((p) => p.stage !== "draft");
@@ -362,7 +428,16 @@ export function App() {
   const switchView = (v: View) => {
     setView(v);
     writePref("prdesk.view", v);
+    // Outcome, page and search belong to the list being left.
+    setOutcome(null);
+    setIssuePage(1);
+    setIssueSearch("");
     window.scrollTo({ top: 0 });
+  };
+  const chooseCategory = (c: string) => {
+    setCategory(c);
+    setOutcome(null);
+    setIssuePage(1);
   };
 
   const chooseKind = (k: KindTab) => {
@@ -375,7 +450,10 @@ export function App() {
     setGroup(g);
     setIssuePage(1);
   };
-  const views = VIEWS.filter((v) => v.key !== "issues" || snap?.config.issues);
+  const views = VIEWS.filter(
+    (v) => (v.key !== "issues" || snap?.config.issues) && (v.key !== "discussions" || snap?.config.discussions),
+  );
+  const openDiscussion = panel?.kind === "discussion" ? discussions.find((d) => d.id === panel.id) ?? null : null;
   const openIssue = panel?.kind === "issue" ? issues.find((i) => i.id === panel.id) ?? null : null;
   const openPrIds = useMemo(() => new Set(derived.map((p) => p.id)), [derived]);
 
@@ -458,6 +536,9 @@ export function App() {
       )}
 
       {view === "issues" && snap.config.issues && <IssueKindTabs tab={kindTab} onTab={chooseKind} />}
+      {view === "discussions" && snap.config.discussions && (
+        <CategoryTabs categories={categories} category={activeCategory} onCategory={chooseCategory} />
+      )}
 
       <nav className="flex flex-wrap items-center gap-1 mb-4" aria-label="Group">
         {tabs.map((t) => (
@@ -618,6 +699,36 @@ export function App() {
           showRepo={multiRepo}
           onOpen={(i) => setPanel({ kind: "issue", id: i.id })}
         />
+      ) : view === "discussions" && snap.config.discussions ? (
+        <Discussions
+          items={discussionsInScope}
+          config={snap.config}
+          category={activeCategory}
+          outcome={outcome}
+          onOutcome={(o) => {
+            setOutcome(o);
+            setIssuePage(1);
+          }}
+          sort={issueSort}
+          onSort={(s) => {
+            setIssueSort(s);
+            setIssuePage(1);
+          }}
+          page={issuePage}
+          onPage={setIssuePage}
+          search={issueSearch}
+          onSearch={(s) => {
+            setIssueSearch(s);
+            setIssuePage(1);
+          }}
+          now={now}
+          loading={!discussionBoard || (issuesOn && !issueBoard && !issueError)}
+          error={discussionError}
+          groupLabel={labelOf}
+          showGroup={activeGroup === ALL}
+          showRepo={multiRepo}
+          onOpen={(d) => setPanel({ kind: "discussion", id: d.id })}
+        />
       ) : view === "people" ? (
         <People people={people} config={snap.config} group={activeGroup} onOpen={showPerson} />
       ) : (
@@ -641,6 +752,14 @@ export function App() {
         )}
       </footer>
 
+      {openDiscussion && (
+        <DiscussionDrawer
+          discussion={openDiscussion}
+          onOpenIssue={(id) => setPanel({ kind: "issue", id })}
+          onOpenPerson={showPerson}
+          onClose={closePanel}
+        />
+      )}
       {openIssue && (
         <IssueDrawer
           issue={openIssue}

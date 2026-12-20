@@ -272,3 +272,16 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
     </nav>
   );
 }
+
+// A filter chip (outcome filters in Issues and Discussions).
+export function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={on}
+      className={`px-2.5 py-1 rounded-full border text-xs ${on ? "bg-bg border-muted text-fg font-medium" : "border-border text-fg hover:border-muted"}`}
+    >
+      {children}
+    </button>
+  );
+}

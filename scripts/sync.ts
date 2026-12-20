@@ -4,7 +4,8 @@
 //   history.json   every merged PR, compact (Trends view); extended each run
 //   state.json     conflict tracking carried to the next run
 // and, when the config has an `issues` block, issue-board.json and
-// issue-history.json (see sync-issues.ts).
+// issue-history.json (see sync-issues.ts); with a `discussions` block,
+// discussion-board.json (see sync-discussions.ts).
 //
 //   GITHUB_TOKEN=$(gh auth token) npm run sync
 //
@@ -30,6 +31,7 @@ import {
   type IssueHistoryFile,
 } from "../src/lib/snapshot";
 import { syncIssues } from "./sync-issues";
+import { syncDiscussions } from "./sync-discussions";
 import { RATE, client, fetchByNumber, listOpenNumbers, runQuery, usage, type Gql } from "./github";
 
 const CONFIG_FILE = process.env.PR_DESK_CONFIG ?? "pr-desk.config.json";
@@ -39,6 +41,7 @@ const STATE_FILE = path.join(OUT_DIR, "state.json");
 const HISTORY_FILE = path.join(OUT_DIR, "history.json");
 const ISSUE_BOARD_FILE = path.join(OUT_DIR, "issue-board.json");
 const ISSUE_HISTORY_FILE = path.join(OUT_DIR, "issue-history.json");
+const DISCUSSION_BOARD_FILE = path.join(OUT_DIR, "discussion-board.json");
 
 const DETAIL_BATCH = 10;
 const DAY_MS = 86_400_000;
@@ -318,8 +321,10 @@ async function main() {
   const issuesSync = config.issues
     ? readJson<IssueHistoryFile>(ISSUE_HISTORY_FILE).then((prev) => syncIssues(gql, config, now, prev))
     : null;
+  const discussionsSync = config.discussions ? syncDiscussions(gql, config, now) : null;
   // Don't leave a rejection unhandled while the PR sync is still running.
   issuesSync?.catch(() => {});
+  discussionsSync?.catch(() => {});
 
   const open: RawPr[] = [];
   for (const repo of config.repos) {
@@ -352,6 +357,11 @@ async function main() {
     await writeJson(ISSUE_HISTORY_FILE, issueHistory);
     const closed = Object.values(issueHistory.repos).reduce((n, h) => n + h.rows.length, 0);
     issueNote = `, ${board.open.length} open and ${closed} closed issues`;
+  }
+  if (discussionsSync) {
+    const board = await discussionsSync;
+    await writeJson(DISCUSSION_BOARD_FILE, board);
+    issueNote += `, ${board.discussions.length} discussions`;
   }
 
   const { calls, lastRemaining } = usage();

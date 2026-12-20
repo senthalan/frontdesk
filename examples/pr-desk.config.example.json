@@ -51,5 +51,12 @@
     "triage": {
       "project": 4
     }
+  },
+  "discussions": {
+    "categories": {
+      "Q&A": "answer",
+      "Ideas": "idea",
+      "General": "list"
+    }
   }
 }

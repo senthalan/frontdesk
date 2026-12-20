@@ -85,13 +85,13 @@ export async function listOpenNumbers(
   return out;
 }
 
-// Detail for many PRs or issues: aliased batches, a few in flight.
+// Detail for many PRs, issues or discussions: aliased batches, a few in flight.
 export async function fetchByNumber(
   gql: Gql,
   owner: string,
   name: string,
   numbers: number[],
-  field: "pullRequest" | "issue",
+  field: "pullRequest" | "issue" | "discussion",
   fields: string,
   label: string,
   batchSize: number,

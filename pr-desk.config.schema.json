@@ -356,6 +356,41 @@
           "items": {
             "type": "string"
           }
+        },
+        "highlightLabels": {
+          "default": [
+            "Severity/",
+            "Priority/",
+            "good first issue"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "discussions": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "default": {
+            "Q&A": "answer",
+            "Ideas": "idea",
+            "General": "list"
+          },
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "idea",
+              "list"
+            ]
+          }
         }
       }
     }

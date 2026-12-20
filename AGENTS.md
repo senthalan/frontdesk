@@ -9,8 +9,8 @@ keep the design intact.
 A public, support-queue view of a team's open pull requests: which stage each
 PR is in, whose turn it is, how long it has waited against a review target,
 and what's stuck. Built to stop community contributions from going stale.
-Optionally (config `issues`) it also tracks issues, by outcome rather than
-by turn.
+Optionally (config `issues`, `discussions`) it also tracks issues and
+discussions, by outcome rather than by turn.
 
 - **No server.** A scheduled GitHub Actions workflow fetches PR state, writes
   JSON, builds a static Vite + React site and deploys it to GitHub Pages.
@@ -45,6 +45,7 @@ examples/                    generic example config
 scripts/
   sync.ts                    GitHub → public/data/{pr-board,history,state}.json
   sync-issues.ts             GitHub → public/data/issue-{board,history}.json (config `issues`)
+  sync-discussions.ts        GitHub → public/data/discussion-board.json (config `discussions`)
   github.ts                  GraphQL client, retries on 5xx, small concurrency pool,
                              list-open-numbers and aliased fetch-by-number helpers
   check-config.ts            validation + schema generation
@@ -55,11 +56,13 @@ src/
   lib/snapshot.ts            types for the three JSON files, with version constants
   lib/derive.ts              pure: stage / turn / wait time / groups / business days
   lib/issues.ts              pure: issue kind / outcome / ages (open and closed)
+  lib/discussions.ts         pure: discussion outcome per category mode, issue links
   lib/trends.ts              pure: monthly and per-group stats from history.json
   lib/people.ts              pure: everyone (open + merged authors, config members) with their group
   lib/bots.ts                bot detection (built-in list + config `bots`)
   App.tsx                    page shell, data loading, filters, URL state
   components/                Queue, Issues (kind tabs, chips, paged list), IssueDrawer,
+                             Discussions (category tabs, same layout), DiscussionDrawer,
                              Trends, People (page + PersonDrawer), Drawer (open PR),
                              MergedDrawer, SidePanel (shared drawer shell), Groups (GroupField,
                              changes bar and their context), Parts (pills, chips, avatars)
@@ -78,12 +81,14 @@ every 20 min, best effort (and on push / manual run)
                    → public/data/state.json      conflict tracking      (only the next sync reads it)
                    → public/data/issue-board.json    open issues          (config `issues`; Issues view only)
                    → public/data/issue-history.json  every closed issue   (carried like history.json)
+                   → public/data/discussion-board.json  every discussion  (config `discussions`; refetched whole)
   npm run build    → dist/ (public/ is copied in)
   deploy to Pages
 browser
   fetch pr-board.json → derivePr() for every PR, in the browser
   fetch history.json  → computeTrends() / mergedInMonth()
   fetch issue-*.json  → deriveIssues()   (only once the Issues view is opened)
+  fetch discussion-board.json → deriveDiscussions()   (Discussions view; also loads issues to resolve links)
 ```
 
 Key decisions:
@@ -225,6 +230,38 @@ roadmap project.
   still succeeds. Closed rows keep an earlier run's roadmap date in that case.
 - Bot-authored issues are excluded, like bot PRs.
 
+## Discussions (`scripts/sync-discussions.ts`, `src/lib/discussions.ts`)
+
+Same rules as issues: outcome, no turn, no targets. `discussions.categories`
+maps a category name to a mode and sets the tab order; unlisted categories
+are dropped at sync.
+
+| Mode | Outcomes, first match wins |
+| --- | --- |
+| answer | answered (`answerChosenAt`) → closed → no_replies → unanswered |
+| idea | linked → closed → no_issue |
+| list | closed → no_replies → replied |
+
+- **Replies** = comments and replies by anyone but the author and bots
+  (deleted accounts count, as "ghost").
+- **Idea → issue**: only references in comments and replies count, never the
+  description. Checked on real data: Design/Ideas descriptions link many
+  related issues, PRs and discussions as context, so counting them would mark
+  almost every Idea "linked". The sync keeps only the referenced numbers
+  (`#n` not inside a word, an HTML entity or a URL path, or an
+  `/issues/n` link to the same repo), never comment text. The page keeps a
+  number only if it is a known issue (open or closed) — `#n` may be a PR or a
+  discussion. Without `issues` in the config any reference counts, unverified.
+- With `issues` on, the Discussions view also loads the issue files and
+  waits for them, so Ideas don't flash "No issue yet".
+- **Sync**: list every discussion number (100/page), detail in aliased
+  batches of 20 (`fetchByNumber(..., "discussion")`), concurrent with the PR
+  and issue syncs; ~20 calls for thunderid's ~320, no change to total time.
+  No history file: the whole set is refetched each run.
+- Times shown are business days, like issues; "Last reply" is calendar time.
+- The view shares `outcome` / `sort` / `page` / search state with Issues;
+  switching views resets them. URL: `view=discussions&category=…`.
+
 ## Groups
 
 - Groups come **only** from the config: `groups[].members`, else Community.
@@ -273,13 +310,13 @@ roadmap project.
   sections; default open PRs, most first); a queued change shows as a tag by
   the login. A row opens `PersonDrawer` (group, counts,
   medians, open PRs → PR drawer, merged PRs → merged drawer).
-- The header switches views (Open PRs / Issues / Trends / People; Issues
-  only with config `issues`); the first-response
+- The header switches views (Open PRs / Issues / Discussions / Trends /
+  People; Issues and Discussions only with their config blocks); the first-response
   tile also opens Trends. There used to be a Board (kanban) view; it was
   dropped, and an old `?view=board` link opens the queue.
 - **Side panels**: one at a time (`panel` in `App.tsx`), linked: a PR's author
   opens the person, a person's PRs open the PR, an issue's linked open PR
-  opens the PR panel. All share `SidePanel` and the
+  opens the PR panel, a discussion's linked issue opens the issue panel. All share `SidePanel` and the
   same `GroupField`. The changes bar hides while a panel is open (the field
   shows the pending change).
 - **Drawer** (open PR): stage, turn, wait, conflict times, group,
@@ -309,6 +346,7 @@ Follow the dataviz rules already applied in `Trends.tsx`:
 | `history.json` | `HISTORY_VERSION` (1) | `{ version, generatedAt, repos: { [repo]: { syncedAt, backfillCursor, backfilled, rows } } }`; row = `[number, title, author, createdAt, mergedAt, mergedBy, firstResponseAt]`, times in Unix seconds |
 | `issue-board.json` | `ISSUE_BOARD_VERSION` (1) | `{ version, generatedAt, projects: ProjectInfo[], open: RawIssue[] }` |
 | `issue-history.json` | `ISSUE_HISTORY_VERSION` (1) | like `history.json`; row = `[number, title, author, createdAt, closedAt, reason ("C"/"N"/"D"), issueType, labels, roadmapAddedAt]` |
+| `discussion-board.json` | `DISCUSSION_BOARD_VERSION` (1) | `{ version, generatedAt, discussions: RawDiscussion[] }` (replies as `{at, author}`, `refs` as issue numbers) |
 | `state.json` | `version: 2` | `{ prs: { "owner/name#n": { m, conflictSince?, conflictResolvedAt? } } }` |
 
 **Bump the version** when a file's shape changes incompatibly. The page shows

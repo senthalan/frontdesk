@@ -64,6 +64,17 @@ const IssuesSchema = z.object({
   highlightLabels: z.array(z.string()).default(["Severity/", "Priority/", "good first issue"]),
 });
 
+// How each discussion category is judged:
+//   answer  answerable (Q&A): answered or not
+//   idea    turned into an issue: a comment or reply links one
+//   list    replied to or not
+// Categories not listed are left out. Tabs follow this order.
+const DiscussionsSchema = z.object({
+  categories: z
+    .record(z.string(), z.enum(["answer", "idea", "list"]))
+    .default({ "Q&A": "answer", Ideas: "idea", General: "list" }),
+});
+
 export const ConfigSchema = z.object({
   title: z.string().min(1).default("PR desk"),
   description: z.string().optional(),
@@ -97,12 +108,15 @@ export const ConfigSchema = z.object({
   bots: z.array(z.string()).default([]),
   // Optional: track issues too (an Issues view). Leave out to turn it off.
   issues: IssuesSchema.optional(),
+  // Optional: track discussions too (a Discussions view).
+  discussions: DiscussionsSchema.optional(),
 });
 
 export type PrDeskConfig = z.infer<typeof ConfigSchema>;
 export type GroupConfig = PrDeskConfig["groups"][number];
 export type IssuesConfig = NonNullable<PrDeskConfig["issues"]>;
 export type ProjectRefConfig = NonNullable<IssuesConfig["roadmap"]>;
+export type DiscussionMode = NonNullable<PrDeskConfig["discussions"]>["categories"][string];
 
 export function parseConfig(raw: unknown): PrDeskConfig {
   const config = ConfigSchema.parse(raw);

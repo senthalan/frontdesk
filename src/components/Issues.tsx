@@ -3,7 +3,7 @@ import { businessDaysBetween } from "../lib/derive";
 import type { PrDeskConfig } from "../lib/config";
 import { KIND_TABS, median, outcomeOrder, type IssueItem, type KindTab, type Outcome } from "../lib/issues";
 import type { IssueBoard } from "../lib/snapshot";
-import { Avatar, Pager, Pill, formatSpan } from "./Parts";
+import { Avatar, Chip, Pager, Pill, formatSpan } from "./Parts";
 
 export type IssueSort = "oldest" | "newest" | "idle" | "closed";
 export const ISSUE_SORTS: { key: IssueSort; label: string }[] = [
@@ -242,18 +242,6 @@ export function Issues({
         <Pager page={current} pages={pages} onPage={goTo} />
       </div>
     </div>
-  );
-}
-
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={on}
-      className={`px-2.5 py-1 rounded-full border text-xs ${on ? "bg-bg border-muted text-fg font-medium" : "border-border text-fg hover:border-muted"}`}
-    >
-      {children}
-    </button>
   );
 }
 

@@ -113,5 +113,13 @@
       "project": 4,
       "statusField": "Status"
     }
+  },
+  "discussions": {
+    "categories": {
+      "Design": "list",
+      "Ideas": "idea",
+      "General": "list",
+      "Q&A": "answer"
+    }
   }
 }
