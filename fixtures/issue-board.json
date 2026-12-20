@@ -1,0 +1,2521 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-20T16:47:24.865Z",
+ "projects": [
+  {
+   "role": "roadmap",
+   "owner": "thunder-id",
+   "number": 6,
+   "title": "Delivery Board",
+   "url": "https://github.com/orgs/thunder-id/projects/6",
+   "statusOptions": [
+    "Backlog",
+    "In Define",
+    "In Design",
+    "In Development",
+    "On Hold",
+    "Done"
+   ],
+   "ok": true
+  },
+  {
+   "role": "triage",
+   "owner": "thunder-id",
+   "number": 4,
+   "title": "Bug Triage Board",
+   "url": "https://github.com/orgs/thunder-id/projects/4",
+   "statusOptions": [
+    "To Triage",
+    "Triaged",
+    "In Progress",
+    "Closed"
+   ],
+   "ok": true
+  }
+ ],
+ "open": [
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 141,
+   "title": "Have ability to support multiple client secrets for OAuth applications",
+   "url": "https://github.com/thunder-id/thunderid/issues/141",
+   "author": "darshanasbg",
+   "createdAt": "2025-06-13T09:20:57Z",
+   "updatedAt": "2025-06-13T09:20:57Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 158,
+   "title": "Remove the usage of additional db script files in the tests",
+   "url": "https://github.com/thunder-id/thunderid/issues/158",
+   "author": "darshanasbg",
+   "createdAt": "2025-06-20T04:05:08Z",
+   "updatedAt": "2025-10-20T07:43:12Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 161,
+   "title": "Avoid duplicating TLS skip-verify in tests",
+   "url": "https://github.com/thunder-id/thunderid/issues/161",
+   "author": "darshanasbg",
+   "createdAt": "2025-06-20T07:25:05Z",
+   "updatedAt": "2025-06-20T07:25:05Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 167,
+   "title": "Bring Organization Concept to the Thunder",
+   "url": "https://github.com/thunder-id/thunderid/issues/167",
+   "author": "darshanasbg",
+   "createdAt": "2025-06-23T17:19:24Z",
+   "updatedAt": "2025-06-23T17:19:24Z",
+   "issueType": null,
+   "labels": [],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 239,
+   "title": "Improve storage mechanism of multi valued properties in the IDP configs",
+   "url": "https://github.com/thunder-id/thunderid/issues/239",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-07-18T06:42:45Z",
+   "updatedAt": "2025-11-03T03:45:30Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "good first issue",
+     "color": "7057ff"
+    },
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 24,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 576,
+     "state": "CLOSED",
+     "url": "https://github.com/thunder-id/thunderid/pull/576"
+    }
+   ],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 255,
+   "title": "Revise the sessionDataStore usage in oauth and authz",
+   "url": "https://github.com/thunder-id/thunderid/issues/255",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-07-22T04:13:10Z",
+   "updatedAt": "2025-07-22T04:13:10Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 271,
+   "title": "Add support for DCR registration with Software Statement",
+   "url": "https://github.com/thunder-id/thunderid/issues/271",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-07-29T04:54:33Z",
+   "updatedAt": "2025-07-29T04:54:33Z",
+   "issueType": null,
+   "labels": [],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 272,
+   "title": "Implement DCR Management Protocol",
+   "url": "https://github.com/thunder-id/thunderid/issues/272",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-07-29T04:57:19Z",
+   "updatedAt": "2025-07-29T04:57:19Z",
+   "issueType": null,
+   "labels": [],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 360,
+   "title": "Define single constant in system/constants to define pagination params",
+   "url": "https://github.com/thunder-id/thunderid/issues/360",
+   "author": "darshanasbg",
+   "createdAt": "2025-09-03T14:41:25Z",
+   "updatedAt": "2025-09-03T14:41:25Z",
+   "issueType": null,
+   "labels": [],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 361,
+   "title": "Improve user attribute handling in flow context and executors",
+   "url": "https://github.com/thunder-id/thunderid/issues/361",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-09-03T16:16:37Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Task",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 443,
+   "title": "Introduce initial IDP meta API",
+   "url": "https://github.com/thunder-id/thunderid/issues/443",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-10-02T07:01:08Z",
+   "updatedAt": "2026-05-25T04:40:45Z",
+   "issueType": null,
+   "labels": [],
+   "milestone": null,
+   "assignees": [],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 478,
+   "title": "Implement Immutable Identity Gateway for Thunder",
+   "url": "https://github.com/thunder-id/thunderid/issues/478",
+   "author": "rajithacharith",
+   "createdAt": "2025-10-10T10:07:59Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "rajithacharith"
+   ],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 524,
+   "title": "[Application Orchestration] Add the self signup/ registration API",
+   "url": "https://github.com/thunder-id/thunderid/issues/524",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-10-15T07:27:18Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Feature",
+   "labels": [],
+   "milestone": null,
+   "assignees": [
+    "ThumulaPerera"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 600,
+   "title": "Use async operations for the startup processes to speedup the startup process",
+   "url": "https://github.com/thunder-id/thunderid/issues/600",
+   "author": "rajithacharith",
+   "createdAt": "2025-10-28T08:11:14Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Task",
+   "labels": [],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 614,
+   "title": "Sample Application is not working in some browsers",
+   "url": "https://github.com/thunder-id/thunderid/issues/614",
+   "author": "KaveeshaPiumini",
+   "createdAt": "2025-10-29T11:15:45Z",
+   "updatedAt": "2026-07-09T16:16:20Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:39Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 659,
+   "title": "Improve flow credentials authentication",
+   "url": "https://github.com/thunder-id/thunderid/issues/659",
+   "author": "ThaminduDilshan",
+   "createdAt": "2025-11-04T04:58:20Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Task",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 896,
+   "title": "Support Runtime-Configurable Base Path for Thunder Apps",
+   "url": "https://github.com/thunder-id/thunderid/issues/896",
+   "author": "brionmario",
+   "createdAt": "2025-12-05T07:56:38Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 897,
+   "title": "[Umbrella ☂️] Enhance Application Onboarding Experience (Continuous Task)",
+   "url": "https://github.com/thunder-id/thunderid/issues/897",
+   "author": "brionmario",
+   "createdAt": "2025-12-05T07:58:45Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Task",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "brionmario"
+   ],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 992,
+   "title": "Ability to store user's preferences in Thunder Platform",
+   "url": "https://github.com/thunder-id/thunderid/issues/992",
+   "author": "brionmario",
+   "createdAt": "2025-12-22T06:01:49Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1073,
+   "title": "Fail to setup on Windows 10 using 'setup.ps1' due to TLS handshake error",
+   "url": "https://github.com/thunder-id/thunderid/issues/1073",
+   "author": "kavindadimuthu",
+   "createdAt": "2026-01-13T12:49:44Z",
+   "updatedAt": "2026-07-09T06:52:17Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:40Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1079,
+   "title": "[Observability] Parent spans are not properly attached to the events",
+   "url": "https://github.com/thunder-id/thunderid/issues/1079",
+   "author": "rajithacharith",
+   "createdAt": "2026-01-14T10:00:59Z",
+   "updatedAt": "2026-07-09T06:51:02Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:42Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1114,
+   "title": "Deployment Profiles Support",
+   "url": "https://github.com/thunder-id/thunderid/issues/1114",
+   "author": "senthalan",
+   "createdAt": "2026-01-18T16:06:34Z",
+   "updatedAt": "2026-05-08T12:39:55Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "senthalan"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1199,
+   "title": "NX doesn't support to include directories outside the existing workspace (frontend)",
+   "url": "https://github.com/thunder-id/thunderid/issues/1199",
+   "author": "brionmario",
+   "createdAt": "2026-01-28T05:59:13Z",
+   "updatedAt": "2026-07-09T16:16:50Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 1,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:43Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1207,
+   "title": "Ability to define multiple locales for the userstore claims",
+   "url": "https://github.com/thunder-id/thunderid/issues/1207",
+   "author": "ThaminduDilshan",
+   "createdAt": "2026-01-28T09:28:51Z",
+   "updatedAt": "2026-05-11T04:48:43Z",
+   "issueType": "Task",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-08-18T09:27:50Z",
+     "fields": {
+      "Status": "Backlog",
+      "Track": "User"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1617,
+   "title": "Signing key selection and rotation",
+   "url": "https://github.com/thunder-id/thunderid/issues/1617",
+   "author": "hwupathum",
+   "createdAt": "2026-03-02T11:35:00Z",
+   "updatedAt": "2026-10-29T08:23:22Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "hwupathum"
+   ],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-26T03:52:34Z",
+     "fields": {
+      "Status": "In Define"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1696,
+   "title": "User schema properties with hyphens fail uniqueness validation",
+   "url": "https://github.com/thunder-id/thunderid/issues/1696",
+   "author": "rajithacharith",
+   "createdAt": "2026-03-06T09:49:44Z",
+   "updatedAt": "2026-10-22T16:06:07Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/Normal",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/UserMgt",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "PasinduYeshan"
+   ],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 3556,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/3556"
+    },
+    {
+     "number": 5184,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/5184"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:45Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1969,
+   "title": "Vitest VSCode extension fails to start",
+   "url": "https://github.com/thunder-id/thunderid/issues/1969",
+   "author": "brionmario",
+   "createdAt": "2026-03-26T14:59:23Z",
+   "updatedAt": "2026-07-09T16:18:44Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:46Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2017,
+   "title": "Use authenticator app codes (TOTP) for sign-in",
+   "url": "https://github.com/thunder-id/thunderid/issues/2017",
+   "author": "ThaminduDilshan",
+   "createdAt": "2026-03-29T17:54:32Z",
+   "updatedAt": "2026-12-04T08:06:29Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/Highest",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-01-1",
+   "assignees": [
+    "samadhisakunika"
+   ],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-12T16:13:09Z",
+     "fields": {
+      "Status": "In Development",
+      "Track": "B2C",
+      "Define Status": "Defined"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2037,
+   "title": "Protect sign-in, sign-up and recovery from bots with Google reCAPTCHA",
+   "url": "https://github.com/thunder-id/thunderid/issues/2037",
+   "author": "ThaminduDilshan",
+   "createdAt": "2026-03-30T04:49:23Z",
+   "updatedAt": "2026-12-03T05:56:03Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/Highest",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-02-1",
+   "assignees": [],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-12T16:04:44Z",
+     "fields": {
+      "Status": "Backlog",
+      "Track": "B2C",
+      "Define Status": "New"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2456,
+   "title": "Introduce resource representation for entities, enabling agent's Resource as a first class component",
+   "url": "https://github.com/thunder-id/thunderid/issues/2456",
+   "author": "thiva-k",
+   "createdAt": "2026-04-27T04:52:27Z",
+   "updatedAt": "2026-11-05T07:31:21Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": "2026-12-1",
+   "assignees": [
+    "sahandilshan"
+   ],
+   "comments": 5,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-08-18T05:52:30Z",
+     "fields": {
+      "Status": "On Hold",
+      "Track": "AgentID",
+      "Define Status": "Accepted"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2484,
+   "title": "Allow declarative HTML/RICH content blocks in layout (or theme) schema",
+   "url": "https://github.com/thunder-id/thunderid/issues/2484",
+   "author": "yomalip",
+   "createdAt": "2026-04-29T03:58:20Z",
+   "updatedAt": "2026-10-23T06:44:10Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-12T05:44:13Z",
+     "fields": {
+      "Status": "Backlog",
+      "Track": "B2C",
+      "Define Status": "New",
+      "Adopter": "WSO2 Cloud"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2651,
+   "title": "UI overlap in user type selection page of self sign up flow",
+   "url": "https://github.com/thunder-id/thunderid/issues/2651",
+   "author": "ShanChathusanda93",
+   "createdAt": "2026-05-11T06:47:37Z",
+   "updatedAt": "2026-10-22T15:59:32Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Type/UX",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:46:58Z",
+     "fields": {
+      "Status": "Triaged"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2690,
+   "title": "An existing user can be invited to the same OU with user disambiguation",
+   "url": "https://github.com/thunder-id/thunderid/issues/2690",
+   "author": "ThaminduDilshan",
+   "createdAt": "2026-05-12T14:43:48Z",
+   "updatedAt": "2026-10-25T14:59:43Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 5384,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/5384"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:46:58Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2926,
+   "title": "Logo URL not validated",
+   "url": "https://github.com/thunder-id/thunderid/issues/2926",
+   "author": "JeethJJ",
+   "createdAt": "2026-05-21T07:36:24Z",
+   "updatedAt": "2026-10-22T15:59:33Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "KD23243"
+   ],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 3470,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/3470"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:01Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3089,
+   "title": "[SCIM] Support SCIM v2.0 Server Protocol for Automated User Provisioning",
+   "url": "https://github.com/thunder-id/thunderid/issues/3089",
+   "author": "ravindu439",
+   "createdAt": "2026-06-02T08:47:51Z",
+   "updatedAt": "2026-10-22T15:57:07Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Theme/UserMgt",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "ravindu439"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-18T15:01:55Z",
+     "fields": {
+      "Status": "Backlog",
+      "Track": "User",
+      "Define Status": "Defined"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3110,
+   "title": "Add MCP tools for resource server management",
+   "url": "https://github.com/thunder-id/thunderid/issues/3110",
+   "author": "sahandilshan",
+   "createdAt": "2026-06-03T06:54:45Z",
+   "updatedAt": "2026-12-01T06:39:02Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "good first issue",
+     "color": "7057ff"
+    },
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/AgentID",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2026-12-1",
+   "assignees": [
+    "lashinijay"
+   ],
+   "comments": 8,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-11-20T08:22:49Z",
+     "fields": {
+      "Track": "AgentID",
+      "Status": "In Development"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3156,
+   "title": "[Docs] Missing scopes for APIs",
+   "url": "https://github.com/thunder-id/thunderid/issues/3156",
+   "author": "AnuradhaSK",
+   "createdAt": "2026-06-04T18:51:22Z",
+   "updatedAt": "2026-08-06T18:50:16Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/High",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "1.0.0",
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:47:03Z",
+     "fields": {
+      "Status": "Triaged"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3228,
+   "title": "[Feature] Declarative roles defined at a parent OU should be inheritable and assignable to child-OU users",
+   "url": "https://github.com/thunder-id/thunderid/issues/3228",
+   "author": "yomalip",
+   "createdAt": "2026-06-09T08:30:51Z",
+   "updatedAt": "2026-11-30T11:54:37Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Theme/B2B",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2026-12-1",
+   "assignees": [
+    "AnuradhaSK"
+   ],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-08-18T06:15:15Z",
+     "fields": {
+      "Status": "In Development",
+      "Track": "B2B",
+      "Define Status": "Defined",
+      "Adopter": "WSO2 Cloud"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3229,
+   "title": "[Feature] Reusable, organization-scoped user-management UI components",
+   "url": "https://github.com/thunder-id/thunderid/issues/3229",
+   "author": "yomalip",
+   "createdAt": "2026-06-09T08:31:03Z",
+   "updatedAt": "2026-10-12T04:55:08Z",
+   "issueType": "Feature",
+   "labels": [],
+   "milestone": null,
+   "assignees": [
+    "AnuradhaSK"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-08-18T06:15:15Z",
+     "fields": {
+      "Status": "Backlog",
+      "Track": "B2B",
+      "Define Status": "Accepted"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3363,
+   "title": "[Docs] Broken \"Get ThunderID\" link in React Quickstart documentation",
+   "url": "https://github.com/thunder-id/thunderid/issues/3363",
+   "author": "Delaksan-Sritharan",
+   "createdAt": "2026-06-17T18:15:03Z",
+   "updatedAt": "2026-07-30T11:14:34Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "Delaksan-Sritharan"
+   ],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 3364,
+     "state": "CLOSED",
+     "url": "https://github.com/thunder-id/thunderid/pull/3364"
+    }
+   ],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3387,
+   "title": "[Umbrella ☂️] SPIFFE support in ThunderID",
+   "url": "https://github.com/thunder-id/thunderid/issues/3387",
+   "author": "sahandilshan",
+   "createdAt": "2026-06-19T05:41:03Z",
+   "updatedAt": "2026-10-19T13:17:01Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/AgentID",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-01-2",
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-19T13:08:08Z",
+     "fields": {
+      "Status": "Backlog",
+      "Track": "AgentID"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3394,
+   "title": "Login session management",
+   "url": "https://github.com/thunder-id/thunderid/issues/3394",
+   "author": "madurangasiriwardena",
+   "createdAt": "2026-06-19T08:42:24Z",
+   "updatedAt": "2026-12-01T06:42:50Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/Highest",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-02-2",
+   "assignees": [
+    "madurangasiriwardena",
+    "UdeshAthukorala"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-18T16:10:05Z",
+     "fields": {
+      "Status": "In Development",
+      "Track": "B2C",
+      "Define Status": "Defined"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3400,
+   "title": "Self-service and admin session management",
+   "url": "https://github.com/thunder-id/thunderid/issues/3400",
+   "author": "madurangasiriwardena",
+   "createdAt": "2026-06-19T09:14:12Z",
+   "updatedAt": "2026-12-01T06:10:01Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/High",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2026-12-1",
+   "assignees": [
+    "madurangasiriwardena",
+    "UdeshAthukorala",
+    "janithjay"
+   ],
+   "comments": 8,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-09-24T05:30:40Z",
+     "fields": {
+      "Status": "In Development",
+      "Track": "B2C",
+      "Define Status": "Defined"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3420,
+   "title": "[Docs] Debugging guide uses outdated/invalid file paths for the user creation flow",
+   "url": "https://github.com/thunder-id/thunderid/issues/3420",
+   "author": "AnuradhaSK",
+   "createdAt": "2026-06-21T15:53:29Z",
+   "updatedAt": "2026-07-09T14:55:34Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/High",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 7345,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/7345"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:44:21Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3434,
+   "title": "Single SMS provider appears selected in flow config but isn't actually configured (no \"not configured\" indication until a second provider is added)",
+   "url": "https://github.com/thunder-id/thunderid/issues/3434",
+   "author": "AnuradhaSK",
+   "createdAt": "2026-06-22T06:38:36Z",
+   "updatedAt": "2026-10-22T15:59:33Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 3558,
+     "state": "CLOSED",
+     "url": "https://github.com/thunder-id/thunderid/pull/3558"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:44:22Z",
+     "fields": {
+      "Status": "Triaged"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3463,
+   "title": "Console user type schema attribute type list issue — enum listed as a type, array/object missing",
+   "url": "https://github.com/thunder-id/thunderid/issues/3463",
+   "author": "AnuradhaSK",
+   "createdAt": "2026-06-22T16:42:58Z",
+   "updatedAt": "2026-10-22T15:59:34Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:44:22Z",
+     "fields": {
+      "Status": "Triaged"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3517,
+   "title": "CIBA: Zero-scope approval must propagate as `access_denied`",
+   "url": "https://github.com/thunder-id/thunderid/issues/3517",
+   "author": "Dilusha-Madushan",
+   "createdAt": "2026-06-24T10:18:05Z",
+   "updatedAt": "2026-07-23T09:18:16Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/STS",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3565,
+   "title": "Glitch in Gate between submitting credentials & navigating to the app",
+   "url": "https://github.com/thunder-id/thunderid/issues/3565",
+   "author": "brionmario",
+   "createdAt": "2026-06-26T07:35:20Z",
+   "updatedAt": "2026-11-18T04:37:19Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/Highest",
+     "color": "ff9900"
+    },
+    {
+     "name": "frontend",
+     "color": "6ffcb0"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 3,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-06-29T17:44:26Z",
+     "fields": {
+      "Status": "Triaged"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3880,
+   "title": "Manage user invites beyond the flow context",
+   "url": "https://github.com/thunder-id/thunderid/issues/3880",
+   "author": "ThaminduDilshan",
+   "createdAt": "2026-07-09T15:54:24Z",
+   "updatedAt": "2026-12-01T12:50:00Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    },
+    {
+     "name": "Theme/UserMgt",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-01-2",
+   "assignees": [
+    "PasinduYeshan"
+   ],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-11-03T07:25:23Z",
+     "fields": {
+      "Status": "On Hold",
+      "Track": "B2C",
+      "Define Status": "New"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4005,
+   "title": "Importing a CORS config through /import endpoint replaces the current CORS allowed origins",
+   "url": "https://github.com/thunder-id/thunderid/issues/4005",
+   "author": "Sadeesha-Sath",
+   "createdAt": "2026-07-15T02:04:01Z",
+   "updatedAt": "2026-08-07T06:09:36Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "1.0.0-rc",
+   "assignees": [
+    "Sadeesha-Sath"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 4006,
+     "state": "CLOSED",
+     "url": "https://github.com/thunder-id/thunderid/pull/4006"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-07-15T02:04:03Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4315,
+   "title": "UserInfo relies on the grant_type claim to reject client_credentials tokens",
+   "url": "https://github.com/thunder-id/thunderid/issues/4315",
+   "author": "Dilusha-Madushan",
+   "createdAt": "2026-07-24T05:07:43Z",
+   "updatedAt": "2026-07-27T13:50:28Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/STS",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4774,
+   "title": "An error message is displayed for a split second when creating a backend service application",
+   "url": "https://github.com/thunder-id/thunderid/issues/4774",
+   "author": "sajitha-tj",
+   "createdAt": "2026-08-10T11:40:55Z",
+   "updatedAt": "2026-10-22T16:06:15Z",
+   "issueType": "Bug",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Priority/Normal",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 5116,
+     "state": "CLOSED",
+     "url": "https://github.com/thunder-id/thunderid/pull/5116"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-08-10T11:40:56Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4905,
+   "title": "Nuxt SDK imports @thunderid/node into the client bundle and breaks Vite",
+   "url": "https://github.com/thunder-id/thunderid/issues/4905",
+   "author": "ZiyamSanthosh",
+   "createdAt": "2026-08-12T20:42:48Z",
+   "updatedAt": "2026-08-14T09:38:19Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": "1.0.0",
+   "assignees": [
+    "ZiyamSanthosh"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 78,
+     "state": "CLOSED",
+     "url": "https://github.com/thunder-id/javascript-sdks/pull/78"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-08-12T20:42:50Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4909,
+   "title": "Configuring `acrValues` on an application breaks every login unless the flow has a LOGIN_OPTIONS node",
+   "url": "https://github.com/thunder-id/thunderid/issues/4909",
+   "author": "sahandilshan",
+   "createdAt": "2026-08-13T03:39:57Z",
+   "updatedAt": "2026-08-13T03:39:57Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Severity/Major",
+     "color": "b60205"
+    },
+    {
+     "name": "Priority/High",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/STS",
+     "color": "dfa48e"
+    },
+    {
+     "name": "backend",
+     "color": "3055d6"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4910,
+   "title": "SSO session reuse silently ignores a new acr_values request, downgrading step-up authentication",
+   "url": "https://github.com/thunder-id/thunderid/issues/4910",
+   "author": "sahandilshan",
+   "createdAt": "2026-08-13T03:40:03Z",
+   "updatedAt": "2026-08-13T03:40:03Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Severity/Major",
+     "color": "b60205"
+    },
+    {
+     "name": "Priority/High",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/STS",
+     "color": "dfa48e"
+    },
+    {
+     "name": "backend",
+     "color": "3055d6"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4961,
+   "title": "`npx thunderid` fails on Windows due to PowerShell version error",
+   "url": "https://github.com/thunder-id/thunderid/issues/4961",
+   "author": "PasinduYeshan",
+   "createdAt": "2026-08-14T09:27:05Z",
+   "updatedAt": "2026-08-14T09:28:52Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "ravindu439"
+   ],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-08-14T09:27:07Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5107,
+   "title": "Deleting a user type does not check whether users still reference it",
+   "url": "https://github.com/thunder-id/thunderid/issues/5107",
+   "author": "Sadeesha-Sath",
+   "createdAt": "2026-08-20T05:56:00Z",
+   "updatedAt": "2026-09-11T04:41:32Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "rajithacharith"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 5362,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/5362"
+    }
+   ],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-08-20T05:56:02Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5112,
+   "title": "No `acr` claim is returned when a client requests `acr_values`",
+   "url": "https://github.com/thunder-id/thunderid/issues/5112",
+   "author": "Thumimku",
+   "createdAt": "2026-08-20T06:56:31Z",
+   "updatedAt": "2026-08-20T06:56:31Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "documentation",
+     "color": "0075ca"
+    },
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "Severity/Minor",
+     "color": "b60205"
+    },
+    {
+     "name": "Priority/Normal",
+     "color": "ff9900"
+    },
+    {
+     "name": "Theme/STS",
+     "color": "dfa48e"
+    },
+    {
+     "name": "backend",
+     "color": "3055d6"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-08-20T06:56:31Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5158,
+   "title": "ThunderID MCP Server Tool Coverage",
+   "url": "https://github.com/thunder-id/thunderid/issues/5158",
+   "author": "brionmario",
+   "createdAt": "2026-08-24T10:34:30Z",
+   "updatedAt": "2026-10-17T01:38:32Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Developer Experience",
+     "color": "f5c27d"
+    },
+    {
+     "name": "Theme/AgentID",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 2,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-09-09T02:55:59Z",
+     "fields": {
+      "Status": "In Define",
+      "Track": "DX",
+      "Define Status": "New"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5160,
+   "title": "ThunderID CLI Command & Capability Coverage",
+   "url": "https://github.com/thunder-id/thunderid/issues/5160",
+   "author": "brionmario",
+   "createdAt": "2026-08-24T11:30:10Z",
+   "updatedAt": "2026-08-25T10:08:55Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Developer Experience",
+     "color": "f5c27d"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-09-09T05:05:29Z",
+     "fields": {
+      "Track": "DX",
+      "Define Status": "New",
+      "Status": "In Define"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5161,
+   "title": "ThunderID Skills Coverage",
+   "url": "https://github.com/thunder-id/thunderid/issues/5161",
+   "author": "brionmario",
+   "createdAt": "2026-08-24T11:30:22Z",
+   "updatedAt": "2026-08-25T07:29:53Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Developer Experience",
+     "color": "f5c27d"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-09-09T05:06:13Z",
+     "fields": {
+      "Status": "In Define",
+      "Track": "DX",
+      "Define Status": "New"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5163,
+   "title": "Gateway operations related components & composables for ThunderID SDKs",
+   "url": "https://github.com/thunder-id/thunderid/issues/5163",
+   "author": "brionmario",
+   "createdAt": "2026-08-24T11:51:10Z",
+   "updatedAt": "2026-08-25T11:32:51Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Developer Experience",
+     "color": "f5c27d"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-09-09T02:55:30Z",
+     "fields": {
+      "Status": "In Define",
+      "Track": "DX",
+      "Define Status": "New"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5276,
+   "title": "OUExecutor skips organization unit creation once the user is already provisioned, blocking \"member of parent OU, admin of new child OU\" flows",
+   "url": "https://github.com/thunder-id/thunderid/issues/5276",
+   "author": "AmshikaH",
+   "createdAt": "2026-09-04T03:54:01Z",
+   "updatedAt": "2026-09-08T09:28:59Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [
+    "AmshikaH"
+   ],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-09-04T03:54:02Z",
+     "fields": {
+      "Status": "In Progress"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5438,
+   "title": "Audit, Observability, and Analytics",
+   "url": "https://github.com/thunder-id/thunderid/issues/5438",
+   "author": "ThumulaPerera",
+   "createdAt": "2026-09-17T08:42:05Z",
+   "updatedAt": "2026-11-13T11:13:22Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/Platform",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-02-2",
+   "assignees": [
+    "ThumulaPerera"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-09-18T09:40:15Z",
+     "fields": {
+      "Status": "On Hold",
+      "Define Status": "Accepted",
+      "Track": "Platform"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5465,
+   "title": "[Feature] Attribute supports for OUs",
+   "url": "https://github.com/thunder-id/thunderid/issues/5465",
+   "author": "AnuradhaSK",
+   "createdAt": "2026-09-20T16:06:10Z",
+   "updatedAt": "2026-12-04T09:31:07Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2B",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-01-1",
+   "assignees": [
+    "VishishtaDilsara"
+   ],
+   "comments": 4,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-09-20T16:06:21Z",
+     "fields": {
+      "Status": "In Design",
+      "Track": "B2B",
+      "Define Status": "New",
+      "Adopter": "WSO2 Cloud"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5625,
+   "title": "[Feature]Support a single user identity with access to multiple organization units (OUs)",
+   "url": "https://github.com/thunder-id/thunderid/issues/5625",
+   "author": "AnuradhaSK",
+   "createdAt": "2026-10-02T19:21:59Z",
+   "updatedAt": "2026-11-30T11:55:52Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2B",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2026-12-1",
+   "assignees": [
+    "ImalshaD"
+   ],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-10-02T19:22:47Z",
+     "fields": {
+      "Status": "On Hold",
+      "Track": "B2B",
+      "Define Status": "Accepted",
+      "Adopter": "WSO2 Cloud"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5714,
+   "title": "Filter resource servers by identifier in GET /resource-servers",
+   "url": "https://github.com/thunder-id/thunderid/issues/5714",
+   "author": "ayeshajay",
+   "createdAt": "2026-10-09T06:57:13Z",
+   "updatedAt": "2026-10-09T06:57:13Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 5761,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/5761"
+    }
+   ],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7025,
+   "title": "Move the CORS, CSP and Account security settings onto the generic server-config hooks",
+   "url": "https://github.com/thunder-id/thunderid/issues/7025",
+   "author": "UdeshAthukorala",
+   "createdAt": "2026-11-23T06:55:52Z",
+   "updatedAt": "2026-11-23T06:55:52Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 7324,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/7324"
+    }
+   ],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7051,
+   "title": "Use an OU picker, limited to the flow's OU subtree, for the parent OU in the OU resolver executor properties panel  Body:",
+   "url": "https://github.com/thunder-id/thunderid/issues/7051",
+   "author": "AmshikaH",
+   "createdAt": "2026-11-25T04:45:07Z",
+   "updatedAt": "2026-11-25T04:45:18Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 7052,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/7052"
+    }
+   ],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7101,
+   "title": "Clean up roles and revoke tokens instead of refusing to unshare a resource server that roles use",
+   "url": "https://github.com/thunder-id/thunderid/issues/7101",
+   "author": "AnuradhaSK",
+   "createdAt": "2026-11-27T05:51:12Z",
+   "updatedAt": "2026-12-14T08:03:23Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 7382,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/7382"
+    }
+   ],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7117,
+   "title": "Make release notes start from the release the new version is actually built on",
+   "url": "https://github.com/thunder-id/thunderid/issues/7117",
+   "author": "Dilusha-Madushan",
+   "createdAt": "2026-11-27T11:21:16Z",
+   "updatedAt": "2026-11-27T16:11:21Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "good first issue",
+     "color": "7057ff"
+    },
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 1,
+   "reactions": 0,
+   "linkedPrs": [
+    {
+     "number": 7126,
+     "state": "OPEN",
+     "url": "https://github.com/thunder-id/thunderid/pull/7126"
+    }
+   ],
+   "projects": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7122,
+   "title": "JavaScript SDK: Sign in again within the session's organization unit",
+   "url": "https://github.com/thunder-id/thunderid/issues/7122",
+   "author": "PasinduYeshan",
+   "createdAt": "2026-11-27T16:19:04Z",
+   "updatedAt": "2026-11-27T16:21:14Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2B",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-11-27T16:20:50Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7123,
+   "title": "JavaScript SDK: Send the re-sign-in authorization request through PAR when the server requires it",
+   "url": "https://github.com/thunder-id/thunderid/issues/7123",
+   "author": "PasinduYeshan",
+   "createdAt": "2026-11-27T16:19:07Z",
+   "updatedAt": "2026-11-27T16:19:07Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 4,
+     "addedAt": "2026-11-27T16:21:34Z",
+     "fields": {
+      "Status": "To Triage"
+     }
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7309,
+   "title": "Send Codes and Links Only to Verified Email or Mobile in Flows",
+   "url": "https://github.com/thunder-id/thunderid/issues/7309",
+   "author": "PasinduYeshan",
+   "createdAt": "2026-12-10T06:02:07Z",
+   "updatedAt": "2026-12-10T06:02:34Z",
+   "issueType": null,
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    }
+   ],
+   "milestone": null,
+   "assignees": [],
+   "comments": 0,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-12-10T06:02:12Z",
+     "fields": {}
+    }
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7310,
+   "title": "Support Self-Service Account Deletion with a Grace Period",
+   "url": "https://github.com/thunder-id/thunderid/issues/7310",
+   "author": "PasinduYeshan",
+   "createdAt": "2026-12-10T06:05:11Z",
+   "updatedAt": "2026-12-20T11:38:58Z",
+   "issueType": "Feature",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Theme/B2C",
+     "color": "dfa48e"
+    },
+    {
+     "name": "Theme/UserMgt",
+     "color": "dfa48e"
+    }
+   ],
+   "milestone": "2027-02-1",
+   "assignees": [
+    "PasinduYeshan"
+   ],
+   "comments": 4,
+   "reactions": 0,
+   "linkedPrs": [],
+   "projects": [
+    {
+     "project": 6,
+     "addedAt": "2026-12-10T06:05:12Z",
+     "fields": {
+      "Status": "In Design",
+      "Track": "User",
+      "Define Status": "Defined"
+     }
+    }
+   ]
+  }
+ ]
+}

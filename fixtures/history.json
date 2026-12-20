@@ -1,0 +1,2713 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-20T16:47:24.865Z",
+ "repos": {
+  "thunder-id/thunderid": {
+   "syncedAt": "2026-12-20T16:47:24.879Z",
+   "backfillCursor": null,
+   "backfilled": true,
+   "rows": [
+    [
+     1,
+     "Add initial server implementation",
+     "ThaminduDilshan",
+     1746194845,
+     1746335962,
+     "darshanasbg",
+     1746194939
+    ],
+    [
+     2,
+     "Fix integration tests with embedded sqlite and refactoring",
+     "ThaminduDilshan",
+     1746337673,
+     1746356124,
+     "darshanasbg",
+     1746355006
+    ],
+    [
+     3,
+     "Add log wrapper and implement scope validation",
+     "ThaminduDilshan",
+     1746371605,
+     1746373344,
+     "darshanasbg",
+     1746373300
+    ],
+    [
+     4,
+     "Add PR builder to automate building and testing the project on pull requests",
+     "darshanasbg",
+     1746379841,
+     1746385183,
+     "ThaminduDilshan",
+     1746385149
+    ],
+    [
+     5,
+     "Minor refactoring",
+     "darshanasbg",
+     1746389587,
+     1746414962,
+     "darshanasbg",
+     1746412490
+    ],
+    [
+     6,
+     "Add more integration tests for client credentials grant",
+     "ThaminduDilshan",
+     1746415505,
+     1746416112,
+     "darshanasbg",
+     1746416045
+    ],
+    [
+     8,
+     "Add initial session data store implementation",
+     "ThaminduDilshan",
+     1746443851,
+     1746454808,
+     "darshanasbg",
+     1746454800
+    ],
+    [
+     9,
+     "Add base cache implementation",
+     "ThaminduDilshan",
+     1746454677,
+     1746454906,
+     "darshanasbg",
+     1746454896
+    ],
+    [
+     10,
+     "Add a simple loginportal to tryout code flow",
+     "ThaminduDilshan",
+     1746524739,
+     1746550856,
+     "darshanasbg",
+     1746545603
+    ],
+    [
+     7,
+     "Introduce Applications API",
+     "darshanasbg",
+     1746416453,
+     1746630934,
+     "darshanasbg",
+     1746418451
+    ],
+    [
+     11,
+     "Add support for basic authorization code grant flow",
+     "ThaminduDilshan",
+     1746556481,
+     1746634074,
+     "ThaminduDilshan",
+     1746585437
+    ],
+    [
+     12,
+     "Fix application api tests",
+     "darshanasbg",
+     1746673625,
+     1746675225,
+     "darshanasbg",
+     1746675140
+    ],
+    [
+     13,
+     "Integrate with embedded sqlite and update readme",
+     "ThaminduDilshan",
+     1746682417,
+     1746682739,
+     "darshanasbg",
+     1746682733
+    ],
+    [
+     14,
+     "Update readme",
+     "ThaminduDilshan",
+     1746682845,
+     1746682941,
+     "darshanasbg",
+     1746682869
+    ],
+    [
+     15,
+     "Update readme curl command",
+     "ThaminduDilshan",
+     1746683373,
+     1746683464,
+     "darshanasbg",
+     1746683458
+    ],
+    [
+     16,
+     "Add default user config",
+     "ThaminduDilshan",
+     1746683998,
+     1746684116,
+     "darshanasbg",
+     1746684108
+    ],
+    [
+     17,
+     "Update readme",
+     "ThaminduDilshan",
+     1746684315,
+     1746684468,
+     "darshanasbg",
+     1746684425
+    ],
+    [
+     19,
+     "Separate out core product runtime and the integration tests to two go modules",
+     "darshanasbg",
+     1746715655,
+     1746727746,
+     "darshanasbg",
+     1746716129
+    ],
+    [
+     18,
+     "Fix init script to accept named arguments and recreate DBs during tests",
+     "ThaminduDilshan",
+     1746713983,
+     1746755252,
+     "darshanasbg",
+     1746755244
+    ],
+    [
+     20,
+     "Rename thunder terms",
+     "ThaminduDilshan",
+     1746729350,
+     1746755391,
+     "darshanasbg",
+     1746755385
+    ],
+    [
+     21,
+     "Restructure internal packages",
+     "darshanasbg",
+     1746784746,
+     1746786100,
+     "darshanasbg",
+     1746785466
+    ],
+    [
+     22,
+     "Move services package to system",
+     "darshanasbg",
+     1746786546,
+     1746788314,
+     "darshanasbg",
+     1746788190
+    ],
+    [
+     23,
+     "Add annotations and generate swagger for application api",
+     "darshanasbg",
+     1746789011,
+     1746810744,
+     "darshanasbg",
+     1746799928
+    ],
+    [
+     24,
+     "Generate server certs during build and refactor the scripts",
+     "ThaminduDilshan",
+     1746871926,
+     1746889888,
+     "darshanasbg",
+     1746889728
+    ],
+    [
+     25,
+     "Rename model.go to oauthapp.go",
+     "darshanasbg",
+     1746894339,
+     1746895860,
+     "ThaminduDilshan",
+     1746895843
+    ],
+    [
+     27,
+     "Improve issue templates and restructure PR template location",
+     "darshanasbg",
+     1747069257,
+     1747124266,
+     "darshanasbg",
+     1747123726
+    ],
+    [
+     28,
+     "Add instructions to run with postgres db and remove the section on running dev env",
+     "darshanasbg",
+     1747133303,
+     1747191099,
+     "darshanasbg",
+     1747136486
+    ],
+    [
+     31,
+     "Add sample client app",
+     "ThaminduDilshan",
+     1747201360,
+     1747202197,
+     "darshanasbg",
+     1747202192
+    ],
+    [
+     29,
+     "Formatting and best practices",
+     "ThaminduDilshan",
+     1747144606,
+     1747233123,
+     "darshanasbg",
+     1747233117
+    ],
+    [
+     32,
+     "Add linter and resolve reported issues",
+     "ThaminduDilshan",
+     1747242318,
+     1747325400,
+     "ThaminduDilshan",
+     1747323557
+    ],
+    [
+     34,
+     "Improve the jwt token generation and sample app token display",
+     "ThaminduDilshan",
+     1747339257,
+     1747363774,
+     "ThaminduDilshan",
+     1747363355
+    ],
+    [
+     33,
+     "Add validations for the auth code flow",
+     "ThaminduDilshan",
+     1747331140,
+     1747392786,
+     "ThaminduDilshan",
+     1747392660
+    ],
+    [
+     35,
+     "Add authenticator model and refactor authn service",
+     "ThaminduDilshan",
+     1747430068,
+     1747502897,
+     "ThaminduDilshan",
+     1747501882
+    ],
+    [
+     37,
+     "Add login with github OIDC authenticator",
+     "ThaminduDilshan",
+     1747585884,
+     1747639487,
+     "darshanasbg",
+     1747588429
+    ],
+    [
+     36,
+     "Add new Gate App for Login and Vite based Oauth sample app",
+     "jeradrutnam",
+     1747584839,
+     1747737289,
+     "ThaminduDilshan",
+     1747587296
+    ],
+    [
+     39,
+     "Remove old loginportal and oauth-client apps",
+     "jeradrutnam",
+     1747739358,
+     1747739530,
+     "jeradrutnam",
+     1747739492
+    ],
+    [
+     40,
+     "Introduce execute function to DBClient",
+     "darshanasbg",
+     1747741704,
+     1747747075,
+     "darshanasbg",
+     1747742333
+    ],
+    [
+     26,
+     "Add initial user API",
+     "darshanasbg",
+     1746979976,
+     1747760329,
+     "darshanasbg",
+     1747136371
+    ],
+    [
+     44,
+     "Add sample postman collection for initial user api",
+     "darshanasbg",
+     1747818072,
+     1747818321,
+     "ThaminduDilshan",
+     1747818307
+    ],
+    [
+     43,
+     "Generate gate app's and sample app's keys and certs during the build",
+     "darshanasbg",
+     1747794632,
+     1747823602,
+     "darshanasbg",
+     1747818474
+    ],
+    [
+     46,
+     "Avoid the need to install packages separately from pnpm start",
+     "darshanasbg",
+     1747830414,
+     1747830767,
+     "darshanasbg",
+     1747830586
+    ],
+    [
+     47,
+     "Make the sample app run command shorter",
+     "darshanasbg",
+     1747830848,
+     1747831176,
+     "darshanasbg",
+     1747831043
+    ],
+    [
+     45,
+     "Update go build command to have OS and version flags",
+     "ThaminduDilshan",
+     1747829899,
+     1747831436,
+     "ThaminduDilshan",
+     1747830516
+    ],
+    [
+     48,
+     "Add the ability to run the sample app without the dev mode",
+     "darshanasbg",
+     1747831300,
+     1747831769,
+     "darshanasbg",
+     1747831417
+    ],
+    [
+     42,
+     "Integrate prettier and eslint to frontend codebase",
+     "DonOmalVindula",
+     1747766319,
+     1747832557,
+     "DonOmalVindula",
+     1747832340
+    ],
+    [
+     52,
+     "Remove pnpm run",
+     "darshanasbg",
+     1747833750,
+     1747833888,
+     "darshanasbg",
+     1747833867
+    ],
+    [
+     55,
+     "Support access control headers and preflight requests across any configured APIs",
+     "ThaminduDilshan",
+     1747840408,
+     1747846622,
+     "ThaminduDilshan",
+     1747843496
+    ],
+    [
+     60,
+     "Add localhost:9001 to allowed origins in the dbscript",
+     "DonOmalVindula",
+     1747914307,
+     1747916866,
+     "DonOmalVindula",
+     1747914394
+    ],
+    [
+     61,
+     "Refactor key generation",
+     "darshanasbg",
+     1747918271,
+     1747921904,
+     "darshanasbg",
+     1747921247
+    ],
+    [
+     56,
+     "Introduce GenerateUUID utility and replace google/uuid usage",
+     "KD23243",
+     1747844809,
+     1747923305,
+     "darshanasbg",
+     1747847008
+    ],
+    [
+     64,
+     "Improve build to pack gate app in the distribution",
+     "jeradrutnam",
+     1748098732,
+     1748241240,
+     "darshanasbg",
+     1748241233
+    ],
+    [
+     66,
+     "Make thunder binary target architecture configurable",
+     "darshanasbg",
+     1748255800,
+     1748259144,
+     "darshanasbg",
+     1748259123
+    ],
+    [
+     67,
+     "Add the release builder",
+     "ThaminduDilshan",
+     1748263826,
+     1748268009,
+     "ThaminduDilshan",
+     1748267853
+    ],
+    [
+     68,
+     "Fix build architecture & OS in git workflows and fix cert path in integration tests",
+     "darshanasbg",
+     1748264785,
+     1748271217,
+     "darshanasbg",
+     1748270039
+    ],
+    [
+     69,
+     "Update release description to include README introduction and license",
+     "ThaminduDilshan",
+     1748270221,
+     1748271502,
+     "ThaminduDilshan",
+     1748270272
+    ],
+    [
+     70,
+     "Update readme to reflect current capabilities",
+     "darshanasbg",
+     1748271314,
+     1748273650,
+     "ThaminduDilshan",
+     1748273328
+    ],
+    [
+     72,
+     "Update readme",
+     "darshanasbg",
+     1748278758,
+     1748279569,
+     "ThaminduDilshan",
+     1748279014
+    ],
+    [
+     71,
+     "Update release workflow and increase test timeout",
+     "ThaminduDilshan",
+     1748276752,
+     1748280411,
+     "darshanasbg",
+     1748280394
+    ],
+    [
+     41,
+     "Add flow executor and graph model",
+     "ThaminduDilshan",
+     1747753786,
+     1748397743,
+     "ThaminduDilshan",
+     1748354378
+    ],
+    [
+     62,
+     "Generate sqlite databases dynamically",
+     "darshanasbg",
+     1748021495,
+     1748406954,
+     "darshanasbg",
+     1748406939
+    ],
+    [
+     6958,
+     "Highlight agent birthright permissions in docs",
+     "Dilusha-Madushan",
+     1794991804,
+     1794994118,
+     "thiva-k",
+     1794992838
+    ],
+    [
+     6959,
+     "Add LFX Health Score badge to README",
+     "darshanasbg",
+     1794991851,
+     1794998459,
+     "darshanasbg",
+     1794992070
+    ],
+    [
+     6964,
+     "Send a bookmarked or shared sign-in page back to its application",
+     "ThaminduDilshan",
+     1794995512,
+     1795011897,
+     "ThaminduDilshan",
+     null
+    ],
+    [
+     6860,
+     "Add the built-in default organization unit type",
+     "VishishtaDilsara",
+     1794810630,
+     1795023788,
+     "AnuradhaSK",
+     1794812137
+    ],
+    [
+     6901,
+     "Add a project deletion check",
+     "KaveeshaPiumini",
+     1794907720,
+     1795066278,
+     "KaveeshaPiumini",
+     1794941285
+    ],
+    [
+     6898,
+     "Remove unused gateway values and page them in the store and console",
+     "bhagyasakalanka",
+     1794901705,
+     1795068343,
+     "KaveeshaPiumini",
+     1794914992
+    ],
+    [
+     6934,
+     "Attach a repeated flow widget after the next free executor, clear of earlier nodes",
+     "KaveeshaPiumini",
+     1794980305,
+     1795072993,
+     "KaveeshaPiumini",
+     1795071103
+    ],
+    [
+     6957,
+     "Always inherit the subject token's token family on token exchange",
+     "UdeshAthukorala",
+     1794990934,
+     1795090068,
+     "thiva-k",
+     1795000515
+    ],
+    [
+     6971,
+     "Add a guide to configure attributes in tokens",
+     "AmshikaH",
+     1795068030,
+     1795093229,
+     "thiva-k",
+     1795092229
+    ],
+    [
+     6986,
+     "Update the event pagee",
+     "sagara-gunathunga",
+     1795122747,
+     1795124122,
+     "sagara-gunathunga",
+     1795123136
+    ],
+    [
+     6619,
+     "Record account lifecycle audit events",
+     "PasinduYeshan",
+     1794138342,
+     1795153295,
+     "ThaminduDilshan",
+     null
+    ],
+    [
+     6880,
+     "Update the CSP UI",
+     "Osara-B",
+     1794825949,
+     1795153880,
+     "brionmario",
+     1794827004
+    ],
+    [
+     6895,
+     "Add docs for flow variables and shared flow list in the mobile SDKs",
+     "AmshikaH",
+     1794897473,
+     1795155186,
+     "thiva-k",
+     null
+    ],
+    [
+     4940,
+     "[Fix #4917] Return correct ID token encryption error",
+     "Aakashwije",
+     1786615937,
+     1795156525,
+     "senthalan",
+     1794976075
+    ],
+    [
+     6995,
+     "Fix password hashing config keys in docs",
+     "Osara-B",
+     1795165015,
+     1795168400,
+     "senthalan",
+     1795167298
+    ],
+    [
+     6711,
+     "Gate Console routes and identity resources on capabilities",
+     "Sadeesha-Sath",
+     1794292498,
+     1795169853,
+     "brionmario",
+     1795168575
+    ],
+    [
+     5236,
+     "Report default session timeouts in the merged server config",
+     "chamals3n4",
+     1788255470,
+     1795172138,
+     "thiva-k",
+     1794981418
+    ],
+    [
+     7000,
+     "List the flow sharing and flow variables APIs in the API reference",
+     "AmshikaH",
+     1795170459,
+     1795173601,
+     "AnuradhaSK",
+     1795171535
+    ],
+    [
+     6978,
+     "Gate Console connection, flow and configuration resources on capabilities",
+     "Sadeesha-Sath",
+     1795078074,
+     1795175195,
+     "brionmario",
+     1795173054
+    ],
+    [
+     7003,
+     "Keep an application's passkey allowed origins on import",
+     "KaveeshaPiumini",
+     1795193891,
+     1795240892,
+     "KaveeshaPiumini",
+     1795239871
+    ],
+    [
+     7011,
+     "Improve token context handling in API authentication",
+     "PasinduYeshan",
+     1795245329,
+     1795325085,
+     "thiva-k",
+     1795323981
+    ],
+    [
+     7008,
+     "Improve token exchange and connection mappings",
+     "PasinduYeshan",
+     1795241187,
+     1795325683,
+     "thiva-k",
+     1795245544
+    ],
+    [
+     6996,
+     "Improve user update checks",
+     "PasinduYeshan",
+     1795165131,
+     1795403728,
+     "ThaminduDilshan",
+     1795402752
+    ],
+    [
+     7012,
+     "Return an undelivered invite link only in onboarding and invitation flows",
+     "PasinduYeshan",
+     1795277534,
+     1795404092,
+     "ThaminduDilshan",
+     1795402973
+    ],
+    [
+     6999,
+     "Use the configured product name in the redirect URI help text",
+     "KaveeshaPiumini",
+     1795169872,
+     1795412334,
+     "KaveeshaPiumini",
+     1795411132
+    ],
+    [
+     6930,
+     "Let the user pick another name when the personal assistant's name is taken",
+     "sajitha-tj",
+     1794976456,
+     1795413277,
+     "thiva-k",
+     1795410242
+    ],
+    [
+     6990,
+     "Move ErrorEssentialConsentDenied to the public providers package",
+     "SajidMannikeri17",
+     1795157919,
+     1795416162,
+     "anushasunkada",
+     1795403180
+    ],
+    [
+     7026,
+     "[1.2.x] Send the revoked token on the DCR revocation probe",
+     "thiva-k",
+     1795417493,
+     1795423047,
+     "ThaminduDilshan",
+     1795418148
+    ],
+    [
+     6997,
+     "Point the security policy and code of conduct references at LFDT",
+     "Thumimku",
+     1795165262,
+     1795426361,
+     "senthalan",
+     1795425209
+    ],
+    [
+     6994,
+     "Ask contributors to get an issue assigned before working on it",
+     "Thumimku",
+     1795164193,
+     1795436084,
+     "senthalan",
+     1795165749
+    ],
+    [
+     7021,
+     "Improve flow input handling",
+     "ThaminduDilshan",
+     1795409326,
+     1795442085,
+     "ThaminduDilshan",
+     1795411486
+    ],
+    [
+     6810,
+     "Add administrator-initiated credential reset",
+     "PasinduYeshan",
+     1794559315,
+     1795448022,
+     "ThaminduDilshan",
+     1795070828
+    ],
+    [
+     7030,
+     "Return configured user claims in device grant tokens",
+     "ImalshaD",
+     1795424715,
+     1795448669,
+     "thiva-k",
+     1795425987
+    ],
+    [
+     6726,
+     "Let flows set the consent validity period and let users choose it",
+     "Dilusha-Madushan",
+     1794309378,
+     1795469811,
+     "ThaminduDilshan",
+     1794323008
+    ],
+    [
+     6676,
+     "Require a project for applications, agents and flows on the Control Plane",
+     "Malith-19",
+     1794218752,
+     1795584520,
+     "senthalan",
+     1794392782
+    ],
+    [
+     6967,
+     "Add hierarchical permissions specification",
+     "Osara-B",
+     1795002281,
+     1795590482,
+     "KaveeshaPiumini",
+     1795582869
+    ],
+    [
+     6818,
+     "[1.2.x] Resolve resource server binding from requested permissions",
+     "anushasunkada",
+     1794591760,
+     1795595513,
+     "anushasunkada",
+     1794975544
+    ],
+    [
+     7005,
+     "Default the passkey relying party ID and name",
+     "KaveeshaPiumini",
+     1795206337,
+     1795598282,
+     "KaveeshaPiumini",
+     1795404133
+    ],
+    [
+     7016,
+     "[1.2.x] Fixed key names in logs",
+     "sacrana0",
+     1795371932,
+     1795598668,
+     "ThaminduDilshan",
+     1795597029
+    ],
+    [
+     7041,
+     "Add a Credential Reset link action to the Console user page",
+     "PasinduYeshan",
+     1795501233,
+     1795599924,
+     "ThaminduDilshan",
+     1795587063
+    ],
+    [
+     6502,
+     "Add the consent validity card in App and Agent edit pages",
+     "Dilusha-Madushan",
+     1793957312,
+     1795608292,
+     "ThaminduDilshan",
+     1795422004
+    ],
+    [
+     6963,
+     "Federated login account syncing",
+     "Sadeesha-Sath",
+     1794993964,
+     1795609954,
+     "ThaminduDilshan",
+     null
+    ],
+    [
+     6795,
+     "Refuse private addresses for admin-configured outbound calls",
+     "bhagyasakalanka",
+     1794511178,
+     1795621722,
+     "ThaminduDilshan",
+     null
+    ],
+    [
+     6985,
+     "Record a direct session for every flow login",
+     "UdeshAthukorala",
+     1795090483,
+     1795621827,
+     "ThaminduDilshan",
+     1795596585
+    ],
+    [
+     7018,
+     "Improve the intent composer and the consent screen with field limits",
+     "thiva-k",
+     1795374601,
+     1795628312,
+     "thiva-k",
+     null
+    ],
+    [
+     6150,
+     "Add read API for SSO sessions",
+     "janithjay",
+     1793168978,
+     1795659599,
+     "ThaminduDilshan",
+     null
+    ],
+    [
+     6796,
+     "Configure SSO session timeouts from the Console without a restart",
+     "UdeshAthukorala",
+     1794511332,
+     1795673553,
+     "ThaminduDilshan",
+     1795156111
+    ],
+    [
+     6970,
+     "Make organization unit types deployable",
+     "VishishtaDilsara",
+     1795067629,
+     1795676618,
+     "AnuradhaSK",
+     1795068856
+    ],
+    [
+     6968,
+     "Name the owner when an agent's owner is not an object",
+     "KaveeshaPiumini",
+     1795008984,
+     1795678237,
+     "KaveeshaPiumini",
+     1795240570
+    ],
+    [
+     7077,
+     "Fit Console builder pages to the viewport",
+     "ThaminduDilshan",
+     1795676077,
+     1795678537,
+     "ThaminduDilshan",
+     1795677325
+    ],
+    [
+     6786,
+     "Keep a session participant's token family when the application signs in again",
+     "UdeshAthukorala",
+     1794475475,
+     1795680140,
+     "ThaminduDilshan",
+     1795408734
+    ],
+    [
+     6759,
+     "Refuse role and group assignments for personal agents",
+     "sajitha-tj",
+     1794386644,
+     1795683512,
+     "thiva-k",
+     1794389719
+    ],
+    [
+     7075,
+     "Add Samples and Wayfinder projects to the sample configs so they import on the Control Plane",
+     "Sadeesha-Sath",
+     1795673614,
+     1795683701,
+     "ThaminduDilshan",
+     1795675431
+    ],
+    [
+     7082,
+     "Sync main into ou attributes",
+     "VishishtaDilsara",
+     1795682902,
+     1795691329,
+     "ThaminduDilshan",
+     null
+    ],
+    [
+     7079,
+     "Add configure-sessions package and add session tabs to console",
+     "janithjay",
+     1795679628,
+     1795700370,
+     "ThaminduDilshan",
+     1795693611
+    ],
+    [
+     5925,
+     "Send group and role names to AuthZEN PDPs and fix PDP connection wizard UX",
+     "Thumimku",
+     1792476984,
+     1795702501,
+     "thiva-k",
+     1792483221
+    ],
+    [
+     7087,
+     "Revoke tokens issued in an organization unit when a resource is unshared from it",
+     "ImalshaD",
+     1795696939,
+     1795709149,
+     "thiva-k",
+     1795698790
+    ],
+    [
+     7086,
+     "Request current value or a recent sign-in on self credential and contact changes",
+     "PasinduYeshan",
+     1795694916,
+     1795715486,
+     "ThaminduDilshan",
+     1795697445
+    ],
+    [
+     7080,
+     "Add resource server sharing backend and UI",
+     "AnuradhaSK",
+     1795681809,
+     1795716708,
+     "thiva-k",
+     null
+    ],
+    [
+     7089,
+     "List direct sessions in the session API",
+     "UdeshAthukorala",
+     1795700357,
+     1795749428,
+     "ThaminduDilshan",
+     1795714809
+    ],
+    [
+     7066,
+     "Improve Federated Login Sync",
+     "Sadeesha-Sath",
+     1795622668,
+     1795755384,
+     "ThaminduDilshan",
+     1795692040
+    ],
+    [
+     7056,
+     "Point the docs at the samples' new paths",
+     "brionmario",
+     1795593890,
+     1795762317,
+     "brionmario",
+     1795756958
+    ],
+    [
+     7106,
+     "Add the B2B application guide to the README Getting Started list",
+     "Dilusha-Madushan",
+     1795761300,
+     1795762975,
+     "ThaminduDilshan",
+     1795761451
+    ],
+    [
+     5905,
+     "Add email and mobile attribute verification specification",
+     "PasinduYeshan",
+     1792409987,
+     1795769170,
+     "thiva-k",
+     1795766584
+    ],
+    [
+     7091,
+     "Enforce ou bounded resource servers for OU usage",
+     "AnuradhaSK",
+     1795719223,
+     1795769607,
+     "AnuradhaSK",
+     null
+    ],
+    [
+     7110,
+     "Accept a project created by the same import when testing a flow import",
+     "Sadeesha-Sath",
+     1795764033,
+     1795772577,
+     "ThaminduDilshan",
+     1795769258
+    ],
+    [
+     7114,
+     "Add a Colombo skyline hero and AAIF partner to the event page",
+     "himeshsiriwardana",
+     1795768675,
+     1795773989,
+     "himeshsiriwardana",
+     1795768961
+    ],
+    [
+     5442,
+     "Add account lock and suspension specification",
+     "PasinduYeshan",
+     1789643051,
+     1795774335,
+     "ThaminduDilshan",
+     1793623857
+    ],
+    [
+     7119,
+     "Send the recipient and message to an SMS gateway when the template is plain text",
+     "KaveeshaPiumini",
+     1795783124,
+     1795973444,
+     "thiva-k",
+     1795889469
+    ],
+    [
+     7105,
+     "Show server field errors on the Gate sign-in page",
+     "madurangasiriwardena",
+     1795760971,
+     1795973496,
+     "thiva-k",
+     1795762128
+    ],
+    [
+     7116,
+     "Allow personal agents to use the Device Authorization Grant",
+     "sajitha-tj",
+     1795774955,
+     1796016803,
+     "thiva-k",
+     1795891855
+    ],
+    [
+     7072,
+     "Bind CIBA and device grant tokens to the login's session",
+     "UdeshAthukorala",
+     1795670232,
+     1796019806,
+     "thiva-k",
+     1795751046
+    ],
+    [
+     6157,
+     "fix(ou): enable read-only view and navigation for declarative organiz…",
+     "rishindu973",
+     1793174271,
+     1796026533,
+     "AnuradhaSK",
+     null
+    ],
+    [
+     7118,
+     "Return invalid_grant when device grant token issuance is refused",
+     "UdeshAthukorala",
+     1795780773,
+     1796029412,
+     "KaveeshaPiumini",
+     1796023712
+    ],
+    [
+     6710,
+     "Add projects documentation",
+     "Malith-19",
+     1794291783,
+     1796038715,
+     "brionmario",
+     null
+    ],
+    [
+     7151,
+     "Fix cross-spawn and react-router security advisories",
+     "Malith-19",
+     1796103809,
+     1796109903,
+     "KaveeshaPiumini",
+     1796104844
+    ],
+    [
+     7136,
+     "Fix CLI E2E for `@next` releases",
+     "brionmario",
+     1796022280,
+     1796109903,
+     "sahandilshan",
+     1796041151
+    ],
+    [
+     6199,
+     "Verify password hashes with their stored algorithm",
+     "hwupathum",
+     1793261457,
+     1796112608,
+     "thiva-k",
+     1795161051
+    ],
+    [
+     7103,
+     "[1.2.x] fixed consent handling when using existing consent",
+     "sacrana0",
+     1795758903,
+     1796112825,
+     "anushasunkada",
+     1795774126
+    ],
+    [
+     6851,
+     "[1.2.x] Move OpenID4VP protocol engine to oauth and add pluggable VC verifier providers",
+     "anushasunkada",
+     1794768640,
+     1796122743,
+     "anushasunkada",
+     1794904499
+    ],
+    [
+     6932,
+     "Build the event bus outside audit",
+     "Thumimku",
+     1794977936,
+     1796128666,
+     "thiva-k",
+     1796120703
+    ],
+    [
+     7150,
+     "Echo X-Request-ID and support AuthZEN batch defaults and evaluations semantic",
+     "Thumimku",
+     1796103339,
+     1796128850,
+     "thiva-k",
+     1796111931
+    ],
+    [
+     7165,
+     "Fix websocket-driver, ws, http-proxy-middleware and minimatch advisories",
+     "sahandilshan",
+     1796188344,
+     1796193848,
+     "sahandilshan",
+     1796188940
+    ],
+    [
+     7148,
+     "Record the initiating client on CIBA and device grant sessions",
+     "UdeshAthukorala",
+     1796100781,
+     1796196990,
+     "thiva-k",
+     1796104628
+    ],
+    [
+     7158,
+     "Fix CIBA suite teardown and max_age=0 integration test flakes",
+     "Sadeesha-Sath",
+     1796116456,
+     1796199938,
+     "KaveeshaPiumini",
+     1796119481
+    ],
+    [
+     7128,
+     "Define storage adapter kinds and keys in the SDK specification",
+     "brionmario",
+     1795980597,
+     1796199938,
+     "brionmario",
+     null
+    ],
+    [
+     7127,
+     "Document keeping SDK sessions in Redis with the storage option",
+     "brionmario",
+     1795978289,
+     1796199938,
+     "brionmario",
+     null
+    ],
+    [
+     7115,
+     "Outline the browser frame of the sign-in preview",
+     "brionmario",
+     1795772110,
+     1796202446,
+     "brionmario",
+     1796200140
+    ],
+    [
+     6807,
+     "Mark every MCP write tool as destructive or not",
+     "xlight05",
+     1794555622,
+     1796202446,
+     "sahandilshan",
+     1794977347
+    ],
+    [
+     7135,
+     "Say why a flow cannot set the credentials of a declarative or deployed user",
+     "KaveeshaPiumini",
+     1796021572,
+     1796203640,
+     "KaveeshaPiumini",
+     1796111216
+    ],
+    [
+     6938,
+     "Name the missing values when an apply is refused for them",
+     "KaveeshaPiumini",
+     1794980987,
+     1796204434,
+     "KaveeshaPiumini",
+     1795757204
+    ],
+    [
+     7160,
+     "Separate pre-releases from GA releases on the releases page",
+     "himeshsiriwardana",
+     1796124388,
+     1796207480,
+     "brionmario",
+     1796204747
+    ],
+    [
+     5517,
+     "Redesign the Get ThunderID page and align the version banner across doc types",
+     "brionmario",
+     1790241813,
+     1796214088,
+     "brionmario",
+     null
+    ],
+    [
+     7155,
+     "Turn on console telemetry from config with the ThunderID API naming rules",
+     "bhagyasakalanka",
+     1796115317,
+     1796215756,
+     "brionmario",
+     1796202618
+    ],
+    [
+     6956,
+     "Reject refresh tokens whose session has expired",
+     "UdeshAthukorala",
+     1794989671,
+     1796222516,
+     "madurangasiriwardena",
+     1795442692
+    ],
+    [
+     7083,
+     "Revoke and notify every participant a sign-out deletes",
+     "UdeshAthukorala",
+     1795683574,
+     1796222632,
+     "madurangasiriwardena",
+     null
+    ],
+    [
+     7113,
+     "Document sharing the System resource server in the B2B quickstarts and sample",
+     "AnuradhaSK",
+     1795768333,
+     1796224973,
+     "AnuradhaSK",
+     1796210101
+    ],
+    [
+     6097,
+     "Add linking support for OpenID4VP holders by issuer and subject",
+     "Sadeesha-Sath",
+     1793081744,
+     1796230021,
+     "thiva-k",
+     1795287596
+    ],
+    [
+     7138,
+     "Add a session revoke API that reports the result per application",
+     "UdeshAthukorala",
+     1796027305,
+     1796236788,
+     "KaveeshaPiumini",
+     1796030584
+    ],
+    [
+     7161,
+     "Add Choreo API Management gateway integration guide",
+     "Thumimku",
+     1796133014,
+     1796275327,
+     "brionmario",
+     1796133786
+    ],
+    [
+     7129,
+     "Validate that every route to provisioning passes a type resolver",
+     "sajitha-tj",
+     1796014435,
+     1796280543,
+     "sahandilshan",
+     1796272838
+    ],
+    [
+     7186,
+     "Merge 1.2.x into fix/issue-5734",
+     "anushasunkada",
+     1796286082,
+     1796286548,
+     "anushasunkada",
+     null
+    ],
+    [
+     7013,
+     "Align MCP application tools with the application API",
+     "PasinduYeshan",
+     1795288738,
+     1796288137,
+     "ThaminduDilshan",
+     1795407947
+    ],
+    [
+     7047,
+     "Delete a flow and its sharing policies in one transaction",
+     "AmshikaH",
+     1795579694,
+     1796288154,
+     "rajithacharith",
+     1796272298
+    ],
+    [
+     7166,
+     "Show an agent that joins a session as an agent, with its name and logo",
+     "UdeshAthukorala",
+     1796198639,
+     1796288636,
+     "madurangasiriwardena",
+     1796213362
+    ],
+    [
+     7102,
+     "Specify the BFF contract and document the SDKs that serve it",
+     "brionmario",
+     1795758771,
+     1796291746,
+     "brionmario",
+     null
+    ],
+    [
+     7172,
+     "[Docs] Add support to set global environment configurations (Server URL, Bearer Token etc) in API docs",
+     "brionmario",
+     1796208680,
+     1796292063,
+     "brionmario",
+     null
+    ],
+    [
+     7191,
+     "Temporarily start the PR Builder from label events",
+     "UdeshAthukorala",
+     1796292066,
+     1796294752,
+     "brionmario",
+     1796293421
+    ],
+    [
+     7162,
+     "Fixed nil metadata issue in OpenID4VPVerify executor",
+     "anushasunkada",
+     1796183520,
+     1796294845,
+     "anushasunkada",
+     null
+    ],
+    [
+     7131,
+     "Revoke sessions from the Console and report the result per participant",
+     "UdeshAthukorala",
+     1796018350,
+     1796301801,
+     "brionmario",
+     1796051846
+    ],
+    [
+     7193,
+     "Wait longer for the drop to end in the schema composer drag test",
+     "UdeshAthukorala",
+     1796298597,
+     1796301852,
+     "brionmario",
+     1796300316
+    ],
+    [
+     7198,
+     "Rename the session subject fields to subjectId and subjectDisplayName",
+     "UdeshAthukorala",
+     1796304751,
+     1796307195,
+     "thiva-k",
+     1796305066
+    ],
+    [
+     7090,
+     "Pass engine OAuth and JWT config to server runtime config",
+     "sacrana0",
+     1795716874,
+     1796319598,
+     "anushasunkada",
+     1796198706
+    ],
+    [
+     7062,
+     "Fix flow engine trace ID and node logging",
+     "Md-Humair-KK",
+     1795604348,
+     1796319725,
+     "anushasunkada",
+     1795612775
+    ],
+    [
+     7214,
+     "Raise DOMPurify to 3.5.0 to fix GHSA-hrxw-jjj6-2g2j",
+     "sahandilshan",
+     1796347769,
+     1796360342,
+     "sahandilshan",
+     1796358731
+    ],
+    [
+     7201,
+     "Upgrade Go to 1.27.4",
+     "hwupathum",
+     1796308529,
+     1796361929,
+     "sahandilshan",
+     1796319065
+    ],
+    [
+     5584,
+     "Drop the default sub attribute now that federated sign-ins resolve through recorded links",
+     "Sadeesha-Sath",
+     1790762058,
+     1796362103,
+     "rajithacharith",
+     1791994123
+    ],
+    [
+     7034,
+     "Add personal agent self-service to the SDK specification",
+     "sajitha-tj",
+     1795427543,
+     1796365164,
+     "brionmario",
+     1796363948
+    ],
+    [
+     7108,
+     "Count a value set again on a gateway as a pending project change",
+     "KaveeshaPiumini",
+     1795763330,
+     1796367118,
+     "KaveeshaPiumini",
+     1796109740
+    ],
+    [
+     7220,
+     "Pass engine OAuth and JWT config to server runtime config",
+     "sacrana0",
+     1796363290,
+     1796369041,
+     "anushasunkada",
+     null
+    ],
+    [
+     6953,
+     "Add LFDT Discord community links to README and docs site",
+     "Thumimku",
+     1794985178,
+     1796374493,
+     "KaveeshaPiumini",
+     1794993528
+    ],
+    [
+     7231,
+     "Simplify the Discord card descriptions",
+     "Thumimku",
+     1796379039,
+     1796382801,
+     "himeshsiriwardana",
+     1796381449
+    ],
+    [
+     7204,
+     "Accept the gate's refusal of a suspended user's revoked token",
+     "Sadeesha-Sath",
+     1796311358,
+     1796384492,
+     "brionmario",
+     1796381625
+    ],
+    [
+     7233,
+     "Refresh websocket-driver to 0.8.3 for two high advisories",
+     "sahandilshan",
+     1796428577,
+     1796454732,
+     "thiva-k",
+     1796453127
+    ],
+    [
+     7234,
+     "Advertise requesting app and credential format to wallets, accept JSON object presentations",
+     "anushasunkada",
+     1796440562,
+     1796562547,
+     "anushasunkada",
+     1796452609
+    ],
+    [
+     7149,
+     "Cap access, refresh and exchanged tokens at the session's absolute deadline",
+     "UdeshAthukorala",
+     1796102571,
+     1796618186,
+     "madurangasiriwardena",
+     1796237206
+    ],
+    [
+     6734,
+     "Carry the acting agent's sub_valid_until in the act claim",
+     "lashinijay",
+     1794314711,
+     1796620994,
+     "sahandilshan",
+     1794980010
+    ],
+    [
+     7183,
+     "List and revoke an agent's own sessions, and give each session its subject type",
+     "UdeshAthukorala",
+     1796273945,
+     1796623420,
+     "sahandilshan",
+     1796279594
+    ],
+    [
+     7182,
+     "Add projectId to flow and resource create examples in docs",
+     "Malith-19",
+     1796268390,
+     1796627083,
+     "brionmario",
+     1796360759
+    ],
+    [
+     7246,
+     "Document the released Python SDK",
+     "sahandilshan",
+     1796621489,
+     1796627659,
+     "sahandilshan",
+     1796622252
+    ],
+    [
+     7219,
+     "Upgrade Oxygen-UI to 0.27.2 and Add new HeaderBreadcrumbs component + Update pnpm to v12.25.1",
+     "jeradrutnam",
+     1796362241,
+     1796628824,
+     "jeradrutnam",
+     1796382083
+    ],
+    [
+     6793,
+     "Let only the management API key call the variable store where one is configured",
+     "bhagyasakalanka",
+     1794491729,
+     1796628824,
+     "rajithacharith",
+     1794546692
+    ],
+    [
+     7207,
+     "List and revoke an agent's own sessions from the Console",
+     "UdeshAthukorala",
+     1796320937,
+     1796629175,
+     "sahandilshan",
+     1796405279
+    ],
+    [
+     7232,
+     "Use a colour skyline illustration in the Community Day Colombo 2026 hero",
+     "himeshsiriwardana",
+     1796387993,
+     1796631366,
+     "jeradrutnam",
+     1796630325
+    ],
+    [
+     6231,
+     "Add the projects specification",
+     "Malith-19",
+     1793341522,
+     1796632322,
+     "rajithacharith",
+     null
+    ],
+    [
+     6080,
+     "Specify the SDKs' full API surface, organization operations and SDK-first development, document mobile management, and build the group and role pages on the SDK",
+     "brionmario",
+     1793019153,
+     1796633730,
+     "brionmario",
+     null
+    ],
+    [
+     7249,
+     "Add a repo-banner skill that renders every ThunderID README banner from one design",
+     "brionmario",
+     1796632443,
+     1796634930,
+     "brionmario",
+     1796633725
+    ],
+    [
+     7189,
+     "Send SDK vulnerability reports to the SDK repositories",
+     "brionmario",
+     1796291805,
+     1796638449,
+     "brionmario",
+     1796352728
+    ],
+    [
+     7141,
+     "Let the Invite executor return the invite link in the flow response",
+     "sajitha-tj",
+     1796030160,
+     1796642053,
+     "sahandilshan",
+     null
+    ],
+    [
+     7238,
+     "Keep an empty allUnits in a parameterized export",
+     "AnuradhaSK",
+     1796581707,
+     1796643831,
+     "AnuradhaSK",
+     1796641384
+    ],
+    [
+     7256,
+     "Hide the Sessions tab on an application's page in the Console",
+     "UdeshAthukorala",
+     1796645627,
+     1796648486,
+     "brionmario",
+     1796647115
+    ],
+    [
+     7045,
+     "Remove a unit's flow values when a connection is unshared from it",
+     "AmshikaH",
+     1795578946,
+     1796706851,
+     "rajithacharith",
+     1796272934
+    ],
+    [
+     7194,
+     "Document connecting the SDKs to a generic OIDC provider",
+     "brionmario",
+     1796301464,
+     1796711131,
+     "brionmario",
+     null
+    ],
+    [
+     6737,
+     "Hide project resources from the organization view lists",
+     "Malith-19",
+     1794323390,
+     1796712176,
+     "rajithacharith",
+     null
+    ],
+    [
+     7197,
+     "Audit session changes and stop dropping bulk sign-out notifications",
+     "UdeshAthukorala",
+     1796303780,
+     1796713807,
+     "madurangasiriwardena",
+     1796305565
+    ],
+    [
+     7267,
+     "Expose OpenID4VP request state in flow additional data",
+     "anushasunkada",
+     1796714214,
+     1796717789,
+     "anushasunkada",
+     null
+    ],
+    [
+     7224,
+     "Explain how to deploy shared changes a project's deploy leaves unticked",
+     "KaveeshaPiumini",
+     1796367150,
+     1796718694,
+     "KaveeshaPiumini",
+     1796635382
+    ],
+    [
+     7146,
+     "Expire tokens this server issued at their exp regardless of leeway",
+     "KaveeshaPiumini",
+     1796064404,
+     1796721047,
+     "KaveeshaPiumini",
+     1796185922
+    ],
+    [
+     7202,
+     "Document post-quantum cryptography features",
+     "hwupathum",
+     1796308712,
+     1796730801,
+     "thiva-k",
+     1796717180
+    ],
+    [
+     7272,
+     "Sync main into feature/ou-attributes",
+     "VishishtaDilsara",
+     1796720634,
+     1796730880,
+     "thiva-k",
+     1796721838
+    ],
+    [
+     7271,
+     "Read the new SDK and sample release tags in the docs",
+     "brionmario",
+     1796717240,
+     1796741043,
+     "brionmario",
+     1796739826
+    ],
+    [
+     7279,
+     "Expose openid4vp request status in the flow execution response",
+     "anushasunkada",
+     1796741410,
+     1796744396,
+     "anushasunkada",
+     null
+    ],
+    [
+     7259,
+     "Move the Python SDK reference to the docs site",
+     "sahandilshan",
+     1796663958,
+     1796792457,
+     "sahandilshan",
+     1796790702
+    ],
+    [
+     6977,
+     "[Rule Engine - 01] Implement rule evaluation logic",
+     "NipuniBhagya",
+     1795076845,
+     1796798008,
+     "madurangasiriwardena",
+     1796275967
+    ],
+    [
+     7242,
+     "Remove SCIM from the published docs",
+     "PasinduYeshan",
+     1796620404,
+     1796822419,
+     "thiva-k",
+     null
+    ],
+    [
+     5511,
+     "Add Resource sharing framework specification",
+     "AnuradhaSK",
+     1790174059,
+     1796830732,
+     "AnuradhaSK",
+     null
+    ],
+    [
+     7221,
+     "End a direct session with its last grant, and stop a sign-in joining a session as it ends",
+     "UdeshAthukorala",
+     1796364864,
+     1796875914,
+     "madurangasiriwardena",
+     null
+    ],
+    [
+     7210,
+     "Add the user sharing and mandatory access delegation specification",
+     "ImalshaD",
+     1796346899,
+     1796882099,
+     "AnuradhaSK",
+     null
+    ],
+    [
+     7276,
+     "Remove isSignOutFlowEnabled from application create and list",
+     "chanuGX",
+     1796728046,
+     1796883490,
+     "brionmario",
+     1796794689
+    ],
+    [
+     7298,
+     "Stop the CLI from signaling itself when a try-out frees the server port",
+     "senthalan",
+     1796836786,
+     1796883490,
+     "brionmario",
+     1796881776
+    ],
+    [
+     7295,
+     "Revoke tokens issued in an organization unit when a resource server is unshared from it",
+     "AnuradhaSK",
+     1796828516,
+     1796883958,
+     "AnuradhaSK",
+     1796834334
+    ],
+    [
+     7307,
+     "Ask for the agent try-out's LLM settings and update the CLI slogan",
+     "brionmario",
+     1796882274,
+     1796885693,
+     "brionmario",
+     1796883981
+    ],
+    [
+     7213,
+     "Add the app-native SSO specification",
+     "ImalshaD",
+     1796346915,
+     1796904246,
+     "rajithacharith",
+     null
+    ],
+    [
+     6367,
+     "[Docs] Add documentation for personal agents",
+     "sajitha-tj",
+     1793786329,
+     1796964915,
+     "sahandilshan",
+     1794975858
+    ],
+    [
+     7121,
+     "Let an agent's external owner verify their email address or mobile number",
+     "thiva-k",
+     1795793226,
+     1796975908,
+     "thiva-k",
+     1796199750
+    ],
+    [
+     7331,
+     "Fail the Send Email step when the provider cannot deliver",
+     "KaveeshaPiumini",
+     1796928907,
+     1796978196,
+     "KaveeshaPiumini",
+     1796968513
+    ],
+    [
+     7317,
+     "Exclude declarative groups from the group export",
+     "jananga99",
+     1796893275,
+     1796984048,
+     "rajithacharith",
+     1796965943
+    ],
+    [
+     7329,
+     "List organization-level groups and roles in a project flow's Provisioning step",
+     "KaveeshaPiumini",
+     1796916113,
+     1796986537,
+     "KaveeshaPiumini",
+     1796985486
+    ],
+    [
+     7338,
+     "Restore the PR Builder Trigger workflow",
+     "VIHANGAGIT",
+     1796963969,
+     1796988089,
+     "brionmario",
+     1796981193
+    ],
+    [
+     7217,
+     "sdjwt verifier fixes",
+     "sacrana0",
+     1796358956,
+     1797085679,
+     "anushasunkada",
+     1796984474
+    ],
+    [
+     7245,
+     "Return a flow error when the SMS provider fails or does not answer",
+     "KaveeshaPiumini",
+     1796620998,
+     1797168089,
+     "KaveeshaPiumini",
+     1796977283
+    ],
+    [
+     7296,
+     "Move OpenID4VP wallet protocol to the OAuth2 layer and pass the full presentation to the authn provider",
+     "anushasunkada",
+     1796835380,
+     1797185499,
+     "anushasunkada",
+     1796984466
+    ],
+    [
+     7343,
+     "[Docs] Add SDK documentation for personal agent self-service",
+     "sajitha-tj",
+     1796968796,
+     1797222824,
+     "thiva-k",
+     1796977036
+    ],
+    [
+     7312,
+     "Let projects manage chosen resource types",
+     "Malith-19",
+     1796884896,
+     1797224893,
+     "rajithacharith",
+     1796978722
+    ],
+    [
+     7274,
+     "Report a rejected federated token request as a client error",
+     "KaveeshaPiumini",
+     1796725050,
+     1797227613,
+     "KaveeshaPiumini",
+     null
+    ],
+    [
+     7321,
+     "Create versions from the default gateway and deploy them to any runtime",
+     "rajithacharith",
+     1796896113,
+     1797229801,
+     "rajithacharith",
+     null
+    ],
+    [
+     7376,
+     "sdjwt verifier fixes",
+     "sacrana0",
+     1797230209,
+     1797231113,
+     "anushasunkada",
+     1797231091
+    ],
+    [
+     7017,
+     "Advertise protected resources and accept PS384 signatures",
+     "thiva-k",
+     1795373099,
+     1797232039,
+     "thiva-k",
+     1797227994
+    ],
+    [
+     7042,
+     "[1.2.x] Pass context through entity and actor providers",
+     "Md-Humair-KK",
+     1795520279,
+     1797232405,
+     "thiva-k",
+     1795586914
+    ],
+    [
+     7377,
+     "Name the Gate's select fields by their labels",
+     "ImalshaD",
+     1797230622,
+     1797238071,
+     "thiva-k",
+     1797233980
+    ],
+    [
+     7152,
+     "Model the wallet credential issuer as a connection",
+     "Sadeesha-Sath",
+     1796104256,
+     1797238652,
+     "thiva-k",
+     null
+    ],
+    [
+     7389,
+     "[1.2.x] Fix high and critical pnpm audit advisories",
+     "ThaminduDilshan",
+     1797240757,
+     1797242244,
+     "thiva-k",
+     1797242236
+    ],
+    [
+     7371,
+     "Show project managed types in the console",
+     "Malith-19",
+     1797225773,
+     1797245904,
+     "brionmario",
+     null
+    ],
+    [
+     7248,
+     "Update left nav terminology for \"authorization intents\" and \"VC verification/issuance profiles\"",
+     "jeradrutnam",
+     1796630618,
+     1797250014,
+     "jeradrutnam",
+     1797049740
+    ],
+    [
+     7209,
+     "2810 - Add POST /openid4vp/request endpoint",
+     "Md-Humair-KK",
+     1796323484,
+     1797265173,
+     "anushasunkada",
+     1796371755
+    ],
+    [
+     7378,
+     "Remove the Admin Console from the Data Plane",
+     "rajithacharith",
+     1797230969,
+     1797266971,
+     "rajithacharith",
+     1797241562
+    ],
+    [
+     7413,
+     "Migrate oxygen-ui to v1.0.0",
+     "jeradrutnam",
+     1797258651,
+     1797270236,
+     "jeradrutnam",
+     1797261375
+    ],
+    [
+     6984,
+     "Let a CIBA flow call an existing authentication flow",
+     "Dilusha-Madushan",
+     1795089143,
+     1797278951,
+     "thiva-k",
+     null
+    ],
+    [
+     7414,
+     "Address project managed types review follow-ups",
+     "Malith-19",
+     1797261132,
+     1797307988,
+     "jeradrutnam",
+     1797306873
+    ],
+    [
+     7359,
+     "Say the account does not match when a federated sign-in finds another user",
+     "KaveeshaPiumini",
+     1797104675,
+     1797317310,
+     "KaveeshaPiumini",
+     1797316158
+    ],
+    [
+     7392,
+     "Leave the default resource server choice unticked when creating one",
+     "KaveeshaPiumini",
+     1797242045,
+     1797317353,
+     "KaveeshaPiumini",
+     1797316413
+    ],
+    [
+     7226,
+     "Detach suspended applications and agents from their sessions",
+     "UdeshAthukorala",
+     1796368525,
+     1797322437,
+     "madurangasiriwardena",
+     1796453817
+    ],
+    [
+     7425,
+     "Update left navigation grouping",
+     "jeradrutnam",
+     1797317962,
+     1797323630,
+     "jeradrutnam",
+     1797319672
+    ],
+    [
+     7391,
+     "Ask for confirmation before removing a role assignment",
+     "KaveeshaPiumini",
+     1797241577,
+     1797344450,
+     "KaveeshaPiumini",
+     1797328696
+    ],
+    [
+     6347,
+     "Add contact verification use case docs",
+     "PasinduYeshan",
+     1793772062,
+     1797399410,
+     "ThaminduDilshan",
+     1795325151
+    ],
+    [
+     7451,
+     "Accept notification templates on configuration import",
+     "Malith-19",
+     1797396315,
+     1797399720,
+     "KaveeshaPiumini",
+     1797397977
+    ],
+    [
+     7208,
+     "Refuse a project deploy up front when it leaves out what a selected change needs",
+     "KaveeshaPiumini",
+     1796321221,
+     1797399720,
+     "KaveeshaPiumini",
+     null
+    ],
+    [
+     7386,
+     "Update OpenChoreo to OpenRiti in ADOPTERS.md",
+     "kavishkafernando",
+     1797238542,
+     1797401122,
+     "senthalan",
+     1797332662
+    ],
+    [
+     7437,
+     "[1.1.x] Raise npm dependencies to fix 18 security advisories",
+     "sahandilshan",
+     1797326810,
+     1797401799,
+     "ThaminduDilshan",
+     1797327002
+    ],
+    [
+     7372,
+     "Name the default self-service flows in `GET /users/me/meta`",
+     "PasinduYeshan",
+     1797226031,
+     1797411712,
+     "ThaminduDilshan",
+     1797231467
+    ],
+    [
+     7446,
+     "Export and import through the default gateway on the Control Plane",
+     "Malith-19",
+     1797390431,
+     1797412437,
+     "rajithacharith",
+     null
+    ],
+    [
+     7426,
+     "Document org permissions and the capabilities endpoint",
+     "Sadeesha-Sath",
+     1797318382,
+     1797413220,
+     "ThaminduDilshan",
+     1797410826
+    ],
+    [
+     7438,
+     "[1.0.x] Update npm dependencies to fix 18 security advisories",
+     "sahandilshan",
+     1797327766,
+     1797413520,
+     "sahandilshan",
+     1797328206
+    ],
+    [
+     7452,
+     "Set UPDATED_AT when a sharing policy or an overlay value changes",
+     "ImalshaD",
+     1797397783,
+     1797415728,
+     "AnuradhaSK",
+     1797402980
+    ],
+    [
+     7445,
+     "Add empty listing illustrations + left nav icon update",
+     "jeradrutnam",
+     1797351970,
+     1797418833,
+     "jeradrutnam",
+     1797414861
+    ],
+    [
+     7463,
+     "Reject SD-JWT VCs that are expired, not yet valid, or missing exp",
+     "Malith-19",
+     1797412905,
+     1797426624,
+     "senthalan",
+     1797414872
+    ],
+    [
+     7448,
+     "Leave project resources out of Data Plane organization lists",
+     "Malith-19",
+     1797394748,
+     1797431548,
+     "rajithacharith",
+     null
+    ],
+    [
+     7472,
+     "Raise Vite to 8.1.7 to fix GHSA-p4f5-76q4-ffq7",
+     "sahandilshan",
+     1797449441,
+     1797484710,
+     "ThaminduDilshan",
+     1797483270
+    ],
+    [
+     7342,
+     "Leave a deleted theme or layout out of an export",
+     "KaveeshaPiumini",
+     1796968182,
+     1797486329,
+     "KaveeshaPiumini",
+     1797399491
+    ],
+    [
+     7435,
+     "Ask for confirmation before removing a group member",
+     "KaveeshaPiumini",
+     1797324285,
+     1797487898,
+     "KaveeshaPiumini",
+     1797481710
+    ],
+    [
+     7419,
+     "Add session management to the B2C use cases",
+     "UdeshAthukorala",
+     1797312006,
+     1797488081,
+     "ThaminduDilshan",
+     1797486630
+    ],
+    [
+     7440,
+     "Pick the roles of a role executor by name instead of typing their IDs",
+     "KaveeshaPiumini",
+     1797327991,
+     1797489346,
+     "KaveeshaPiumini",
+     1797487506
+    ],
+    [
+     7287,
+     "Add the HTTP email provider use cases and specification",
+     "ThaminduR",
+     1796795394,
+     1797489346,
+     "rajithacharith",
+     1796820690
+    ],
+    [
+     5832,
+     "Add personal assistant agents specification",
+     "sajitha-tj",
+     1792047869,
+     1797491471,
+     "sahandilshan",
+     1792732484
+    ],
+    [
+     7467,
+     "Check the default gateway before deleting a project",
+     "Malith-19",
+     1797427543,
+     1797493939,
+     "rajithacharith",
+     null
+    ],
+    [
+     7206,
+     "Add TOTP enrollment and sign-in through flows",
+     "samadhisakunika",
+     1796315449,
+     1797494569,
+     "ThaminduDilshan",
+     null
+    ],
+    [
+     7301,
+     "Import a Device Grant flow after the flows it calls",
+     "Dilusha-Madushan",
+     1796871785,
+     1797498796,
+     "rajithacharith",
+     1797497338
+    ],
+    [
+     7474,
+     "Require a confidential client for CIBA",
+     "Dilusha-Madushan",
+     1797481768,
+     1797504633,
+     "sahandilshan",
+     1797489819
+    ],
+    [
+     7422,
+     "Rename \"Assign in Access\" to \"View in Access\" on the agent overview",
+     "Dilusha-Madushan",
+     1797314783,
+     1797504914,
+     "sahandilshan",
+     1797314980
+    ],
+    [
+     7495,
+     "[1.2.x] Raise Vite to 8.1.7 to fix GHSA-p4f5-76q4-ffq7",
+     "DonOmalVindula",
+     1797510279,
+     1797528717,
+     "DonOmalVindula",
+     1797511604
+    ],
+    [
+     7469,
+     "Exclude hidden Console apps from the CP home page application count",
+     "Malith-19",
+     1797437485,
+     1797543330,
+     "jeradrutnam",
+     1797542171
+    ],
+    [
+     7496,
+     "[1.1.x] Raise Vite to 8.1.7 to fix GHSA-p4f5-76q4-ffq7",
+     "DonOmalVindula",
+     1797510285,
+     1797566125,
+     "sahandilshan",
+     1797528792
+    ],
+    [
+     7506,
+     "[1.0.x] Raise Vite to 8.1.7 to fix GHSA-p4f5-76q4-ffq7",
+     "sahandilshan",
+     1797535691,
+     1797566150,
+     "sahandilshan",
+     1797566125
+    ],
+    [
+     7485,
+     "[1.2.x] Page the Console Users list on the server",
+     "DonOmalVindula",
+     1797494629,
+     1797567403,
+     "DonOmalVindula",
+     1797567400
+    ],
+    [
+     7320,
+     "Remove isSignOutFlowEnabled from the organization unit model and edit page",
+     "chanuGX",
+     1796895469,
+     1797570187,
+     "brionmario",
+     1797497383
+    ],
+    [
+     7484,
+     "[1.1.x] Page the Console Users list on the server",
+     "DonOmalVindula",
+     1797494328,
+     1797571632,
+     "DonOmalVindula",
+     1797571192
+    ],
+    [
+     7491,
+     "Sync main into feature/ou-attributes",
+     "VishishtaDilsara",
+     1797502865,
+     1797571886,
+     "ThaminduDilshan",
+     1797571336
+    ],
+    [
+     7511,
+     "[1.2.x] Show the Users grid as loading while the next page is fetched",
+     "DonOmalVindula",
+     1797570917,
+     1797571991,
+     "DonOmalVindula",
+     1797571179
+    ],
+    [
+     7409,
+     "Cover the REPL try-outs in the CLI e2e suite",
+     "brionmario",
+     1797246954,
+     1797572781,
+     "brionmario",
+     1797571280
+    ],
+    [
+     7500,
+     "Clear the default resource server setting when its resource server is deleted",
+     "ImalshaD",
+     1797513653,
+     1797572824,
+     "rajithacharith",
+     1797516406
+    ],
+    [
+     7483,
+     "Page the Console Users list on the server",
+     "DonOmalVindula",
+     1797494313,
+     1797573173,
+     "DonOmalVindula",
+     1797571202
+    ],
+    [
+     6931,
+     "Add the session and token lifecycle specification",
+     "UdeshAthukorala",
+     1794976608,
+     1797574382,
+     "ThaminduDilshan",
+     1797398626
+    ],
+    [
+     7459,
+     "Give each Forward-port job only the permissions its GITHUB_TOKEN needs",
+     "VIHANGAGIT",
+     1797410017,
+     1797578054,
+     "rajithacharith",
+     1797573668
+    ],
+    [
+     7417,
+     "fix(docs): resolve inline code overflow and wrapping",
+     "savisaluwadana",
+     1797277994,
+     1797581327,
+     "himeshsiriwardana",
+     1797570626
+    ],
+    [
+     7153,
+     "Add MCP tools to register and manage resource servers",
+     "lashinijay",
+     1796107221,
+     1797585177,
+     "sahandilshan",
+     null
+    ],
+    [
+     7519,
+     "Ship the quickstart pack without the Data Plane console",
+     "rajithacharith",
+     1797581463,
+     1797587783,
+     "rajithacharith",
+     1797582906
+    ],
+    [
+     7516,
+     "Run the E2E suite through the Control Plane console",
+     "rajithacharith",
+     1797576246,
+     1797587785,
+     null,
+     null
+    ],
+    [
+     7503,
+     "Exchange the vanilla sample's auth assertion for an access token",
+     "ImalshaD",
+     1797514843,
+     1797589492,
+     "rajithacharith",
+     1797561683
+    ],
+    [
+     7430,
+     "Bug fixes in OpenID4VP and add integration tests",
+     "anushasunkada",
+     1797320085,
+     1797590190,
+     "ThaminduDilshan",
+     1797331561
+    ],
+    [
+     7055,
+     "Let a person try again after a failed passkey step",
+     "KaveeshaPiumini",
+     1795588640,
+     1797767649,
+     "KaveeshaPiumini",
+     1795783014
+    ]
+   ]
+  }
+ }
+}

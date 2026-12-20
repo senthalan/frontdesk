@@ -1,0 +1,5456 @@
+[
+ {
+  "id": "thunder-id/thunderid#141",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "open",
+   "label": "Open",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 395.381,
+  "idleDays": 395.381,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#158",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "open",
+   "label": "Open",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 390.601,
+  "idleDays": 304.449,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#161",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "open",
+   "label": "Open",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 390.462,
+  "idleDays": 390.462,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#167",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "needs_type",
+   "label": "Needs a type",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 389.049,
+  "idleDays": 389.049,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#239",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "open",
+   "label": "Open",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 370.491,
+  "idleDays": 294.614,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#255",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "open",
+   "label": "Open",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 368.595,
+  "idleDays": 368.595,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#271",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "needs_type",
+   "label": "Needs a type",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 363.566,
+  "idleDays": 363.566,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#272",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "needs_type",
+   "label": "Needs a type",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 363.564,
+  "idleDays": 363.564,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#360",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "needs_type",
+   "label": "Needs a type",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 337.159,
+  "idleDays": 337.159,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#361",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "task",
+   "label": "Task",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 337.093,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#443",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "needs_type",
+   "label": "Needs a type",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 316.478,
+  "idleDays": 149.576,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#478",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "not_on_roadmap",
+   "label": "Not on roadmap",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 310.349,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#524",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "not_on_roadmap",
+   "label": "Not on roadmap",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 307.46,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#600",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "task",
+   "label": "Task",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 298.43,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#614",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 297.302,
+  "idleDays": 116.093,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#659",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "task",
+   "label": "Task",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 293.564,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#896",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "not_on_roadmap",
+   "label": "Not on roadmap",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 270.44,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#897",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "task",
+   "label": "Task",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 270.438,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#992",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "not_on_roadmap",
+   "label": "Not on roadmap",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 259.52,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1073",
+  "group": "community",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 243.236,
+  "idleDays": 116.485,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1079",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 242.353,
+  "idleDays": 116.485,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1114",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "not_on_roadmap",
+   "label": "Not on roadmap",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 240,
+  "idleDays": 160.243,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1199",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 232.521,
+  "idleDays": 116.092,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1207",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "task",
+   "label": "Task",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 232.376,
+  "idleDays": 159.57,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T09:27:50Z"
+ },
+ {
+  "id": "thunder-id/thunderid#1617",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Define",
+   "label": "Roadmap · In Define",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 209.288,
+  "idleDays": 36.421,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-26T03:52:34Z"
+ },
+ {
+  "id": "thunder-id/thunderid#1696",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 205.361,
+  "idleDays": 41.1,
+  "reason": null,
+  "highlights": [
+   "Priority/Normal"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1969",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 191.146,
+  "idleDays": 116.091,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#2017",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Development",
+   "label": "Roadmap · In Development",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 190,
+  "idleDays": 10.433,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-10-12T16:13:09Z"
+ },
+ {
+  "id": "thunder-id/thunderid#2037",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:Backlog",
+   "label": "Roadmap · Backlog",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 189.57,
+  "idleDays": 11.524,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-10-12T16:04:44Z"
+ },
+ {
+  "id": "thunder-id/thunderid#2456",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:On Hold",
+   "label": "Roadmap · On Hold",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 169.568,
+  "idleDays": 31.457,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T05:52:30Z"
+ },
+ {
+  "id": "thunder-id/thunderid#2484",
+  "group": "community",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:Backlog",
+   "label": "Roadmap · Backlog",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 167.605,
+  "idleDays": 40.49,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-12T05:44:13Z"
+ },
+ {
+  "id": "thunder-id/thunderid#2651",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:Triaged",
+   "label": "Triaged",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 159.488,
+  "idleDays": 41.104,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#2690",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 158.157,
+  "idleDays": 40,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#2926",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 151.454,
+  "idleDays": 41.104,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3089",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:Backlog",
+   "label": "Roadmap · Backlog",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 143.404,
+  "idleDays": 41.106,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-18T15:01:55Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3110",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Development",
+   "label": "Roadmap · In Development",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 142.483,
+  "idleDays": 13.494,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": "2026-11-20T08:22:49Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3156",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:Triaged",
+   "label": "Triaged",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 140.985,
+  "idleDays": 95.986,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3228",
+  "group": "community",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Development",
+   "label": "Roadmap · In Development",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 138.416,
+  "idleDays": 14.275,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T06:15:15Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3229",
+  "group": "community",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:Backlog",
+   "label": "Roadmap · Backlog",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 138.416,
+  "idleDays": 49.566,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T06:15:15Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3363",
+  "group": "community",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "untriaged",
+   "label": "Not on triage board",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 132.01,
+  "idleDays": 101.302,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3387",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:Backlog",
+   "label": "Roadmap · Backlog",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 130.534,
+  "idleDays": 44.217,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-19T13:08:08Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3394",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Development",
+   "label": "Roadmap · In Development",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 130.408,
+  "idleDays": 13.491,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-10-18T16:10:05Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3400",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Development",
+   "label": "Roadmap · In Development",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 130.386,
+  "idleDays": 13.514,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": "2026-09-24T05:30:40Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3420",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 130,
+  "idleDays": 116.149,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3434",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:Triaged",
+   "label": "Triaged",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 129.494,
+  "idleDays": 41.104,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3463",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:Triaged",
+   "label": "Triaged",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 129.074,
+  "idleDays": 41.104,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3517",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "untriaged",
+   "label": "Not on triage board",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 127.342,
+  "idleDays": 106.383,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3565",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:Triaged",
+   "label": "Triaged",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 125.455,
+  "idleDays": 22.578,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3880",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:On Hold",
+   "label": "Roadmap · On Hold",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 116.108,
+  "idleDays": 13.236,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-03T07:25:23Z"
+ },
+ {
+  "id": "thunder-id/thunderid#4005",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:In Progress",
+   "label": "In Progress",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 112.685,
+  "idleDays": 95.514,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4315",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "untriaged",
+   "label": "Not on triage board",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 105.557,
+  "idleDays": 104.194,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4774",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:In Progress",
+   "label": "In Progress",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 94.284,
+  "idleDays": 41.1,
+  "reason": null,
+  "highlights": [
+   "Priority/Normal"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4905",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:In Progress",
+   "label": "In Progress",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 91.908,
+  "idleDays": 90.369,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4909",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "untriaged",
+   "label": "Not on triage board",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 91.618,
+  "idleDays": 91.618,
+  "reason": null,
+  "highlights": [
+   "Severity/Major",
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4910",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "untriaged",
+   "label": "Not on triage board",
+   "tone": "warn",
+   "open": true
+  },
+  "ageDays": 91.618,
+  "idleDays": 91.618,
+  "reason": null,
+  "highlights": [
+   "Severity/Major",
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4961",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:In Progress",
+   "label": "In Progress",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 90.377,
+  "idleDays": 90.376,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5107",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 86.524,
+  "idleDays": 70.575,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5112",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 86.482,
+  "idleDays": 86.482,
+  "reason": null,
+  "highlights": [
+   "Severity/Minor",
+   "Priority/Normal"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5158",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Define",
+   "label": "Roadmap · In Define",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 84.33,
+  "idleDays": 45,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-09T02:55:59Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5160",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Define",
+   "label": "Roadmap · In Define",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 84.292,
+  "idleDays": 83.348,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-09T05:05:29Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5161",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Define",
+   "label": "Roadmap · In Define",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 84.291,
+  "idleDays": 83.458,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-09T05:06:13Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5163",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Define",
+   "label": "Roadmap · In Define",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 84.277,
+  "idleDays": 83.29,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-09T02:55:30Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5276",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "triage:In Progress",
+   "label": "In Progress",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 75.608,
+  "idleDays": 73.376,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5438",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:On Hold",
+   "label": "Roadmap · On Hold",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 66.408,
+  "idleDays": 25.303,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-18T09:40:15Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5465",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Design",
+   "label": "Roadmap · In Design",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 65,
+  "idleDays": 10.374,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-20T16:06:21Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5625",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:On Hold",
+   "label": "Roadmap · On Hold",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 55,
+  "idleDays": 14.274,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-02T19:22:47Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5714",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 50.481,
+  "idleDays": 50.481,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7025",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 19.482,
+  "idleDays": 19.482,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7051",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 17.573,
+  "idleDays": 17.573,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7101",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 15.527,
+  "idleDays": 4.435,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7117",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "fix_in_review",
+   "label": "Fix in review",
+   "tone": "info",
+   "open": true
+  },
+  "ageDays": 15.298,
+  "idleDays": 15.096,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7122",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 15.091,
+  "idleDays": 15.089,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7123",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "triage:To Triage",
+   "label": "To Triage",
+   "tone": "neutral",
+   "open": true
+  },
+  "ageDays": 15.091,
+  "idleDays": 15.091,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7309",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:",
+   "label": "On roadmap",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 6.519,
+  "idleDays": 6.519,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-12-10T06:02:12Z"
+ },
+ {
+  "id": "thunder-id/thunderid#7310",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "roadmap:In Design",
+   "label": "Roadmap · In Design",
+   "tone": "ok",
+   "open": true
+  },
+  "ageDays": 6.517,
+  "idleDays": 0,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-12-10T06:05:12Z"
+ },
+ {
+  "id": "thunder-id/thunderid#54",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.077,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#59",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_not_planned",
+   "label": "Closed · not planned",
+   "tone": "neutral",
+   "open": false
+  },
+  "ageDays": 0.002,
+  "idleDays": null,
+  "reason": "Duplicate",
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#49",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.044,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#51",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.53,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#50",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.757,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#79",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.164,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#78",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.978,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#81",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.82,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#97",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#120",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.066,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#83",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 10.521,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#174",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#175",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#176",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#177",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#179",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#178",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.576,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#137",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 12.06,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#140",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 13.473,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#203",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.994,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#82",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 35.7,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#241",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.015,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#243",
+  "group": "community",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.807,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#240",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 11.832,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#208",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 25.36,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#290",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.948,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#296",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 3.13,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#287",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.292,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#278",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.012,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#214",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 32.037,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#329",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.473,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#334",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.129,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#346",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.454,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#345",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 8.934,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#373",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.08,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#367",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 5.858,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#370",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 6.465,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#386",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.947,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#53",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 85.794,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#324",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 28.192,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6567",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.171,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6307",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 3.878,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-04T07:02:27.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#2409",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 141.906,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3107",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 112.846,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3108",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 112.846,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3109",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 112.846,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6020",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 10.893,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-02T03:13:51.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5869",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.74,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6561",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.47,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6559",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.47,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6025",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 10.877,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5548",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 30.125,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5870",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.913,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5891",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.022,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6662",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.101,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5830",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 17.19,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-10-15T06:50:20.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5871",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 16.022,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6678",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.105,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6465",
+  "group": "community",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.36,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6671",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_not_planned",
+   "label": "Closed · not planned",
+   "tone": "neutral",
+   "open": false
+  },
+  "ageDays": 0.813,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-09T08:58:40.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5872",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 16.763,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6108",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.868,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6109",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.868,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6111",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.868,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6110",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.868,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6706",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.053,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6721",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.106,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6723",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.783,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6740",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.124,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6733",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.856,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6441",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.128,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6432",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.24,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5420",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 40.154,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6423",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.29,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6748",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.511,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6471",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.194,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6784",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_not_planned",
+   "label": "Closed · not planned",
+   "tone": "neutral",
+   "open": false
+  },
+  "ageDays": 0.001,
+  "idleDays": null,
+  "reason": "Duplicate",
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6785",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_not_planned",
+   "label": "Closed · not planned",
+   "tone": "neutral",
+   "open": false
+  },
+  "ageDays": 0.001,
+  "idleDays": null,
+  "reason": "Duplicate",
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6770",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_not_planned",
+   "label": "Closed · not planned",
+   "tone": "neutral",
+   "open": false
+  },
+  "ageDays": 0.726,
+  "idleDays": null,
+  "reason": "Duplicate",
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5156",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 58.747,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Severity/Minor",
+   "Priority/Normal"
+  ],
+  "roadmapAddedAt": "2026-08-24T10:02:12.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#4281",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 81.007,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T06:04:47.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5153",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 58.99,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-18T03:50:04.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5439",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 41.004,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-09-17T08:44:37.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5159",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 58.927,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Severity/Minor",
+   "Priority/High"
+  ],
+  "roadmapAddedAt": "2026-08-24T10:38:16.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5861",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 20.266,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-19T08:53:29.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5904",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 19.002,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-19T11:26:26.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5996",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.789,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5997",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.789,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5998",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.789,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5999",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.789,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6162",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 12.08,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-28T09:38:14.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6683",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.251,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6824",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6317",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 8.392,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5842",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 21.364,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5122",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 61.289,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6042",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6040",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6834",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4037",
+  "group": "community",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 86.59,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T06:16:38.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3346",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 107.606,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T06:15:15.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#4027",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 87.786,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6614",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 5.553,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6868",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.208,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-16T08:08:53.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6877",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.141,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6849",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.427,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6816",
+  "group": "community",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.845,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6908",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.245,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6905",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.742,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6935",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6939",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6940",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6941",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6942",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6943",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.001,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6944",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.001,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6856",
+  "group": "community",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.066,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4396",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 81.338,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5137",
+  "group": "mosip",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 63.003,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4352",
+  "group": "community",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 83.408,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4911",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 70.108,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3947",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 93.021,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue",
+   "Severity/Major"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5888",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 23.017,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-19T08:04:44.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6021",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 19.083,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4869",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 72.032,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-20T06:06:32.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#4917",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 71.055,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Severity/Trivial",
+   "Priority/Low"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6579",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.507,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5213",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 59.254,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7001",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.204,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6890",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.455,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6991",
+  "group": "community",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.346,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6490",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 11.606,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7004",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.617,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5583",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 40.694,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-30T10:47:06.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6277",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 17.921,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7073",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.095,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6780",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.998,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6754",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 11.081,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7074",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.117,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6213",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 19.883,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6230",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 19.267,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#2024",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 173.751,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-10-12T16:08:20.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#7058",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.354,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-11-25T09:22:25.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5741",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 33.904,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-10-12T07:16:47.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5745",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 33.809,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-10-12T09:37:19.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#2530",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 149.634,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-09T05:10:45.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#7109",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.134,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6715",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 13.808,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7112",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.89,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5988",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 26.763,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-23T02:45:30.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6054",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 25.564,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5470",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 50.338,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-21T08:12:57.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3230",
+  "group": "community",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 124.142,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-08-18T06:15:15.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#7095",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.291,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-27T05:12:15.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#5162",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 70.014,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-09-04T09:58:22.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6112",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 24.895,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3399",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 116.882,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6790",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 12.785,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6488",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 16.985,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5894",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 30.889,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-19T09:34:12.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6184",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 23.16,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7120",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.739,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7157",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.967,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7168",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.039,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6249",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 23.105,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6151",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 25.498,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7033",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 7.876,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#2096",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 176.962,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1714",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 192.806,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#2421",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 160.018,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4654",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 84.245,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7046",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 6.203,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7170",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.987,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7192",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.154,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6979",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 10.873,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7107",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 5.019,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6852",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 15.252,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#4610",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 86.922,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-12T08:41:18.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#3661",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 111.945,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6857",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 14.96,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6888",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 14.416,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6498",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 20.87,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7171",
+  "group": "community",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.883,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#3786",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 109.205,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7130",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 5.22,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7237",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.718,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7044",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.055,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7078",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 7.905,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6623",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 21.456,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6635",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 21.456,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5431",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 58.498,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6617",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 21.457,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7187",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.908,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-12-07T11:48:23.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#7061",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 8.848,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6829",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 16.566,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7200",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.894,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7145",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 6.474,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7223",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 3.424,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7308",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_not_planned",
+   "label": "Closed · not planned",
+   "tone": "neutral",
+   "open": false
+  },
+  "ageDays": 0.008,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7297",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.542,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#1361",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 215.644,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7311",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.034,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7314",
+  "group": "mosip",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7319",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.805,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5873",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 39.747,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6528",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 24.561,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-20T08:22:42.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#4966",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 84.999,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7352",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7322",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.214,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6682",
+  "group": "wso2",
+  "kind": "feature",
+  "tab": "feature",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · delivered",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 24.675,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-09T12:35:24.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#7328",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.6,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7134",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 9.957,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5218",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 74.843,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/Highest"
+  ],
+  "roadmapAddedAt": "2026-09-01T04:17:08.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6921",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 18.573,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5706",
+  "group": "mosip",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 46.658,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5631",
+  "group": "wso2",
+  "kind": "task",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 50.525,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-10-03T20:02:46.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#6869",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 19.958,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": "2026-11-16T08:17:09.000Z"
+ },
+ {
+  "id": "thunder-id/thunderid#7332",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_not_planned",
+   "label": "Closed · not planned",
+   "tone": "neutral",
+   "open": false
+  },
+  "ageDays": 1.536,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7357",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.513,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7423",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.011,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7358",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.516,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6158",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 34.198,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7067",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 13.782,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6838",
+  "group": "wso2",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 22.406,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7390",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.807,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6094",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 35.98,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7447",
+  "group": "community",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0.093,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7292",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 4.841,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7228",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 8.187,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#6704",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 26.938,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7140",
+  "group": "wso2",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 12.875,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7431",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.99,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7470",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.224,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7275",
+  "group": "community",
+  "kind": "improvement",
+  "tab": "improvement",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 7.755,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7478",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 1.005,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#5235",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 77.95,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "good first issue"
+  ],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7454",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.429,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7453",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 2.433,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7528",
+  "group": "community",
+  "kind": "unclassified",
+  "tab": "other",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · done",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 0,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [],
+  "roadmapAddedAt": null
+ },
+ {
+  "id": "thunder-id/thunderid#7054",
+  "group": "wso2",
+  "kind": "bug",
+  "tab": "bug",
+  "outcome": {
+   "key": "closed_done",
+   "label": "Closed · fixed",
+   "tone": "ok",
+   "open": false
+  },
+  "ageDays": 17.496,
+  "idleDays": null,
+  "reason": null,
+  "highlights": [
+   "Priority/High"
+  ],
+  "roadmapAddedAt": null
+ }
+]

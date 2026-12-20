@@ -1,0 +1,4440 @@
+{
+ "version": 4,
+ "generatedAt": "2026-12-20T16:47:24.865Z",
+ "host": null,
+ "config": {
+  "title": "ThunderID PR desk",
+  "description": "Open pull requests to ThunderID, by whose turn it is. Community contributions first.",
+  "repos": [
+   "thunder-id/thunderid"
+  ],
+  "groups": [
+   {
+    "key": "wso2",
+    "label": "WSO2",
+    "members": [
+     "darshanasbg",
+     "senthalan",
+     "KaveeshaPiumini",
+     "thiva-k",
+     "ThumulaPerera",
+     "JeethJJ",
+     "ThaminduDilshan",
+     "rajithacharith",
+     "brionmario",
+     "jeradrutnam",
+     "DonOmalVindula",
+     "sahandilshan",
+     "NutharaNR",
+     "sadilchamishka",
+     "Malith-19",
+     "Dilusha-Madushan",
+     "indeewari",
+     "JayaShakthi97",
+     "madurangasiriwardena",
+     "UdeshAthukorala",
+     "ImalshaD",
+     "ZiyamSanthosh",
+     "AnuradhaSK",
+     "Osara-B",
+     "NipuniBhagya",
+     "Thumimku",
+     "ayshsandu",
+     "hwupathum",
+     "pavinduLakshan",
+     "RushanNanayakkara",
+     "piraveena",
+     "Yathusiga27",
+     "RandithaK",
+     "savindi7",
+     "himeshsiriwardana",
+     "Sadeesha-Sath",
+     "Thisara-Welmilla",
+     "samadhisakunika",
+     "sajitha-tj",
+     "bhagyasakalanka",
+     "lashinijay",
+     "sagara-gunathunga",
+     "AmshikaH",
+     "PasinduYeshan",
+     "janithjay",
+     "KD23243",
+     "Lakshan-Banneheke",
+     "pasindubalasooriya",
+     "shashimalcse",
+     "ravindu439",
+     "VishishtaDilsara",
+     "ayeshajay",
+     "JKAUSHALYA",
+     "HasiniSama",
+     "NilukaSripalim",
+     "ThaminduR",
+     "ranuka-laksika",
+     "ShanChathusanda93"
+    ]
+   },
+   {
+    "key": "mosip",
+    "label": "MOSIP",
+    "members": [
+     "sacrana0",
+     "anushasunkada",
+     "SajidMannikeri17",
+     "nandhu-kumar",
+     "Md-Humair-KK"
+    ]
+   }
+  ],
+  "community": {
+   "label": "Community",
+   "members": []
+  },
+  "defaultView": "community",
+  "targets": {
+   "firstReviewDays": 2,
+   "reReviewDays": 2,
+   "mergeDays": 1
+  },
+  "businessDays": {
+   "timezone": "Asia/Colombo",
+   "weekendDays": [
+    5,
+    6
+   ]
+  },
+  "bots": [
+   "thunder-automation-bot"
+  ],
+  "issues": {
+   "kinds": {
+    "bug": {
+     "types": [
+      "Bug"
+     ],
+     "labels": [
+      "Type/Bug",
+      "bug"
+     ]
+    },
+    "improvement": {
+     "types": [],
+     "labels": [
+      "Type/Improvement",
+      "enhancement"
+     ]
+    },
+    "feature": {
+     "types": [
+      "Feature"
+     ],
+     "labels": [
+      "Type/New Feature"
+     ]
+    },
+    "task": {
+     "types": [
+      "Task"
+     ],
+     "labels": [
+      "Type/Task"
+     ]
+    },
+    "question": {
+     "types": [],
+     "labels": [
+      "Type/Question",
+      "question"
+     ]
+    }
+   },
+   "roadmap": {
+    "project": 6,
+    "statusField": "Status",
+    "fields": [
+     "Define Status",
+     "Track",
+     "Adopter"
+    ],
+    "rejectedValues": [
+     "Rejected"
+    ]
+   },
+   "triage": {
+    "project": 4,
+    "statusField": "Status",
+    "fields": [],
+    "rejectedValues": []
+   },
+   "reasonLabels": [
+    "Resolution/"
+   ],
+   "highlightLabels": [
+    "Severity/",
+    "Priority/",
+    "good first issue"
+   ]
+  },
+  "discussions": {
+   "categories": {
+    "Design": "list",
+    "Ideas": "idea",
+    "General": "list",
+    "Q&A": "answer"
+   }
+  }
+ },
+ "open": [
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3343,
+   "title": "Add pre-checks for e2e and integration tests in CI",
+   "url": "https://github.com/thunder-id/thunderid/pull/3343",
+   "author": "jeradrutnam",
+   "createdAt": "2026-06-16T13:31:41Z",
+   "updatedAt": "2026-06-17T05:44:27Z",
+   "isDraft": false,
+   "additions": 17,
+   "deletions": 26,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-06-16T13:31:50Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-06-16T13:39:25Z",
+     "actor": "jeradrutnam"
+    },
+    {
+     "kind": "review",
+     "at": "2026-06-16T13:43:02Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-06-16T13:48:56Z",
+     "actor": "jeradrutnam"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-06-17T05:42:54Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-06-17T05:43:01Z",
+     "actor": "jeradrutnam"
+    }
+   ],
+   "conflictSince": "2026-11-17T17:09:30.518Z",
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3470,
+   "title": "Validate logo URL input in the resource logo dialog",
+   "url": "https://github.com/thunder-id/thunderid/pull/3470",
+   "author": "KD23243",
+   "createdAt": "2026-06-23T06:28:58Z",
+   "updatedAt": "2026-06-24T04:21:36Z",
+   "isDraft": false,
+   "additions": 184,
+   "deletions": 15,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [
+    "jeradrutnam",
+    "DonOmalVindula"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-06-23T06:29:14Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-23T06:31:13Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "review",
+     "at": "2026-06-23T06:35:25Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-23T06:42:37Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-06-23T06:51:15Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-06-23T06:51:18Z",
+     "actor": "KD23243"
+    },
+    {
+     "kind": "review",
+     "at": "2026-06-24T04:21:15Z",
+     "actor": "brionmario",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3496,
+   "title": "Migrate FlowConcepts to Oxygen UI Box sx and oxygen-ui-icons-react",
+   "url": "https://github.com/thunder-id/thunderid/pull/3496",
+   "author": "himeshsiriwardana",
+   "createdAt": "2026-06-24T08:10:20Z",
+   "updatedAt": "2026-06-24T08:14:03Z",
+   "isDraft": false,
+   "additions": 105,
+   "deletions": 201,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-06-24T08:07:28Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-24T08:10:36Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-24T08:12:38Z",
+     "actor": "codecov"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3552,
+   "title": "docs: improve 404 page with illustration and clearer navigation",
+   "url": "https://github.com/thunder-id/thunderid/pull/3552",
+   "author": "yashenFdo",
+   "createdAt": "2026-06-25T18:22:01Z",
+   "updatedAt": "2026-12-08T07:03:03Z",
+   "isDraft": false,
+   "additions": 87,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": null,
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [
+    "himeshsiriwardana",
+    "brionmario"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-06-25T18:15:16Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-25T18:22:19Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-25T18:23:47Z",
+     "actor": "yashenFdo"
+    },
+    {
+     "kind": "review",
+     "at": "2026-06-25T18:25:49Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-06-26T09:17:23Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-11-18T06:14:53Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-18T06:23:17Z",
+     "actor": "ImalshaD",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-18T06:23:45Z",
+     "actor": "ImalshaD",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-18T06:28:03Z",
+     "actor": "ImalshaD",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-08T06:41:13Z",
+     "actor": "brionmario"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3556,
+   "title": "Reject invalid characters in schema property names",
+   "url": "https://github.com/thunder-id/thunderid/pull/3556",
+   "author": "KD23243",
+   "createdAt": "2026-06-26T04:21:33Z",
+   "updatedAt": "2026-07-06T04:41:07Z",
+   "isDraft": false,
+   "additions": 151,
+   "deletions": 4,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [
+    "jeradrutnam",
+    "brionmario",
+    "DonOmalVindula"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-06-26T04:21:51Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-26T04:23:53Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-26T04:35:48Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-06-26T05:08:09Z",
+     "actor": "KD23243"
+    },
+    {
+     "kind": "review",
+     "at": "2026-06-26T05:12:26Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-07-02T03:04:47Z",
+     "actor": "KD23243"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-07-02T06:24:24Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-07-02T06:24:25Z",
+     "actor": "KD23243"
+    },
+    {
+     "kind": "review",
+     "at": "2026-07-06T04:38:57Z",
+     "actor": "Malith-19",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3575,
+   "title": "Add interactive integration selector to Get Started sidebar",
+   "url": "https://github.com/thunder-id/thunderid/pull/3575",
+   "author": "himeshsiriwardana",
+   "createdAt": "2026-06-26T09:51:39Z",
+   "updatedAt": "2026-06-30T06:27:55Z",
+   "isDraft": false,
+   "additions": 163,
+   "deletions": 782,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [
+    "jeradrutnam",
+    "brionmario",
+    "DonOmalVindula"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-06-26T09:50:40Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-26T09:51:55Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-06-26T09:59:02Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-06-26T10:04:46Z",
+     "actor": "codecov"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3634,
+   "title": "Add search and pagination to the application listing API",
+   "url": "https://github.com/thunder-id/thunderid/pull/3634",
+   "author": "madurangasiriwardena",
+   "createdAt": "2026-07-01T03:57:29Z",
+   "updatedAt": "2026-07-08T19:10:53Z",
+   "isDraft": true,
+   "additions": 1010,
+   "deletions": 95,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-07-01T03:57:37Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-07-01T04:10:25Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-07-08T10:02:08Z",
+     "actor": "darshanasbg"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-07-08T17:16:53Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-07-08T17:35:19Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-07-08T17:51:09Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-07-08T18:58:41Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-07-08T18:58:54Z",
+     "actor": "madurangasiriwardena"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4147,
+   "title": "Add session visibility API and console sessions view. Refs #3400",
+   "url": "https://github.com/thunder-id/thunderid/pull/4147",
+   "author": "rasandilikshana",
+   "createdAt": "2026-07-20T06:44:01Z",
+   "updatedAt": "2026-08-10T07:42:02Z",
+   "isDraft": true,
+   "additions": 4081,
+   "deletions": 7,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": null,
+   "labels": [],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-07-20T05:27:23Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-07-20T06:44:09Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-07T06:32:05Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-10T07:42:02Z",
+     "actor": "rasandilikshana"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4672,
+   "title": "docs(frontend): evaluate oxlint as potential ESLint replacement",
+   "url": "https://github.com/thunder-id/thunderid/pull/4672",
+   "author": "kavix",
+   "createdAt": "2026-08-07T09:17:32Z",
+   "updatedAt": "2026-08-16T08:29:02Z",
+   "isDraft": true,
+   "additions": 1648,
+   "deletions": 1394,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "CHANGES_REQUESTED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [
+    "brionmario"
+   ],
+   "latestReviews": [
+    {
+     "author": "brionmario",
+     "state": "CHANGES_REQUESTED",
+     "at": "2026-08-10T06:29:06Z"
+    }
+   ],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-07T09:18:04Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-07T09:21:45Z",
+     "actor": "kavix"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-07T09:26:21Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-07T09:29:23Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-07T15:47:23Z",
+     "actor": "kavix"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-07T15:50:08Z",
+     "actor": "kavix"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-07T15:52:50Z",
+     "actor": "kavix"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-10T06:29:06Z",
+     "actor": "brionmario",
+     "state": "CHANGES_REQUESTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-10T06:52:00Z",
+     "actor": "ThaminduDilshan"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-08-16T07:48:13Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-16T07:48:25Z",
+     "actor": "kavix"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-16T07:55:47Z",
+     "actor": "kavix"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-16T08:17:49Z",
+     "actor": "kavix"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4678,
+   "title": "Store SSO session context as JSONB in PostgreSQL",
+   "url": "https://github.com/thunder-id/thunderid/pull/4678",
+   "author": "madurangasiriwardena",
+   "createdAt": "2026-08-07T09:53:31Z",
+   "updatedAt": "2026-08-07T09:53:39Z",
+   "isDraft": true,
+   "additions": 1,
+   "deletions": 1,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-08-07T09:51:04Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-07T09:53:39Z",
+     "actor": "coderabbitai"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4987,
+   "title": "Add missing onFailure field to BASIC_FEDERATED template executors",
+   "url": "https://github.com/thunder-id/thunderid/pull/4987",
+   "author": "pujitha24",
+   "createdAt": "2026-08-15T19:40:41Z",
+   "updatedAt": "2026-12-03T05:06:06Z",
+   "isDraft": false,
+   "additions": 27,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "DonOmalVindula",
+    "jeradrutnam",
+    "brionmario"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-15T19:41:08Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-15T19:43:40Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-17T10:23:12Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-17T13:45:47Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-23T13:48:13Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-30T06:09:00Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-10-12T15:16:01Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-22T13:51:27Z",
+     "merge": false
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-22T13:51:27Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-22T13:51:30Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-03T05:06:06Z",
+     "actor": "PasinduYeshan",
+     "state": "APPROVED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4988,
+   "title": "Set explicit minimumReleaseAge for pnpm supply chain security",
+   "url": "https://github.com/thunder-id/thunderid/pull/4988",
+   "author": "pujitha24",
+   "createdAt": "2026-08-15T19:41:25Z",
+   "updatedAt": "2026-12-18T05:13:07Z",
+   "isDraft": false,
+   "additions": 8,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-15T19:41:47Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-17T13:45:57Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-09-04T06:54:44Z",
+     "actor": "brionmario"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-23T13:48:24Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-23T13:55:12Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-10-01T06:33:46Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-10-12T15:16:20Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-23T14:00:11Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-23T14:00:14Z",
+     "actor": "pujitha24"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-23T14:12:27Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T05:13:07Z",
+     "actor": "brionmario"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5003,
+   "title": "Add a unique tiebreaker to paginated ORDER BY CREATED_AT queries",
+   "url": "https://github.com/thunder-id/thunderid/pull/5003",
+   "author": "Thareesha98",
+   "createdAt": "2026-08-17T02:26:04Z",
+   "updatedAt": "2026-12-16T11:52:37Z",
+   "isDraft": false,
+   "additions": 240,
+   "deletions": 55,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "senthalan",
+    "ThaminduDilshan",
+    "brionmario",
+    "darshanasbg"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-17T02:26:27Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-17T02:26:39Z",
+     "actor": "Thareesha98"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-17T07:43:35Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-18T18:25:26Z",
+     "actor": "KaveeshaPiumini",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-18T18:35:41Z",
+     "actor": "KaveeshaPiumini",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-19T09:58:55Z",
+     "actor": "PasinduYeshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-27T20:27:46Z",
+     "actor": "Thareesha98"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-27T20:33:23Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-27T21:31:26Z",
+     "actor": "Thareesha98"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-27T21:35:18Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-02T09:32:47Z",
+     "actor": "PasinduYeshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-03T05:03:01Z",
+     "actor": "PasinduYeshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-16T11:38:06Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-16T11:43:02Z",
+     "actor": "Thareesha98"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": "2026-12-20T16:19:05.543Z"
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5059,
+   "title": "Add documentation architecture scan workflow",
+   "url": "https://github.com/thunder-id/thunderid/pull/5059",
+   "author": "himeshsiriwardana",
+   "createdAt": "2026-08-18T06:31:34Z",
+   "updatedAt": "2026-08-31T08:51:35Z",
+   "isDraft": false,
+   "additions": 471,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-18T06:32:09Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-18T06:37:43Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-08-31T08:48:26Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-31T08:48:55Z",
+     "actor": "himeshsiriwardana"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-31T08:49:13Z",
+     "actor": "coderabbitai"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5074,
+   "title": "Add the account protection use case to the docs",
+   "url": "https://github.com/thunder-id/thunderid/pull/5074",
+   "author": "PasinduYeshan",
+   "createdAt": "2026-08-18T13:55:16Z",
+   "updatedAt": "2026-12-18T10:28:05Z",
+   "isDraft": false,
+   "additions": 145,
+   "deletions": 1,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "APPROVED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    },
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [
+    {
+     "author": "thiva-k",
+     "state": "APPROVED",
+     "at": "2026-12-18T10:09:11Z"
+    }
+   ],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-18T13:55:46Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-18T13:58:20Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-16T08:41:15Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-18T07:06:34Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-02T05:27:13Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-02T11:28:00Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-02T11:36:50Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T06:59:51Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T06:59:56Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T10:09:11Z",
+     "actor": "thiva-k",
+     "state": "APPROVED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T10:28:05Z",
+     "actor": "codecov"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5142,
+   "title": "Fixes #5139",
+   "url": "https://github.com/thunder-id/thunderid/pull/5142",
+   "author": "anushasunkada",
+   "createdAt": "2026-08-23T07:28:50Z",
+   "updatedAt": "2026-08-24T15:42:47Z",
+   "isDraft": false,
+   "additions": 226,
+   "deletions": 100,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "rajithacharith",
+    "ThaminduDilshan"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-23T07:29:56Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-23T07:54:47Z",
+     "actor": "anushasunkada"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-23T08:22:44Z",
+     "actor": "thiva-k",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-08-23T17:37:16Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-08-23T17:37:41Z",
+     "actor": "anushasunkada"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-24T08:00:03Z",
+     "actor": "ThaminduDilshan"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-24T08:00:08Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-24T08:08:21Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-24T08:17:16Z",
+     "actor": "codecov"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5206,
+   "title": "Distinguish known empty user profiles in consent filtering",
+   "url": "https://github.com/thunder-id/thunderid/pull/5206",
+   "author": "sandaruwijewardhana",
+   "createdAt": "2026-08-29T16:59:08Z",
+   "updatedAt": "2026-12-18T06:08:32Z",
+   "isDraft": false,
+   "additions": 74,
+   "deletions": 4,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": null,
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "ThaminduDilshan",
+    "darshanasbg",
+    "ThumulaPerera"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-08-29T17:00:00Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-29T17:03:20Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-08-29T17:36:03Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-08-31T10:38:43Z",
+     "actor": "sandaruwijewardhana"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-11-18T06:05:12Z",
+     "actor": "Dilusha-Madushan"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-18T07:01:23Z",
+     "actor": "Dilusha-Madushan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-18T10:04:58Z",
+     "actor": "UdeshAthukorala",
+     "state": "CHANGES_REQUESTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-27T04:48:59Z",
+     "actor": "sandaruwijewardhana"
+    },
+    {
+     "kind": "ready",
+     "at": "2026-11-27T04:54:27Z"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-27T05:01:59Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-30T01:54:07Z",
+     "actor": "sandaruwijewardhana"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-30T02:01:46Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-30T02:32:16Z",
+     "actor": "sandaruwijewardhana"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-11-30T02:40:44Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-30T02:40:49Z",
+     "actor": "sandaruwijewardhana"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T06:08:35Z",
+     "actor": "UdeshAthukorala",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5245,
+   "title": "Add an architectural decision log using MADR",
+   "url": "https://github.com/thunder-id/thunderid/pull/5245",
+   "author": "madurangasiriwardena",
+   "createdAt": "2026-09-01T16:54:52Z",
+   "updatedAt": "2026-10-02T09:50:20Z",
+   "isDraft": true,
+   "additions": 655,
+   "deletions": 6,
+   "mergeable": "CONFLICTING",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "force_push",
+     "at": "2026-09-01T17:02:56Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-01T17:04:57Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-09-01T17:21:48Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-02T04:11:24Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-02T04:21:34Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-02T04:36:49Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-18T07:35:55Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-18T07:46:07Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-18T07:53:13Z",
+     "actor": "madurangasiriwardena"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-02T09:45:06Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-02T09:45:15Z",
+     "actor": "madurangasiriwardena"
+    }
+   ],
+   "conflictSince": "2026-12-20T16:19:05.543Z",
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5313,
+   "title": "Improve inline code contrast and readability",
+   "url": "https://github.com/thunder-id/thunderid/pull/5313",
+   "author": "himeshsiriwardana",
+   "createdAt": "2026-09-07T11:04:14Z",
+   "updatedAt": "2026-09-08T09:33:31Z",
+   "isDraft": false,
+   "additions": 20,
+   "deletions": 7,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-07T11:05:04Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-07T11:08:45Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-08T08:19:46Z",
+     "actor": "himeshsiriwardana"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-09-08T09:15:35Z",
+     "actor": "himeshsiriwardana"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-09-08T09:29:25Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-08T09:29:29Z",
+     "actor": "himeshsiriwardana"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5318,
+   "title": "Add agent-onbaording-flow threat model file",
+   "url": "https://github.com/thunder-id/thunderid/pull/5318",
+   "author": "Dilusha-Madushan",
+   "createdAt": "2026-09-08T01:47:45Z",
+   "updatedAt": "2026-09-22T18:15:27Z",
+   "isDraft": false,
+   "additions": 446,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-08T01:49:06Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-08T01:58:42Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-14T18:02:21Z",
+     "actor": "Dilusha-Madushan"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-14T18:12:16Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-21T13:08:57Z",
+     "actor": "Dilusha-Madushan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-21T17:15:07Z",
+     "actor": "Dilusha-Madushan"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-09-22T18:11:44Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-22T18:11:58Z",
+     "actor": "Dilusha-Madushan"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5370,
+   "title": "Document migration use cases",
+   "url": "https://github.com/thunder-id/thunderid/pull/5370",
+   "author": "ZiyamSanthosh",
+   "createdAt": "2026-09-10T12:25:13Z",
+   "updatedAt": "2026-10-19T06:49:36Z",
+   "isDraft": false,
+   "additions": 71,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [
+    "rajithacharith",
+    "darshanasbg",
+    "senthalan",
+    "ThaminduDilshan"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-10T12:25:36Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-10T12:30:07Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-10T12:37:10Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-17T10:54:36Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-19T06:28:23Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-19T06:39:00Z",
+     "actor": "ZiyamSanthosh"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5449,
+   "title": "Add migration issue tracking automation",
+   "url": "https://github.com/thunder-id/thunderid/pull/5449",
+   "author": "ZiyamSanthosh",
+   "createdAt": "2026-09-17T21:50:20Z",
+   "updatedAt": "2026-09-29T05:59:06Z",
+   "isDraft": false,
+   "additions": 143,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-17T21:50:40Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-17T21:54:06Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-17T21:59:16Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-17T22:00:25Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-17T22:04:44Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-17T22:12:26Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-17T22:16:54Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-17T22:23:26Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-29T05:51:21Z",
+     "actor": "ZiyamSanthosh"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-29T05:54:09Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-09-29T05:57:58Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-29T05:58:01Z",
+     "actor": "ZiyamSanthosh"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5524,
+   "title": "Add the thread model for email provider configuration",
+   "url": "https://github.com/thunder-id/thunderid/pull/5524",
+   "author": "NipuniBhagya",
+   "createdAt": "2026-09-25T04:40:24Z",
+   "updatedAt": "2026-11-05T19:33:54Z",
+   "isDraft": false,
+   "additions": 525,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": null,
+   "labels": [
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    },
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-25T04:40:48Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-25T04:51:07Z",
+     "actor": "NipuniBhagya"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-25T05:04:58Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-25T05:15:01Z",
+     "actor": "NipuniBhagya"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-01T06:54:04Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-08T05:54:39Z",
+     "actor": "NipuniBhagya"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-08T06:00:04Z",
+     "actor": "NipuniBhagya"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-08T06:15:08Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-08T09:52:02Z",
+     "actor": "NipuniBhagya"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-11T17:15:45Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-15T06:43:13Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-05T19:28:06Z",
+     "actor": "NipuniBhagya"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-05T19:32:44Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-05T19:33:46Z",
+     "actor": "NipuniBhagya"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5556,
+   "title": "Add Federated Account Linking Spec",
+   "url": "https://github.com/thunder-id/thunderid/pull/5556",
+   "author": "Sadeesha-Sath",
+   "createdAt": "2026-09-28T11:05:09Z",
+   "updatedAt": "2026-12-17T10:16:21Z",
+   "isDraft": false,
+   "additions": 1123,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    },
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-28T11:05:34Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-28T11:10:50Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-29T11:53:37Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-29T12:01:21Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-01T08:05:59Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-01T08:14:06Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-01T08:21:04Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-01T08:28:56Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-01T12:07:50Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-01T12:30:52Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-02T10:12:48Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-05T13:24:11Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-07T05:16:12Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-07T17:01:44Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-08T16:25:07Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-09T05:48:33Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-12T06:10:06Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-12T08:41:35Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-14T11:23:07Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-15T16:05:56Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-15T16:28:00Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-21T05:53:24Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-10T03:29:27Z",
+     "actor": "ThaminduDilshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-20T06:54:48Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-23T14:06:28Z",
+     "actor": "ThaminduDilshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-11-23T14:21:46Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-27T05:38:50Z",
+     "actor": "ThaminduDilshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-17T09:40:13Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-17T10:14:44Z",
+     "actor": "Sadeesha-Sath"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5563,
+   "title": " Add threat model  docs for dynamic client registration management",
+   "url": "https://github.com/thunder-id/thunderid/pull/5563",
+   "author": "Thumimku",
+   "createdAt": "2026-09-29T05:25:45Z",
+   "updatedAt": "2026-12-03T09:21:50Z",
+   "isDraft": false,
+   "additions": 379,
+   "deletions": 1,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": null,
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-29T05:26:12Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-09-29T05:27:30Z",
+     "actor": "Thumimku"
+    },
+    {
+     "kind": "review",
+     "at": "2026-09-29T05:48:18Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-13T04:15:23Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-13T04:19:17Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-13T04:23:24Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-13T04:35:36Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-13T04:41:12Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-13T05:13:43Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-13T15:50:29Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-04T04:28:38Z",
+     "actor": "udith6415",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-03T06:51:39Z",
+     "actor": "Thumimku"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-03T06:53:12Z",
+     "actor": "Thumimku"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-03T07:03:20Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-03T09:14:44Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-03T09:15:07Z",
+     "actor": "Thumimku"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-03T09:21:43Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5565,
+   "title": "Add federated linking threat model",
+   "url": "https://github.com/thunder-id/thunderid/pull/5565",
+   "author": "Sadeesha-Sath",
+   "createdAt": "2026-09-29T06:07:04Z",
+   "updatedAt": "2026-10-28T16:54:08Z",
+   "isDraft": false,
+   "additions": 564,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-09-29T06:07:13Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-01T08:05:58Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-01T08:24:27Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-01T12:07:54Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-01T12:30:56Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-02T10:12:51Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-07T05:16:15Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-07T05:54:05Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-07T17:01:47Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-08T16:25:11Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-11T20:36:30Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-12T06:10:10Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-12T08:41:39Z",
+     "actor": "Sadeesha-Sath"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-28T16:53:54Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-28T16:54:00Z",
+     "actor": "Sadeesha-Sath"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5701,
+   "title": "Add account lock and suspension threat model",
+   "url": "https://github.com/thunder-id/thunderid/pull/5701",
+   "author": "PasinduYeshan",
+   "createdAt": "2026-10-08T07:51:55Z",
+   "updatedAt": "2026-10-30T08:45:14Z",
+   "isDraft": false,
+   "additions": 1054,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-10-08T07:53:15Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-08T07:59:19Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-09T09:55:25Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-10T12:38:59Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-16T06:04:26Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-16T06:13:30Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-16T12:52:28Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-16T13:19:08Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-16T13:34:24Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-16T13:43:29Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-16T13:45:12Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T11:42:10Z",
+     "actor": "udith6415",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T12:08:46Z",
+     "actor": "udith6415",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T15:16:01Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T15:29:08Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T15:31:50Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T16:01:11Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T16:05:48Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T16:16:07Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T16:22:04Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T17:16:12Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T17:39:15Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T18:17:37Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T18:22:33Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T18:28:57Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T18:33:34Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T18:34:50Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:02:46Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:05:22Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:10:23Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:25:54Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:28:24Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:34:23Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:45:34Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:48:57Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T19:58:01Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:04:21Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:12:11Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:13:05Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:16:19Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:26:37Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:32:15Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:34:16Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:41:20Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:45:09Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-17T20:58:20Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-20T16:47:53Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-20T16:56:53Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-21T06:41:47Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-21T07:56:48Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-10-21T08:33:47Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-21T09:55:07Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-22T04:34:00Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-25T19:01:04Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-25T19:01:17Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "review",
+     "at": "2026-10-26T08:23:15Z",
+     "actor": "anjai94",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-27T10:36:27Z",
+     "actor": "PasinduYeshan"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-10-30T08:37:31Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-10-30T08:37:50Z",
+     "actor": "PasinduYeshan"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6280,
+   "title": "Added a statement regarding LFDT in the docs home page",
+   "url": "https://github.com/thunder-id/thunderid/pull/6280",
+   "author": "himeshsiriwardana",
+   "createdAt": "2026-11-02T08:18:00Z",
+   "updatedAt": "2026-12-18T08:14:39Z",
+   "isDraft": false,
+   "additions": 3,
+   "deletions": 1,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "APPROVED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [
+    {
+     "author": "sagara-gunathunga",
+     "state": "APPROVED",
+     "at": "2026-11-02T08:31:41Z"
+    },
+    {
+     "author": "senthalan",
+     "state": "APPROVED",
+     "at": "2026-12-18T06:53:31Z"
+    }
+   ],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-11-02T08:19:28Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-02T08:23:26Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-02T08:28:42Z",
+     "actor": "himeshsiriwardana"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-02T08:30:11Z",
+     "actor": "himeshsiriwardana"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-02T08:31:41Z",
+     "actor": "sagara-gunathunga",
+     "state": "APPROVED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T06:53:31Z",
+     "actor": "senthalan",
+     "state": "APPROVED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T07:48:08Z",
+     "actor": "himeshsiriwardana"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T08:06:17Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T08:13:49Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T08:13:52Z",
+     "actor": "himeshsiriwardana"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6809,
+   "title": "Delete the organization unit a flow created when the flow fails",
+   "url": "https://github.com/thunder-id/thunderid/pull/6809",
+   "author": "KaveeshaPiumini",
+   "createdAt": "2026-11-13T08:26:17Z",
+   "updatedAt": "2026-12-19T18:11:14Z",
+   "isDraft": false,
+   "additions": 2897,
+   "deletions": 18,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "darshanasbg"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-11-13T08:26:52Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-13T08:34:52Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-13T08:57:08Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-13T09:05:24Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-14T10:04:54Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-11-14T10:22:29Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-14T11:29:11Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-15T07:31:13Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-15T07:43:44Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-16T04:41:31Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-16T04:53:03Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-11-16T05:33:45Z",
+     "actor": "ThaminduDilshan"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-11-16T05:56:25Z",
+     "actor": "AmshikaH"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-11-16T06:14:42Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-26T10:15:54Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-26T18:54:40Z",
+     "actor": "ThaminduDilshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-26T20:26:09Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-27T13:10:53Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-27T13:31:58Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-27T16:53:32Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-27T20:19:54Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-30T05:27:00Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-14T06:48:54Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T11:34:27Z",
+     "actor": "ThaminduDilshan",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-19T18:03:12Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-19T18:03:38Z",
+     "actor": "KaveeshaPiumini"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": "2026-12-20T16:19:05.543Z"
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6969,
+   "title": "Remove the WSO2 privacy policy from the docs site",
+   "url": "https://github.com/thunder-id/thunderid/pull/6969",
+   "author": "himeshsiriwardana",
+   "createdAt": "2026-11-19T05:05:04Z",
+   "updatedAt": "2026-12-18T08:08:01Z",
+   "isDraft": false,
+   "additions": 1,
+   "deletions": 121,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "APPROVED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [
+    {
+     "author": "jeradrutnam",
+     "state": "APPROVED",
+     "at": "2026-11-19T07:08:45Z"
+    }
+   ],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-11-19T05:05:49Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-19T07:08:45Z",
+     "actor": "jeradrutnam",
+     "state": "APPROVED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T07:48:26Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T07:48:30Z",
+     "actor": "himeshsiriwardana"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T08:08:01Z",
+     "actor": "codecov"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7094,
+   "title": "Add Threat Model for the Hierarchical Permissions",
+   "url": "https://github.com/thunder-id/thunderid/pull/7094",
+   "author": "Osara-B",
+   "createdAt": "2026-11-27T04:14:45Z",
+   "updatedAt": "2026-12-19T20:02:20Z",
+   "isDraft": false,
+   "additions": 738,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-11-27T04:16:18Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-27T04:20:45Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-01T07:04:15Z",
+     "actor": "Osara-B"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-01T07:09:52Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-01T07:21:39Z",
+     "actor": "Osara-B"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-01T07:26:46Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-01T11:32:38Z",
+     "actor": "Osara-B"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-01T11:38:06Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-09T00:16:44Z",
+     "actor": "udith6415",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-19T19:39:41Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-19T19:49:00Z",
+     "actor": "Osara-B"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-19T19:55:57Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7137,
+   "title": "Add TOTP authentication threat model",
+   "url": "https://github.com/thunder-id/thunderid/pull/7137",
+   "author": "samadhisakunika",
+   "createdAt": "2026-11-30T08:10:25Z",
+   "updatedAt": "2026-12-19T07:26:42Z",
+   "isDraft": false,
+   "additions": 731,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Docs",
+     "color": "1d76db"
+    },
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-11-30T08:12:07Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-30T08:16:15Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-30T11:04:51Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "review",
+     "at": "2026-11-30T11:10:55Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-11-30T11:38:02Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-01T04:51:16Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-01T04:56:22Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-01T05:29:17Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-01T05:34:27Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-02T04:13:59Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-02T13:59:40Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-15T06:34:23Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-15T12:09:45Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-15T12:15:03Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-16T18:34:27Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T16:44:05Z",
+     "actor": "udith6415",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T17:02:48Z",
+     "actor": "udith6415",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-19T07:26:17Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-19T07:26:36Z",
+     "actor": "samadhisakunika"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7212,
+   "title": "Add the invitation flow specification",
+   "url": "https://github.com/thunder-id/thunderid/pull/7212",
+   "author": "ImalshaD",
+   "createdAt": "2026-12-04T01:15:10Z",
+   "updatedAt": "2026-12-18T06:08:10Z",
+   "isDraft": false,
+   "additions": 656,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "force_push",
+     "at": "2026-12-04T01:15:51Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-04T01:16:54Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-04T01:25:09Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-04T06:24:16Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-04T06:31:04Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-04T06:42:46Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-04T08:00:54Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-04T08:08:58Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-04T08:37:15Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-07T06:44:00Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-07T07:05:59Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-07T08:40:39Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-07T09:01:21Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-07T09:46:15Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-07T09:46:22Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-07T11:18:39Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-07T11:18:46Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-07T11:19:53Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-07T15:53:43Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-07T15:55:59Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-07T16:14:49Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-09T09:48:32Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-09T10:00:35Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-09T13:42:22Z",
+     "actor": "AnuradhaSK",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-10T05:06:53Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-10T05:18:40Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-10T05:55:57Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-10T05:59:06Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-15T11:29:29Z",
+     "actor": "AnuradhaSK",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T05:46:31Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T05:46:47Z",
+     "actor": "ImalshaD"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7273,
+   "title": "Carry the actor's sub_type in the act claim of on-behalf-of tokens",
+   "url": "https://github.com/thunder-id/thunderid/pull/7273",
+   "author": "chamals3n4",
+   "createdAt": "2026-12-08T09:17:13Z",
+   "updatedAt": "2026-12-19T19:26:48Z",
+   "isDraft": false,
+   "additions": 203,
+   "deletions": 5,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [
+    "ThaminduDilshan",
+    "thiva-k"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "force_push",
+     "at": "2026-12-08T09:19:25Z",
+     "actor": "chamals3n4"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-08T09:22:33Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-08T09:30:56Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-08T10:02:31Z",
+     "actor": "chamals3n4"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T05:17:55Z",
+     "actor": "sajitha-tj",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-19T19:17:56Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-19T19:18:06Z",
+     "actor": "chamals3n4"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-19T19:23:13Z",
+     "actor": "chamals3n4"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7286,
+   "title": "Add the organization unit entity store",
+   "url": "https://github.com/thunder-id/thunderid/pull/7286",
+   "author": "VishishtaDilsara",
+   "createdAt": "2026-12-09T05:42:37Z",
+   "updatedAt": "2026-12-18T05:46:42Z",
+   "isDraft": false,
+   "additions": 981,
+   "deletions": 17,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": null,
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "rajithacharith",
+    "darshanasbg",
+    "AmshikaH",
+    "AnuradhaSK"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-09T05:42:43Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-09T15:34:50Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-09T15:49:27Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-09T17:19:15Z",
+     "actor": "AnuradhaSK",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-10T05:09:34Z",
+     "actor": "VishishtaDilsara"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-10T06:55:40Z",
+     "actor": "AmshikaH",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-10T08:52:47Z",
+     "actor": "VishishtaDilsara"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-14T09:03:17Z",
+     "actor": "AnuradhaSK",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-17T06:36:50Z",
+     "actor": "VishishtaDilsara"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T05:46:14Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T05:46:35Z",
+     "actor": "VishishtaDilsara"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7418,
+   "title": "Stack toasts so the app creation message stays visible",
+   "url": "https://github.com/thunder-id/thunderid/pull/7418",
+   "author": "BimsaraU",
+   "createdAt": "2026-12-14T20:09:38Z",
+   "updatedAt": "2026-12-20T15:39:42Z",
+   "isDraft": false,
+   "additions": 222,
+   "deletions": 62,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "APPROVED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Improvement",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "jeradrutnam",
+    "DonOmalVindula"
+   ],
+   "latestReviews": [
+    {
+     "author": "brionmario",
+     "state": "APPROVED",
+     "at": "2026-12-20T15:39:42Z"
+    }
+   ],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-14T20:10:09Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-14T20:17:07Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-14T20:27:20Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-15T03:28:05Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-15T17:08:59Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-15T17:23:06Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-16T06:40:16Z",
+     "actor": "brionmario",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-16T07:50:31Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T02:58:31Z",
+     "actor": "Malith-19"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T08:26:37Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T08:43:16Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T09:42:38Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T09:49:48Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T09:49:58Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T09:51:56Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-19T23:02:23Z",
+     "actor": "BimsaraU"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-20T11:52:06Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-20T15:39:42Z",
+     "actor": "brionmario",
+     "state": "APPROVED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7466,
+   "title": "Add Console e2e tests for B2B organization access",
+   "url": "https://github.com/thunder-id/thunderid/pull/7466",
+   "author": "ImalshaD",
+   "createdAt": "2026-12-16T11:26:42Z",
+   "updatedAt": "2026-12-17T09:50:28Z",
+   "isDraft": false,
+   "additions": 1573,
+   "deletions": 100,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-16T11:27:16Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-16T11:42:00Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-16T13:55:20Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-17T07:46:59Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-17T08:12:36Z",
+     "actor": "rajithacharith",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-17T08:38:05Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-17T08:49:54Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-17T08:50:09Z",
+     "actor": "ImalshaD"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-17T09:05:28Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7488,
+   "title": "Add the threat model for Revoke Tokens and Revoke Sessions in self, administrator-initiated, sign-in and recovery flows",
+   "url": "https://github.com/thunder-id/thunderid/pull/7488",
+   "author": "UdeshAthukorala",
+   "createdAt": "2026-12-17T08:50:53Z",
+   "updatedAt": "2026-12-18T09:54:43Z",
+   "isDraft": false,
+   "additions": 511,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-17T08:51:17Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-17T08:59:47Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-17T09:33:01Z",
+     "actor": "UdeshAthukorala"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-17T09:38:29Z",
+     "actor": "UdeshAthukorala"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-17T09:48:32Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T05:31:05Z",
+     "actor": "UdeshAthukorala"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T05:35:55Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T09:21:12Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T09:48:12Z",
+     "actor": "UdeshAthukorala"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7490,
+   "title": "[1.2.x] Stop HTML-escaping user input in the shared sanitizer",
+   "url": "https://github.com/thunder-id/thunderid/pull/7490",
+   "author": "DonOmalVindula",
+   "createdAt": "2026-12-17T09:55:45Z",
+   "updatedAt": "2026-12-17T09:56:23Z",
+   "isDraft": false,
+   "additions": 156,
+   "deletions": 39,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [
+    "senthalan",
+    "ThaminduDilshan",
+    "darshanasbg"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-12-17T09:54:06Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-17T09:55:52Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-17T09:55:55Z",
+     "actor": "github-actions"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7492,
+   "title": "Check locks as a sign-in during linking verification and void a wrong account's steps",
+   "url": "https://github.com/thunder-id/thunderid/pull/7492",
+   "author": "Sadeesha-Sath",
+   "createdAt": "2026-12-17T10:21:53Z",
+   "updatedAt": "2026-12-17T10:41:59Z",
+   "isDraft": false,
+   "additions": 243,
+   "deletions": 22,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [
+    "ThaminduDilshan"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-12-17T10:21:16Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-17T10:22:25Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-17T10:41:54Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7502,
+   "title": "Show the latest organization unit names in the organization unit picker",
+   "url": "https://github.com/thunder-id/thunderid/pull/7502",
+   "author": "KaveeshaPiumini",
+   "createdAt": "2026-12-17T13:38:42Z",
+   "updatedAt": "2026-12-18T04:03:23Z",
+   "isDraft": false,
+   "additions": 137,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "jeradrutnam",
+    "brionmario",
+    "DonOmalVindula"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-12-17T13:38:07Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-17T13:39:21Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-17T13:48:13Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-17T18:25:47Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-17T18:42:43Z",
+     "actor": "codecov"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7504,
+   "title": "Add Self APIs to manage the user's authenticator app",
+   "url": "https://github.com/thunder-id/thunderid/pull/7504",
+   "author": "samadhisakunika",
+   "createdAt": "2026-12-17T17:10:17Z",
+   "updatedAt": "2026-12-20T12:10:41Z",
+   "isDraft": false,
+   "additions": 3349,
+   "deletions": 21,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [],
+   "requestedReviewers": [
+    "rajithacharith",
+    "senthalan",
+    "ThaminduDilshan",
+    "darshanasbg",
+    "ThumulaPerera"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-17T17:11:13Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-17T17:45:55Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T04:21:42Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T04:34:33Z",
+     "actor": "samadhisakunika"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T04:52:59Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7508,
+   "title": "Add AppAuth-iOS integration guide",
+   "url": "https://github.com/thunder-id/thunderid/pull/7508",
+   "author": "Popie52",
+   "createdAt": "2026-12-18T04:31:00Z",
+   "updatedAt": "2026-12-18T05:26:02Z",
+   "isDraft": false,
+   "additions": 512,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-18T04:31:32Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T04:37:16Z",
+     "actor": "Popie52"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T04:41:38Z",
+     "actor": "Popie52"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T04:49:39Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T05:17:55Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T05:18:00Z",
+     "actor": "Popie52"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T05:25:58Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7513,
+   "title": "Add the console screens for the custom authentication connections",
+   "url": "https://github.com/thunder-id/thunderid/pull/7513",
+   "author": "rajithacharith",
+   "createdAt": "2026-12-18T05:33:13Z",
+   "updatedAt": "2026-12-18T06:44:38Z",
+   "isDraft": false,
+   "additions": 1591,
+   "deletions": 131,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "FAILURE",
+   "labels": [
+    {
+     "name": "Type/New Feature",
+     "color": "1d76db"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [
+    "jeradrutnam",
+    "brionmario",
+    "DonOmalVindula"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-18T05:33:46Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T05:43:00Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-18T06:06:22Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T06:06:33Z",
+     "actor": "rajithacharith"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T06:17:31Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T06:44:38Z",
+     "actor": "codecov"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7514,
+   "title": "Add Console e2e tests for projects",
+   "url": "https://github.com/thunder-id/thunderid/pull/7514",
+   "author": "Malith-19",
+   "createdAt": "2026-12-18T05:54:16Z",
+   "updatedAt": "2026-12-19T08:35:30Z",
+   "isDraft": false,
+   "additions": 503,
+   "deletions": 4,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    },
+    {
+     "name": "trigger-pr-builder",
+     "color": "0E8A16"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-18T05:54:40Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T06:03:48Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-18T06:08:51Z",
+     "actor": "Malith-19"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T06:16:47Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-18T06:23:47Z",
+     "actor": "codecov"
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-19T04:18:52Z",
+     "actor": "Malith-19"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-19T04:27:45Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-19T08:34:52Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-19T08:34:58Z",
+     "actor": "Malith-19"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7522,
+   "title": "Send flow email through the default sender when a step names no provider",
+   "url": "https://github.com/thunder-id/thunderid/pull/7522",
+   "author": "KaveeshaPiumini",
+   "createdAt": "2026-12-18T19:07:47Z",
+   "updatedAt": "2026-12-19T21:15:00Z",
+   "isDraft": false,
+   "additions": 1018,
+   "deletions": 407,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "Type/Bug",
+     "color": "1d76db"
+    }
+   ],
+   "requestedReviewers": [
+    "jeradrutnam",
+    "brionmario",
+    "DonOmalVindula",
+    "rajithacharith",
+    "ThaminduDilshan"
+   ],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "comment",
+     "at": "2026-12-18T19:09:59Z",
+     "actor": "coderabbitai"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-18T19:17:57Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    },
+    {
+     "kind": "commit",
+     "at": "2026-12-19T21:02:28Z",
+     "merge": false
+    },
+    {
+     "kind": "force_push",
+     "at": "2026-12-19T21:02:32Z",
+     "actor": "KaveeshaPiumini"
+    },
+    {
+     "kind": "review",
+     "at": "2026-12-19T21:10:34Z",
+     "actor": "coderabbitai",
+     "state": "COMMENTED"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7523,
+   "title": "Add the missing id to the OpenID4VP presentation definition example",
+   "url": "https://github.com/thunder-id/thunderid/pull/7523",
+   "author": "ashfaqjareed",
+   "createdAt": "2026-12-19T07:01:08Z",
+   "updatedAt": "2026-12-19T07:05:54Z",
+   "isDraft": false,
+   "additions": 1,
+   "deletions": 0,
+   "mergeable": "MERGEABLE",
+   "reviewDecision": "REVIEW_REQUIRED",
+   "maintainerCanModify": true,
+   "ciState": "SUCCESS",
+   "labels": [
+    {
+     "name": "skip-changelog",
+     "color": "cba3d9"
+    }
+   ],
+   "requestedReviewers": [],
+   "latestReviews": [],
+   "timeline": [
+    {
+     "kind": "commit",
+     "at": "2026-12-19T06:45:30Z",
+     "merge": false
+    },
+    {
+     "kind": "comment",
+     "at": "2026-12-19T07:01:59Z",
+     "actor": "coderabbitai"
+    }
+   ],
+   "conflictSince": null,
+   "conflictResolvedAt": null
+  }
+ ]
+}

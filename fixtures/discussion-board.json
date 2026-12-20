@@ -1,0 +1,1991 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-20T16:47:24.865Z",
+ "discussions": [
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7486,
+   "title": "[Design Discussion] Webhooks for identity lifecycle events",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7486",
+   "author": "pavinduLakshan",
+   "category": "Design",
+   "createdAt": "2026-12-17T08:07:19Z",
+   "updatedAt": "2026-12-18T06:30:30Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-18T06:30:30Z",
+     "author": "pavinduLakshan"
+    }
+   ],
+   "refs": [
+    5736,
+    7481
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7278,
+   "title": "[Design Discussion] Rethinking Projects: Making Project Scoping Optional and Default Artifact Management Platform-wide",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7278",
+   "author": "jeradrutnam",
+   "category": "Design",
+   "createdAt": "2026-12-08T12:37:59Z",
+   "updatedAt": "2026-12-18T05:33:43Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-09T06:20:59Z",
+     "author": "Malith-19"
+    },
+    {
+     "at": "2026-12-18T05:33:42Z",
+     "author": "Malith-19"
+    }
+   ],
+   "refs": [
+    7312,
+    7329,
+    7371,
+    7414,
+    7446,
+    7448,
+    7467
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7180,
+   "title": "[Design Discussion] bot detection in flows with captcha providers",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7180",
+   "author": "madurangasiriwardena",
+   "category": "Design",
+   "createdAt": "2026-12-02T16:25:38Z",
+   "updatedAt": "2026-12-17T19:59:24Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-17T18:38:01Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-12-17T19:59:24Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7443,
+   "title": "[Design Discussion] Decoupling encryption data storage",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7443",
+   "author": "jananga99",
+   "category": "Design",
+   "createdAt": "2026-12-15T11:48:38Z",
+   "updatedAt": "2026-12-17T04:39:09Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7465,
+   "title": "[Design Discussion] Attribute uniqueness scoped to the entity type, enforced by the entity service",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7465",
+   "author": "lashinijay",
+   "category": "Design",
+   "createdAt": "2026-12-16T09:57:07Z",
+   "updatedAt": "2026-12-16T10:35:24Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7350,
+   "title": "[Design Discussion]  Self-service account deletion with a grace period",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7350",
+   "author": "PasinduYeshan",
+   "category": "Design",
+   "createdAt": "2026-12-11T08:09:19Z",
+   "updatedAt": "2026-12-16T08:39:01Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-14T05:29:06Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-12-14T17:50:03Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-12-16T08:39:01Z",
+     "author": "PasinduYeshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6298,
+   "title": "[Design Discussion] Conditional flow execution with a declarative rule engine",
+   "url": "https://github.com/thunder-id/thunderid/discussions/6298",
+   "author": "NipuniBhagya",
+   "category": "Design",
+   "createdAt": "2026-11-02T17:55:56Z",
+   "updatedAt": "2026-12-16T08:22:59Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-16T08:22:59Z",
+     "author": "NipuniBhagya"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7354,
+   "title": "[Design Discussion] User types managed by an external identity provider",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7354",
+   "author": "sahandilshan",
+   "category": "Design",
+   "createdAt": "2026-12-12T03:57:48Z",
+   "updatedAt": "2026-12-16T03:53:27Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-16T03:43:51Z",
+     "author": "sahandilshan"
+    },
+    {
+     "at": "2026-12-16T03:53:27Z",
+     "author": "sahandilshan"
+    }
+   ],
+   "refs": [
+    4468
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7347,
+   "title": "[Design Discussion] Risk signal executor design proposal",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7347",
+   "author": "NutharaNR",
+   "category": "Design",
+   "createdAt": "2026-12-11T06:59:48Z",
+   "updatedAt": "2026-12-15T06:02:54Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-15T06:02:53Z",
+     "author": "madurangasiriwardena"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7252,
+   "title": "[Design Discussion] HTTP email providers",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7252",
+   "author": "ThaminduR",
+   "category": "Design",
+   "createdAt": "2026-12-07T09:42:55Z",
+   "updatedAt": "2026-12-15T05:25:36Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-08T11:04:31Z",
+     "author": "Malith-19"
+    },
+    {
+     "at": "2026-12-09T03:57:11Z",
+     "author": "ThaminduR"
+    },
+    {
+     "at": "2026-12-10T09:11:56Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-12-11T06:20:50Z",
+     "author": "ThaminduR"
+    },
+    {
+     "at": "2026-12-14T05:49:33Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-12-15T05:25:36Z",
+     "author": "ThaminduR"
+    }
+   ],
+   "refs": [
+    3454,
+    7244,
+    7287
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4290,
+   "title": "[Design Discussion] Separate ThunderID into a Control Plane and a Data Plane",
+   "url": "https://github.com/thunder-id/thunderid/discussions/4290",
+   "author": "bhagyasakalanka",
+   "category": "Design",
+   "createdAt": "2026-07-23T10:03:26Z",
+   "updatedAt": "2026-12-14T09:19:41Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-08-19T05:10:08Z",
+     "author": "rajithacharith"
+    },
+    {
+     "at": "2026-08-24T06:06:18Z",
+     "author": "bhagyasakalanka"
+    },
+    {
+     "at": "2026-08-24T07:35:30Z",
+     "author": "bhagyasakalanka"
+    },
+    {
+     "at": "2026-08-24T09:23:39Z",
+     "author": "bhagyasakalanka"
+    },
+    {
+     "at": "2026-09-22T06:20:11Z",
+     "author": "bhagyasakalanka"
+    },
+    {
+     "at": "2026-09-22T06:29:46Z",
+     "author": "bhagyasakalanka"
+    },
+    {
+     "at": "2026-09-22T06:51:50Z",
+     "author": "bhagyasakalanka"
+    },
+    {
+     "at": "2026-09-22T07:01:21Z",
+     "author": "bhagyasakalanka"
+    },
+    {
+     "at": "2026-12-14T09:19:40Z",
+     "author": "rajithacharith"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7366,
+   "title": "[Design Discussion] Authsignal MFA through the Extension step",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7366",
+   "author": "pamodaaw",
+   "category": "Design",
+   "createdAt": "2026-12-13T19:00:04Z",
+   "updatedAt": "2026-12-16T11:26:45Z",
+   "closed": true,
+   "closedAt": "2026-12-16T11:26:45Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7305,
+   "title": "[Design Discussion] Revoke tokens and sessions when a user attribute changes",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7305",
+   "author": "UdeshAthukorala",
+   "category": "Design",
+   "createdAt": "2026-12-10T04:38:07Z",
+   "updatedAt": "2026-12-12T17:54:30Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-12-10T07:58:21Z",
+     "author": "PasinduYeshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7190,
+   "title": "Next releases and maintenance releases in ThunderID tooling",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7190",
+   "author": "brionmario",
+   "category": "General",
+   "createdAt": "2026-12-03T09:57:41Z",
+   "updatedAt": "2026-12-08T10:51:49Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7247,
+   "title": "Server-side rendering for Gate",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7247",
+   "author": "brionmario",
+   "category": "Ideas",
+   "createdAt": "2026-12-07T05:49:13Z",
+   "updatedAt": "2026-12-07T11:26:17Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5354,
+   "title": "Enforce cross-SDK feature parity with an SDK development spec and a PR check",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5354",
+   "author": "brionmario",
+   "category": "Ideas",
+   "createdAt": "2026-09-09T12:52:07Z",
+   "updatedAt": "2026-11-27T08:22:57Z",
+   "closed": true,
+   "closedAt": "2026-11-27T08:22:57Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-09-15T08:02:41Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-11-27T08:22:57Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": [
+    5305
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5244,
+   "title": "[Design Discussion] End-to-End testing for Mobile SDKs",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5244",
+   "author": "brionmario",
+   "category": "Design",
+   "createdAt": "2026-09-01T12:55:09Z",
+   "updatedAt": "2026-11-27T08:22:19Z",
+   "closed": true,
+   "closedAt": "2026-11-27T08:22:19Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-11-27T08:22:19Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1980,
+   "title": "[Design Discussion] Deny-First Content Security Policy (CSP) Baseline",
+   "url": "https://github.com/thunder-id/thunderid/discussions/1980",
+   "author": "brionmario",
+   "category": "Design",
+   "createdAt": "2026-03-27T04:18:47Z",
+   "updatedAt": "2026-11-27T08:21:47Z",
+   "closed": true,
+   "closedAt": "2026-11-27T08:21:47Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-11-27T08:21:47Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": [
+    4058
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1162,
+   "title": "Aggregated open metadata endpoint to be used in orchestrated user flows",
+   "url": "https://github.com/thunder-id/thunderid/discussions/1162",
+   "author": "brionmario",
+   "category": "Ideas",
+   "createdAt": "2026-01-23T07:39:39Z",
+   "updatedAt": "2026-11-27T08:20:08Z",
+   "closed": true,
+   "closedAt": "2026-11-27T08:20:08Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-01-30T17:09:13Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2026-01-30T17:18:29Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2026-02-03T06:37:12Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-02-03T11:55:05Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-02-13T07:41:01Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-11-27T08:20:06Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 731,
+   "title": "What is our recommendation to distinguish OOTB apps (ex: `Develop`) inside the `Gate` app",
+   "url": "https://github.com/thunder-id/thunderid/discussions/731",
+   "author": "brionmario",
+   "category": "Q&A",
+   "createdAt": "2025-11-12T05:16:11Z",
+   "updatedAt": "2026-11-27T08:18:18Z",
+   "closed": true,
+   "closedAt": "2026-11-27T08:18:17Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": "2026-11-27T08:17:01Z",
+   "answeredBy": "darshanasbg",
+   "replies": [
+    {
+     "at": "2025-11-12T07:47:40Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2025-11-15T13:27:10Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2025-11-15T17:21:19Z",
+     "author": "darshanasbg"
+    },
+    {
+     "at": "2026-11-27T08:18:17Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 7104,
+   "title": "Process for deprecating SDK APIs and removing them in a major release",
+   "url": "https://github.com/thunder-id/thunderid/discussions/7104",
+   "author": "brionmario",
+   "category": "Ideas",
+   "createdAt": "2026-11-27T06:06:25Z",
+   "updatedAt": "2026-11-27T08:15:37Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6369,
+   "title": "Process for community maintained tooling",
+   "url": "https://github.com/thunder-id/thunderid/discussions/6369",
+   "author": "brionmario",
+   "category": "Ideas",
+   "createdAt": "2026-11-04T11:29:26Z",
+   "updatedAt": "2026-11-27T06:45:15Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-11-25T13:57:09Z",
+     "author": "pasindubalasooriya"
+    },
+    {
+     "at": "2026-11-27T06:31:10Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": [
+    1895
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5587,
+   "title": "How should login sessions relate to the credentials they produce?",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5587",
+   "author": "madurangasiriwardena",
+   "category": "Ideas",
+   "createdAt": "2026-09-30T15:23:18Z",
+   "updatedAt": "2026-11-22T20:10:40Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-10-06T05:21:57Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-10-27T09:57:04Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-11-03T05:55:59Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-11-22T16:27:38Z",
+     "author": "UdeshAthukorala"
+    }
+   ],
+   "refs": [
+    3400,
+    3403,
+    6796,
+    6956
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6950,
+   "title": "[Design Discussion] Recover Gate From a Bookmarked or Shared Sign-in URL",
+   "url": "https://github.com/thunder-id/thunderid/discussions/6950",
+   "author": "ThaminduDilshan",
+   "category": "Design",
+   "createdAt": "2026-11-18T06:18:12Z",
+   "updatedAt": "2026-11-18T15:26:31Z",
+   "closed": true,
+   "closedAt": "2026-11-18T15:26:30Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-11-18T15:26:30Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5797,
+   "title": "One outbound request policy for every URL ThunderID calls",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5797",
+   "author": "UdeshAthukorala",
+   "category": "Ideas",
+   "createdAt": "2026-10-14T06:20:49Z",
+   "updatedAt": "2026-11-13T05:37:18Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-10-14T06:27:35Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-10-14T06:54:06Z",
+     "author": "rajithacharith"
+    },
+    {
+     "at": "2026-11-13T04:55:20Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-11-13T05:37:17Z",
+     "author": "bhagyasakalanka"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5374,
+   "title": "Audit User Stories",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5374",
+   "author": "ThumulaPerera",
+   "category": "General",
+   "createdAt": "2026-09-11T04:30:32Z",
+   "updatedAt": "2026-11-12T05:07:15Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-09-14T04:55:52Z",
+     "author": "ThumulaPerera"
+    },
+    {
+     "at": "2026-09-14T07:18:15Z",
+     "author": "ThumulaPerera"
+    },
+    {
+     "at": "2026-11-11T19:16:21Z",
+     "author": "AnuradhaSK"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5643,
+   "title": "AuthnProvider interface contract should be enriched authentication metadata",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5643",
+   "author": "anushasunkada",
+   "category": "Ideas",
+   "createdAt": "2026-10-05T07:01:23Z",
+   "updatedAt": "2026-11-11T09:37:08Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-10-07T08:16:30Z",
+     "author": "anushasunkada"
+    },
+    {
+     "at": "2026-10-28T10:50:42Z",
+     "author": "anushasunkada"
+    },
+    {
+     "at": "2026-10-30T17:01:54Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-10-30T17:05:01Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-11-11T09:37:08Z",
+     "author": "ThumulaPerera"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6736,
+   "title": "Improve the experience when a flow execution expires in Gate",
+   "url": "https://github.com/thunder-id/thunderid/discussions/6736",
+   "author": "ThaminduDilshan",
+   "category": "Ideas",
+   "createdAt": "2026-11-10T14:26:08Z",
+   "updatedAt": "2026-11-11T04:18:50Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-11-11T03:49:19Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-11-11T04:18:50Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 6695,
+   "title": "A flow type for privileged user initiated flows",
+   "url": "https://github.com/thunder-id/thunderid/discussions/6695",
+   "author": "ThaminduDilshan",
+   "category": "Ideas",
+   "createdAt": "2026-11-09T15:04:01Z",
+   "updatedAt": "2026-11-09T17:32:46Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-11-09T15:31:44Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-11-09T17:32:46Z",
+     "author": "PasinduYeshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5908,
+   "title": "[Design Discussion] Default and Constant Values in Flows",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5908",
+   "author": "Dilusha-Madushan",
+   "category": "General",
+   "createdAt": "2026-10-19T15:54:18Z",
+   "updatedAt": "2026-10-21T05:40:20Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5552,
+   "title": "[Discussion] Introduce a shared outbound authentication module",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5552",
+   "author": "Yathusiga27",
+   "category": "General",
+   "createdAt": "2026-09-28T07:00:08Z",
+   "updatedAt": "2026-09-28T07:11:11Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5376,
+   "title": "Analytics User Stories",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5376",
+   "author": "ThumulaPerera",
+   "category": "General",
+   "createdAt": "2026-09-11T04:32:25Z",
+   "updatedAt": "2026-09-14T09:36:05Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-09-14T09:35:19Z",
+     "author": "ThumulaPerera"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5375,
+   "title": "Observability User Stories",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5375",
+   "author": "ThumulaPerera",
+   "category": "General",
+   "createdAt": "2026-09-11T04:31:21Z",
+   "updatedAt": "2026-09-14T09:28:58Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-09-14T09:20:52Z",
+     "author": "ThumulaPerera"
+    },
+    {
+     "at": "2026-09-14T09:27:47Z",
+     "author": "ThumulaPerera"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5148,
+   "title": "[Design Discussion] Administrative Disable and Automatic Lockout",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5148",
+   "author": "PasinduYeshan",
+   "category": "Design",
+   "createdAt": "2026-08-24T05:33:28Z",
+   "updatedAt": "2026-09-14T06:15:24Z",
+   "closed": true,
+   "closedAt": "2026-09-14T06:15:24Z",
+   "stateReason": "DUPLICATE",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-08-24T07:31:49Z",
+     "author": "Dilusha-Madushan"
+    },
+    {
+     "at": "2026-08-24T08:01:07Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-08-24T17:54:33Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2026-08-24T19:07:34Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-08-25T09:41:39Z",
+     "author": "Dilusha-Madushan"
+    },
+    {
+     "at": "2026-08-28T07:07:41Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-08-28T08:22:14Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-09-01T10:21:04Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-09-05T14:20:05Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-09-14T06:15:24Z",
+     "author": "PasinduYeshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5383,
+   "title": "[Use Case] a machine-to-machine (M2M) service working across OUs",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5383",
+   "author": "AnuradhaSK",
+   "category": "General",
+   "createdAt": "2026-09-12T13:02:09Z",
+   "updatedAt": "2026-09-12T13:02:09Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 5285,
+   "title": "An admin created user / invited user can finish registration with zero credentials and no way to ever sign in",
+   "url": "https://github.com/thunder-id/thunderid/discussions/5285",
+   "author": "janithjay",
+   "category": "Q&A",
+   "createdAt": "2026-09-04T07:02:30Z",
+   "updatedAt": "2026-09-04T07:06:45Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4596,
+   "title": "Federated attribute-based permission assignment for externally managed users",
+   "url": "https://github.com/thunder-id/thunderid/discussions/4596",
+   "author": "sahandilshan",
+   "category": "Ideas",
+   "createdAt": "2026-08-05T15:46:29Z",
+   "updatedAt": "2026-09-01T03:12:19Z",
+   "closed": true,
+   "closedAt": "2026-09-01T03:12:19Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-09-01T03:12:19Z",
+     "author": "sahandilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4947,
+   "title": "⚡ ThunderID v1.0.0-RC1 is here! 🎉",
+   "url": "https://github.com/thunder-id/thunderid/discussions/4947",
+   "author": "rajithacharith",
+   "category": "General",
+   "createdAt": "2026-08-13T12:46:22Z",
+   "updatedAt": "2026-08-23T06:21:51Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 26,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-08-13T18:06:39Z",
+     "author": "rajithacharith"
+    },
+    {
+     "at": "2026-08-13T18:13:58Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-08-13T19:27:41Z",
+     "author": "thiva-k"
+    },
+    {
+     "at": "2026-08-14T02:00:51Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-08-14T04:45:33Z",
+     "author": "ThumulaPerera"
+    },
+    {
+     "at": "2026-08-14T04:52:28Z",
+     "author": "ImalshaD"
+    },
+    {
+     "at": "2026-08-14T05:20:03Z",
+     "author": "Thumimku"
+    },
+    {
+     "at": "2026-08-14T05:23:38Z",
+     "author": "PasinduYeshan"
+    },
+    {
+     "at": "2026-08-14T05:24:09Z",
+     "author": "AmshikaH"
+    },
+    {
+     "at": "2026-08-14T05:31:39Z",
+     "author": "sajitha-tj"
+    },
+    {
+     "at": "2026-08-14T05:38:28Z",
+     "author": "NipuniBhagya"
+    },
+    {
+     "at": "2026-08-14T06:01:07Z",
+     "author": "ZiyamSanthosh"
+    },
+    {
+     "at": "2026-08-14T06:28:47Z",
+     "author": "Dilusha-Madushan"
+    },
+    {
+     "at": "2026-08-14T08:39:09Z",
+     "author": "lashinijay"
+    },
+    {
+     "at": "2026-08-14T09:38:12Z",
+     "author": "DonOmalVindula"
+    },
+    {
+     "at": "2026-08-14T10:06:53Z",
+     "author": "Yathusiga27"
+    },
+    {
+     "at": "2026-08-14T10:19:45Z",
+     "author": "Sadeesha-Sath"
+    },
+    {
+     "at": "2026-08-14T10:21:13Z",
+     "author": "ravindu439"
+    },
+    {
+     "at": "2026-08-14T10:36:23Z",
+     "author": "sahandilshan"
+    },
+    {
+     "at": "2026-08-14T10:37:48Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-08-14T10:54:32Z",
+     "author": "samadhisakunika"
+    },
+    {
+     "at": "2026-08-14T11:32:31Z",
+     "author": "isharak"
+    },
+    {
+     "at": "2026-08-14T12:46:04Z",
+     "author": "KaveeshaPiumini"
+    },
+    {
+     "at": "2026-08-14T13:28:15Z",
+     "author": "AnuradhaSK"
+    },
+    {
+     "at": "2026-08-14T16:06:55Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2026-08-14T16:10:24Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-08-14T16:28:10Z",
+     "author": "darshanasbg"
+    },
+    {
+     "at": "2026-08-14T17:38:31Z",
+     "author": "omindu"
+    },
+    {
+     "at": "2026-08-14T17:40:28Z",
+     "author": "rajithacharith"
+    },
+    {
+     "at": "2026-08-14T17:55:24Z",
+     "author": "darshanasbg"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4998,
+   "title": "[Design Discussion] ThunderID CLI",
+   "url": "https://github.com/thunder-id/thunderid/discussions/4998",
+   "author": "brionmario",
+   "category": "Design",
+   "createdAt": "2026-08-16T10:59:43Z",
+   "updatedAt": "2026-11-02T11:21:27Z",
+   "closed": true,
+   "closedAt": "2026-11-02T11:21:26Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-08-19T08:58:29Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3897,
+   "title": "[Proposal] Requirement of Metadata Endpoint for Dynamic User Profile Rendering",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3897",
+   "author": "janithjay",
+   "category": "Ideas",
+   "createdAt": "2026-07-10T08:50:17Z",
+   "updatedAt": "2026-08-06T10:05:02Z",
+   "closed": true,
+   "closedAt": "2026-08-06T10:05:02Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-07-14T07:48:45Z",
+     "author": "janithjay"
+    },
+    {
+     "at": "2026-08-06T10:05:01Z",
+     "author": "janithjay"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3201,
+   "title": "Session management design: definitions",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3201",
+   "author": "madurangasiriwardena",
+   "category": "Ideas",
+   "createdAt": "2026-06-08T16:45:42Z",
+   "updatedAt": "2026-08-05T12:01:48Z",
+   "closed": true,
+   "closedAt": "2026-08-05T12:01:48Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-08-05T12:01:48Z",
+     "author": "madurangasiriwardena"
+    }
+   ],
+   "refs": [
+    3394
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2731,
+   "title": "Session management design: Important requirements to consider",
+   "url": "https://github.com/thunder-id/thunderid/discussions/2731",
+   "author": "madurangasiriwardena",
+   "category": "Ideas",
+   "createdAt": "2026-05-14T12:06:55Z",
+   "updatedAt": "2026-08-05T12:01:05Z",
+   "closed": true,
+   "closedAt": "2026-08-05T12:01:04Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 0,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-05-27T14:52:30Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-05-28T06:04:12Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-05-28T06:49:28Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-05-28T09:23:48Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-05-28T09:32:23Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-05-31T18:35:35Z",
+     "author": "thiva-k"
+    },
+    {
+     "at": "2026-05-31T18:39:33Z",
+     "author": "thiva-k"
+    },
+    {
+     "at": "2026-06-02T08:16:54Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-06-02T15:51:12Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-06-03T05:41:05Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-06-04T05:47:56Z",
+     "author": "madurangasiriwardena"
+    },
+    {
+     "at": "2026-06-09T02:50:19Z",
+     "author": "isharak"
+    },
+    {
+     "at": "2026-08-05T12:01:04Z",
+     "author": "madurangasiriwardena"
+    }
+   ],
+   "refs": [
+    3,
+    591,
+    948,
+    3394
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4227,
+   "title": "Base OpenChoreo artifact strategy for ThunderID: ResourceType vs ComponentType",
+   "url": "https://github.com/thunder-id/thunderid/discussions/4227",
+   "author": "ayeshajay",
+   "category": "General",
+   "createdAt": "2026-07-22T04:13:08Z",
+   "updatedAt": "2026-07-24T07:17:39Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-07-24T04:45:26Z",
+     "author": "ayeshajay"
+    },
+    {
+     "at": "2026-07-24T07:17:39Z",
+     "author": "darshanasbg"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 4236,
+   "title": "Architecture for a formal Avatar/Emoji URI spec",
+   "url": "https://github.com/thunder-id/thunderid/discussions/4236",
+   "author": "brionmario",
+   "category": "Ideas",
+   "createdAt": "2026-07-22T06:02:06Z",
+   "updatedAt": "2026-11-02T11:21:17Z",
+   "closed": true,
+   "closedAt": "2026-11-02T11:21:17Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3984,
+   "title": "A Dedicated Sample Application for AI agent use cases",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3984",
+   "author": "Dilusha-Madushan",
+   "category": "General",
+   "createdAt": "2026-07-14T06:49:42Z",
+   "updatedAt": "2026-07-20T02:59:52Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-07-14T06:56:10Z",
+     "author": "pavinduLakshan"
+    },
+    {
+     "at": "2026-07-14T07:02:03Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-07-14T07:18:44Z",
+     "author": "Dilusha-Madushan"
+    },
+    {
+     "at": "2026-07-14T07:22:14Z",
+     "author": "Dilusha-Madushan"
+    },
+    {
+     "at": "2026-07-14T08:08:14Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-07-14T08:14:46Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3976,
+   "title": "[DOCs] Agent ID Getting started experience",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3976",
+   "author": "Dilusha-Madushan",
+   "category": "General",
+   "createdAt": "2026-07-14T05:19:58Z",
+   "updatedAt": "2026-07-14T12:41:46Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-07-14T05:36:32Z",
+     "author": "sahandilshan"
+    },
+    {
+     "at": "2026-07-14T05:44:15Z",
+     "author": "Dilusha-Madushan"
+    },
+    {
+     "at": "2026-07-14T06:24:48Z",
+     "author": "pavinduLakshan"
+    },
+    {
+     "at": "2026-07-14T12:41:46Z",
+     "author": "Dilusha-Madushan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3809,
+   "title": "A curated set of AI skills for developing and contributing to ThunderID",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3809",
+   "author": "ayshsandu",
+   "category": "Ideas",
+   "createdAt": "2026-07-07T11:13:11Z",
+   "updatedAt": "2026-07-10T09:19:46Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-07-07T11:32:38Z",
+     "author": "ayshsandu"
+    },
+    {
+     "at": "2026-07-10T09:19:45Z",
+     "author": "darshanasbg"
+    }
+   ],
+   "refs": [
+    3796
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3667,
+   "title": "First-class inputs for interceptors, and consumer-owned clearing of single-use inputs",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3667",
+   "author": "ThaminduDilshan",
+   "category": "Ideas",
+   "createdAt": "2026-07-02T06:25:04Z",
+   "updatedAt": "2026-07-09T19:22:19Z",
+   "closed": true,
+   "closedAt": "2026-07-09T19:22:19Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-07-03T04:37:39Z",
+     "author": "NutharaNR"
+    },
+    {
+     "at": "2026-07-03T05:43:22Z",
+     "author": "NutharaNR"
+    },
+    {
+     "at": "2026-07-03T09:09:41Z",
+     "author": "NutharaNR"
+    },
+    {
+     "at": "2026-07-09T19:22:19Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3414,
+   "title": "CIBA Consent Handling and `access_denied` Propagation",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3414",
+   "author": "Dilusha-Madushan",
+   "category": "General",
+   "createdAt": "2026-06-19T13:34:59Z",
+   "updatedAt": "2026-07-07T13:54:53Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-06-19T15:32:32Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-06-19T15:51:06Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-06-22T07:27:03Z",
+     "author": "thiva-k"
+    },
+    {
+     "at": "2026-06-22T09:44:31Z",
+     "author": "Dilusha-Madushan"
+    },
+    {
+     "at": "2026-06-22T10:25:34Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-06-22T13:38:40Z",
+     "author": "thiva-k"
+    },
+    {
+     "at": "2026-06-23T03:49:04Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2026-07-07T05:43:06Z",
+     "author": "ayshsandu"
+    },
+    {
+     "at": "2026-07-07T05:47:56Z",
+     "author": "ayshsandu"
+    },
+    {
+     "at": "2026-07-07T13:54:53Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": [
+    1
+   ]
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 640,
+   "title": "Rethinking directory structure of Thunder distribution",
+   "url": "https://github.com/thunder-id/thunderid/discussions/640",
+   "author": "senthalan",
+   "category": "General",
+   "createdAt": "2025-11-02T17:32:51Z",
+   "updatedAt": "2026-06-16T15:30:41Z",
+   "closed": true,
+   "closedAt": "2026-06-16T15:30:41Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2025-11-06T03:49:27Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-06-11T08:28:07Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-06-12T08:35:22Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-06-16T12:53:32Z",
+     "author": "UdeshAthukorala"
+    },
+    {
+     "at": "2026-06-16T12:54:36Z",
+     "author": "UdeshAthukorala"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 3051,
+   "title": "Move SDKs out of the monorepo into separate repositories",
+   "url": "https://github.com/thunder-id/thunderid/discussions/3051",
+   "author": "brionmario",
+   "category": "Ideas",
+   "createdAt": "2026-05-28T05:35:59Z",
+   "updatedAt": "2026-11-02T11:20:56Z",
+   "closed": true,
+   "closedAt": "2026-11-02T11:20:56Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-05-28T05:44:50Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-05-28T06:41:52Z",
+     "author": "pavinduLakshan"
+    },
+    {
+     "at": "2026-05-28T07:28:30Z",
+     "author": "sagara-gunathunga"
+    },
+    {
+     "at": "2026-05-28T07:29:43Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2026-05-28T07:38:41Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-05-28T07:40:06Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-05-28T09:01:52Z",
+     "author": "darshanasbg"
+    },
+    {
+     "at": "2026-05-28T09:49:26Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-06-04T03:23:16Z",
+     "author": "darshanasbg"
+    },
+    {
+     "at": "2026-06-04T06:00:10Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-06-15T06:26:28Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2957,
+   "title": "Handeling PKCE in MagicLink",
+   "url": "https://github.com/thunder-id/thunderid/discussions/2957",
+   "author": "RandithaK",
+   "category": "General",
+   "createdAt": "2026-05-22T04:56:02Z",
+   "updatedAt": "2026-06-12T03:17:34Z",
+   "closed": true,
+   "closedAt": "2026-06-12T03:17:34Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-05-22T05:09:33Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-05-22T05:53:26Z",
+     "author": "darshanasbg"
+    },
+    {
+     "at": "2026-05-22T06:29:23Z",
+     "author": "RandithaK"
+    },
+    {
+     "at": "2026-05-26T05:26:02Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-06-12T03:17:34Z",
+     "author": "RandithaK"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2626,
+   "title": "New branding for Thunder ID",
+   "url": "https://github.com/thunder-id/thunderid/discussions/2626",
+   "author": "jeradrutnam",
+   "category": "General",
+   "createdAt": "2026-05-08T09:33:52Z",
+   "updatedAt": "2026-06-02T07:18:10Z",
+   "closed": true,
+   "closedAt": "2026-06-02T07:18:10Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 4,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-05-15T11:35:31Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-06-02T07:12:15Z",
+     "author": "jeradrutnam"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2797,
+   "title": "B2C/ CIAM Documentation Plan",
+   "url": "https://github.com/thunder-id/thunderid/discussions/2797",
+   "author": "ThaminduDilshan",
+   "category": "General",
+   "createdAt": "2026-05-18T11:22:39Z",
+   "updatedAt": "2026-05-27T05:08:51Z",
+   "closed": true,
+   "closedAt": "2026-05-27T05:08:51Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-05-19T06:34:07Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-05-19T07:45:22Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-05-19T17:24:18Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-05-20T10:16:55Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2026-05-20T10:45:31Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2817,
+   "title": "Documentation Improvements: IDP Guides, SMS Notifications, Application Configs, and a New Protocols Section",
+   "url": "https://github.com/thunder-id/thunderid/discussions/2817",
+   "author": "Malith-19",
+   "category": "General",
+   "createdAt": "2026-05-19T07:49:10Z",
+   "updatedAt": "2026-05-25T08:50:14Z",
+   "closed": true,
+   "closedAt": "2026-05-25T08:50:14Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 2330,
+   "title": "Should the year in license header be updated when a file is moved ?",
+   "url": "https://github.com/thunder-id/thunderid/discussions/2330",
+   "author": "ThumulaPerera",
+   "category": "Q&A",
+   "createdAt": "2026-04-17T00:58:53Z",
+   "updatedAt": "2026-05-17T05:21:40Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": "2026-05-17T05:21:40Z",
+   "answeredBy": "omindu",
+   "replies": [
+    {
+     "at": "2026-04-20T19:18:33Z",
+     "author": "omindu"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1421,
+   "title": "Should user ID be considered PII ?",
+   "url": "https://github.com/thunder-id/thunderid/discussions/1421",
+   "author": "ThumulaPerera",
+   "category": "Q&A",
+   "createdAt": "2026-02-17T09:24:20Z",
+   "updatedAt": "2026-04-17T00:57:23Z",
+   "closed": true,
+   "closedAt": "2026-04-17T00:57:23Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": "2026-04-17T00:57:15Z",
+   "answeredBy": "darshanasbg",
+   "replies": [
+    {
+     "at": "2026-02-17T16:07:13Z",
+     "author": "darshanasbg"
+    },
+    {
+     "at": "2026-03-01T08:59:23Z",
+     "author": "ThumulaPerera"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 1450,
+   "title": "Standardizing Foreign Key Strategy from UUID to INT",
+   "url": "https://github.com/thunder-id/thunderid/discussions/1450",
+   "author": "KaveeshaPiumini",
+   "category": "General",
+   "createdAt": "2026-02-18T09:36:02Z",
+   "updatedAt": "2026-02-24T06:17:46Z",
+   "closed": true,
+   "closedAt": "2026-02-24T06:17:46Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2026-02-24T06:17:46Z",
+     "author": "KaveeshaPiumini"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 698,
+   "title": "How can we integrate the `SignUp` component from the SDK in to the Gate App",
+   "url": "https://github.com/thunder-id/thunderid/discussions/698",
+   "author": "brionmario",
+   "category": "Q&A",
+   "createdAt": "2025-11-07T05:40:31Z",
+   "updatedAt": "2026-01-23T07:31:05Z",
+   "closed": true,
+   "closedAt": "2026-01-23T07:31:05Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 2,
+   "answeredAt": null,
+   "answeredBy": null,
+   "replies": [
+    {
+     "at": "2025-11-07T05:51:10Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2025-11-07T05:58:47Z",
+     "author": "senthalan"
+    },
+    {
+     "at": "2025-11-07T07:14:14Z",
+     "author": "ThaminduDilshan"
+    },
+    {
+     "at": "2025-11-13T08:53:41Z",
+     "author": "darshanasbg"
+    },
+    {
+     "at": "2025-11-13T09:11:30Z",
+     "author": "brionmario"
+    },
+    {
+     "at": "2026-01-23T07:31:05Z",
+     "author": "brionmario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 797,
+   "title": "Allowing multiple OUs per user",
+   "url": "https://github.com/thunder-id/thunderid/discussions/797",
+   "author": "DonOmalVindula",
+   "category": "Q&A",
+   "createdAt": "2025-11-18T07:09:46Z",
+   "updatedAt": "2026-05-17T05:22:46Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 2,
+   "answeredAt": "2026-05-17T05:22:46Z",
+   "answeredBy": "darshanasbg",
+   "replies": [
+    {
+     "at": "2025-11-20T04:02:48Z",
+     "author": "darshanasbg"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 764,
+   "title": "What's the purpose of `gate_client` -> `error_path` in `deployment.yaml`",
+   "url": "https://github.com/thunder-id/thunderid/discussions/764",
+   "author": "brionmario",
+   "category": "Q&A",
+   "createdAt": "2025-11-14T15:03:09Z",
+   "updatedAt": "2026-01-23T07:32:00Z",
+   "closed": true,
+   "closedAt": "2026-01-23T07:31:59Z",
+   "stateReason": "RESOLVED",
+   "upvotes": 1,
+   "answeredAt": "2026-01-23T07:32:00Z",
+   "answeredBy": "ThaminduDilshan",
+   "replies": [
+    {
+     "at": "2025-11-19T11:37:36Z",
+     "author": "ThaminduDilshan"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "repo": "thunder-id/thunderid",
+   "number": 722,
+   "title": "Is Thunder planning to support Relationship-Based Access Control (ReBAC) in addition to Role-Based Access Control (RBAC)?",
+   "url": "https://github.com/thunder-id/thunderid/discussions/722",
+   "author": "manjulaRathnayaka",
+   "category": "Q&A",
+   "createdAt": "2025-11-11T05:28:08Z",
+   "updatedAt": "2025-11-13T15:38:50Z",
+   "closed": false,
+   "closedAt": null,
+   "stateReason": null,
+   "upvotes": 1,
+   "answeredAt": "2025-11-13T15:38:50Z",
+   "answeredBy": "darshanasbg",
+   "replies": [
+    {
+     "at": "2025-11-13T08:47:56Z",
+     "author": "darshanasbg"
+    }
+   ],
+   "refs": []
+  }
+ ]
+}

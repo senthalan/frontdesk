@@ -28,13 +28,23 @@ GITHUB_TOKEN=$(gh auth token) npm run sync   # fetch → public/data/*.json
 npm run dev                                   # http://localhost:5173
 npm run build && npm run preview              # production build, served locally
 npm run typecheck                             # page AND sync script (two tsconfigs)
+npm test                                      # vitest: unit tests + golden output over fixtures/
 npm run check-config                          # validate pr-desk.config.json, no API calls
 npm run check-config -- --schema              # also regenerate pr-desk.config.schema.json
 ```
 
-There are no tests. Before pushing, run `npm run typecheck` and
-`npm run check-config`, and check the change in a browser against real data
-(`npm run sync` then `npm run build && npm run preview`).
+Before pushing, run `npm run typecheck`, `npm run check-config` and
+`npm test`, and check the change in a browser against real data
+(`npm run sync` then `npm run build && npm run preview`). The `Check`
+workflow runs the same on every pull request.
+
+**Tests.** `tests/golden.test.ts` derives every PR, issue, discussion, trend
+and person from `fixtures/` (a trimmed real sync, built by
+`scripts/make-fixtures.ts`) and compares with `tests/__snapshots__/*.json`.
+Refactors and performance work must leave those files unchanged. A real
+behavior change updates them on purpose (`npm run test:update`) so the diff
+is reviewed. Hand-written cases for the stage table and business days are in
+`tests/derive.test.ts`.
 
 ## Layout
 
