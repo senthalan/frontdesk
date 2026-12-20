@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { issueKind } from "../src/lib/issues";
+import { issueKind } from "../src/subjects/issues/derive";
 import { config } from "./load";
 
 const cfg = config.issues!;

@@ -47,7 +47,7 @@ jobs:
 
       - id: edit
         name: Edit pr-desk.config.json
-        run: npx tsx scripts/group-request.ts
+        run: npx tsx cli/group-request.ts
 
       - name: Open or update the pull request
         if: steps.edit.outputs.status == 'change'

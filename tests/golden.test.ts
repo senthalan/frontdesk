@@ -3,11 +3,14 @@
 // updates them on purpose (npx vitest -u) and the diff shows up in review.
 
 import { describe, expect, it } from "vitest";
-import { derivePr } from "../src/lib/derive";
-import { deriveIssues } from "../src/lib/issues";
-import { deriveDiscussions } from "../src/lib/discussions";
-import { listPeople } from "../src/lib/people";
-import { PERIODS, computeDiscussionTrends, computeIssueTrends, computeTrends } from "../src/lib/trends";
+import { derivePr } from "../src/subjects/pulls/derive";
+import { deriveIssues } from "../src/subjects/issues/derive";
+import { deriveDiscussions } from "../src/subjects/discussions/derive";
+import { listPeople } from "../src/app/listPeople";
+import { PERIODS } from "../src/core/stats";
+import { computeTrends } from "../src/subjects/pulls/insights";
+import { computeIssueTrends } from "../src/subjects/issues/insights";
+import { computeDiscussionTrends } from "../src/subjects/discussions/insights";
 import { config, discussionBoard, history, issueBoard, issueHistory, now, round, snap } from "./load";
 
 const json = (v: unknown) => JSON.stringify(v, (_, x) => (typeof x === "number" ? round(x) : x), 1) + "\n";

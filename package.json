@@ -6,12 +6,12 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "sync": "tsx scripts/sync.ts",
+    "sync": "tsx cli/sync.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",
-    "check-config": "tsx scripts/check-config.ts",
+    "check-config": "tsx cli/check-config.ts",
     "test": "vitest run",
     "test:update": "vitest run -u"
   },

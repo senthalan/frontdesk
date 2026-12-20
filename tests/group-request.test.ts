@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupRequestBody, groupRequestTitle, parseGroupRequest } from "../src/lib/constants";
+import { groupRequestBody, groupRequestTitle, parseGroupRequest } from "../src/core/constants";
 
 describe("group requests", () => {
   const people = [

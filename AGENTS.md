@@ -40,7 +40,7 @@ workflow runs the same on every pull request.
 
 **Tests.** `tests/golden.test.ts` derives every PR, issue, discussion, trend
 and person from `fixtures/` (a trimmed real sync, built by
-`scripts/make-fixtures.ts`) and compares with `tests/__snapshots__/*.json`.
+`cli/make-fixtures.ts`) and compares with `tests/__snapshots__/*.json`.
 Refactors and performance work must leave those files unchanged. A real
 behavior change updates them on purpose (`npm run test:update`) so the diff
 is reviewed. Hand-written cases for the stage table and business days are in
@@ -48,40 +48,54 @@ is reviewed. Hand-written cases for the stage table and business days are in
 
 ## Layout
 
+One folder per subject behind a small registry, shared code in `core/`,
+the page shell in `app/`, generic UI in `ui/`, entry points in `cli/`.
+
 ```
 pr-desk.config.json          the one file a team edits
-pr-desk.config.schema.json   generated from src/lib/config.ts (editor autocomplete)
+pr-desk.config.schema.json   generated from src/core/config.ts (editor autocomplete)
 examples/                    generic example config
-scripts/
-  sync.ts                    GitHub → public/data/{pr-board,history,state}.json
-  sync-issues.ts             GitHub → public/data/issue-{board,history}.json (config `issues`)
-  sync-discussions.ts        GitHub → public/data/discussion-board.json (config `discussions`)
+fixtures/                    trimmed real sync, for the tests (cli/make-fixtures.ts)
+tests/                       vitest: unit cases + golden snapshots
+cli/
+  sync.ts                    runs every subject's sync side by side, writes public/data/
   github.ts                  GraphQL client, retries on 5xx, small concurrency pool,
                              list-open-numbers and aliased fetch-by-number helpers
   check-config.ts            validation + schema generation
   group-request.ts           group-request issue → edit pr-desk.config.json
+  make-fixtures.ts           public/data → fixtures/
 src/
-  lib/config.ts              zod schema + parseConfig (sync/CI only — never imported at runtime by the page)
-  lib/constants.ts           RESERVED_GROUP; split out so the page bundle doesn't pull in zod
-  lib/snapshot.ts            types for every published JSON file, with version constants
-  lib/derive.ts              pure: stage / turn / wait time / groups / business days
-  lib/issues.ts              pure: issue kind / outcome / ages (open and closed)
-  lib/discussions.ts         pure: discussion outcome per category mode, issue links
-  lib/trends.ts              pure: monthly and per-group stats — merged PRs (history.json),
-                             issues and discussions (from the derived items)
-  lib/people.ts              pure: everyone (PR, issue and discussion authors, config members) with their group
-  lib/bots.ts                bot detection (built-in list + config `bots`)
-  App.tsx                    page shell, data loading, filters, URL state
-  components/                Queue, Issues (kind tabs, chips, paged list), IssueDrawer,
-                             Discussions (category tabs, same layout), DiscussionDrawer,
-                             Trends (subject tabs + PR subject), IssueTrends, DiscussionTrends,
-                             Charts (shared chart parts, tiles, period picker),
-                             People (page + PersonDrawer), Drawer (open PR),
-                             MergedDrawer, SidePanel (shared drawer shell), Groups (GroupField,
-                             changes bar and their context), Parts (pills, chips, avatars)
+  core/                      shared and pure: config (zod — sync/CI only, never imported
+                             at runtime by the page), constants (RESERVED_GROUP, group
+                             requests; zod-free), calendar (business days, months),
+                             groups, bots, stats (periods, medians), outcome
+  subjects/
+    index.ts                 the registry: key, view, labels, enabled(config)
+    pulls/                   derive (stage/turn/wait), insights (merged-PR stats),
+                             files (published JSON shapes), sync, views/
+    issues/                  derive (kind/outcome/ages), insights, files, sync, views/
+    discussions/             derive (outcome per category mode, issue links),
+                             insights, files, sync, views/
+  app/                       App (shell, header, view switch), data (loading + deriving),
+                             desk (shared context: data, group, repo, panel), url
+                             (per-view URL state), GroupBar, TrendsView, PeopleView,
+                             People + PersonDrawer, Panels, Groups (GroupField, changes
+                             bar), listPeople (pure)
+  ui/                        Charts, Parts (pills, chips, avatars, pager), SidePanel, ThemeToggle
 .github/workflows/pr-desk.yml  schedule → sync → build → deploy (+ keepalive)
+.github/workflows/ci.yml       pull requests: typecheck, check-config, test, build
 .github/workflows/pr-desk-group-request.yml  group-request issue → config PR
 ```
+
+- `src/**/sync.ts` run in Node only: the page tsconfig excludes them and the
+  scripts tsconfig (`cli`, `src/core`, `src/subjects/**/*.ts`, `tests`)
+  checks them.
+- Views and drawers are `React.lazy` chunks; the landing view's code loads
+  first. Don't import a view module statically from the shell, or it lands
+  back in the main chunk (Vite warns `INEFFECTIVE_DYNAMIC_IMPORT`).
+- Each view owns its URL keys through `useUrlState` (`app/url.ts`): written
+  while the view is shown, removed when it goes away, so leaving a view
+  resets its filters. Group, repo and view are shared and live in `App`.
 
 ## Data flow
 
@@ -117,7 +131,7 @@ Key decisions:
 - **`public/data/` is gitignored.** Data is never committed; CI regenerates
   it. Don't add generated data to the repo.
 
-## Sync (`scripts/sync.ts`)
+## Sync (`cli/sync.ts`, `src/subjects/*/sync.ts`)
 
 Token: `GITHUB_TOKEN` (CI passes `secrets.PR_DESK_TOKEN || github.token`;
 locally `gh auth token`). The built-in Actions token reads any public repo.
@@ -159,7 +173,7 @@ mergeability (`m: "C" | "M"`):
 Cost for thunderid (~210 open, ~3,300 merged): ~25 GraphQL calls / ~12 s per
 sync after the one-time ~67-page backfill (~100 calls, ~3.5 min).
 
-## Stage logic (`src/lib/derive.ts`)
+## Stage logic (`src/subjects/pulls/derive.ts`)
 
 Checked in this order; first match wins:
 
@@ -194,7 +208,7 @@ Definitions that matter:
   dismissed/superseded), pushed after approval, changes requested, CI failing,
   merge status pending.
 
-## Issues (`scripts/sync-issues.ts`, `src/lib/issues.ts`)
+## Issues (`src/subjects/issues/`)
 
 Off unless the config has an `issues` block (the Issues tab is hidden and an
 old `?view=issues` link falls back to the queue). Agreed with the maintainers:
@@ -244,7 +258,7 @@ roadmap project.
   still succeeds. Closed rows keep an earlier run's roadmap date in that case.
 - Bot-authored issues are excluded, like bot PRs.
 
-## Discussions (`scripts/sync-discussions.ts`, `src/lib/discussions.ts`)
+## Discussions (`src/subjects/discussions/`)
 
 Same rules as issues: outcome, no turn, no targets. `discussions.categories`
 maps a category name to a mode and sets the tab order; unlisted categories
@@ -289,14 +303,14 @@ are dropped at sync.
 - Changing groups re-classifies history too (Trends uses today's config).
 - **Group requests.** The page can't open a PR (no server, no token), and
   GitHub can't prefill an edit to an existing file by URL, only a new issue.
-  So every side panel has the same `GroupField` (`components/Groups.tsx`),
+  So every side panel has the same `GroupField` (`app/Groups.tsx`),
   which queues changes in a page-wide context; the changes bar (or a
   field's "request now") opens `issues/new` built by `groupRequestUrl`
-  (`lib/constants.ts`):
+  (`core/constants.ts`):
   one ``- add `login` to **Label** [key]`` body line per person, at most
   `GROUP_REQUEST_MAX` (50, for URL length); a one-person title carries the
   same, as a fallback if the body is cleared. `pr-desk-group-request.yml` runs
-  `scripts/group-request.ts`, which parses it with `parseGroupRequest`, edits
+  `cli/group-request.ts`, which parses it with `parseGroupRequest`, edits
   the **raw** config JSON (so defaults aren't written in), moves each login
   out of any other list (key `community` = only that: no group), skips
   people already there and unknown groups, and validates. The workflow pushes `pr-desk/group-request-<issue>` and opens a
@@ -319,7 +333,7 @@ are dropped at sync.
   two only when configured; `subject=` in the URL). Shared period picker
   (90 d / 6 m / 12 m / all), group tab and repo filter; on Trends the group
   tabs count what's open in the subject. Each subject: tiles, charts from
-  `components/Charts.tsx`, a per-group table (group tab "All"), a monthly data
+  `ui/Charts.tsx`, a per-group table (group tab "All"), a monthly data
   table, and click a month (or Enter on a bar) to list its items, each opening
   its side panel.
   - *Pull requests* (unchanged): merged per month, median first response
@@ -371,7 +385,7 @@ are dropped at sync.
 
 ## Charts
 
-Every Trends chart comes from `components/Charts.tsx` (`StackedMonthChart`,
+Every Trends chart comes from `ui/Charts.tsx` (`StackedMonthChart`,
 `MedianLineChart`, `ChartCard`, `Tile`), so the rules live in one place.
 Direct labels at line ends are pushed apart so lines that end close together
 stay readable. Follow these rules:
@@ -404,7 +418,7 @@ an error instead of misreading an old file, and the sync discards an old
 - Unknown keys are ignored (zod strips them), so removing a field never
   breaks existing configs. Removed so far: `historyDays`,
   `recentMergedDays`, `groups[].match`.
-- After changing `src/lib/config.ts`, run `npm run check-config -- --schema`
+- After changing `src/core/config.ts`, run `npm run check-config -- --schema`
   and commit the regenerated schema.
 - `parseConfig` also checks duplicate group keys, `defaultView`, and the
   timezone.
@@ -437,14 +451,14 @@ an error instead of misreading an old file, and the sync discards an old
 - **Bot PRs are excluded everywhere**, so counts are slightly lower than
   GitHub's totals; that's expected.
 - **Keep the page bundle free of zod**: import only types from
-  `lib/config.ts` in browser code; runtime constants go in `lib/constants.ts`.
+  `core/config.ts` in browser code; runtime constants go in `core/constants.ts`.
 
 ## Conventions
 
 - TypeScript strict; plain React (no state library); Tailwind 3 with theme
   tokens defined as CSS variables in `src/index.css` (light and dark via
   `data-theme`).
-- `lib/derive.ts`, `lib/trends.ts` and `lib/people.ts` stay pure (no I/O) so both the page and
+- `derive.ts`, `insights.ts`, `core/*` and `app/listPeople.ts` stay pure (no I/O) so both the page and
   scripts can use them.
 - Comments explain *why* (constraints, GitHub quirks), not what.
 - Licensed Apache-2.0.

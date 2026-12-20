@@ -228,7 +228,7 @@ the page is public unless your plan supports private Pages.
 
 ```
 schedule (every 20 min, best effort)
-  └─ npm run sync      scripts/sync.ts → public/data/pr-board.json, history.json, state.json
+  └─ npm run sync      cli/sync.ts → public/data/pr-board.json, history.json, state.json
                        (+ issue-board.json, issue-history.json with an `issues` block,
                           discussion-board.json with a `discussions` block)
   └─ npm run build     Vite → dist/
@@ -276,7 +276,7 @@ npm run dev                                   # http://localhost:5173
 
 `npm run typecheck` checks both the page and the sync script.
 `npm run check-config -- --schema` regenerates `pr-desk.config.schema.json`
-after changing `src/lib/config.ts`.
+after changing `src/core/config.ts`.
 
 ## License
 

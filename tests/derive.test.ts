@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { businessDaysBetween, classifyAuthor, derivePr } from "../src/lib/derive";
-import { parseConfig } from "../src/lib/config";
-import type { RawPr, RawPrEvent } from "../src/lib/snapshot";
+import { businessDaysBetween } from "../src/core/calendar";
+import { classifyAuthor } from "../src/core/groups";
+import { derivePr } from "../src/subjects/pulls/derive";
+import { parseConfig } from "../src/core/config";
+import type { RawPr, RawPrEvent } from "../src/subjects/pulls/files";
 
 const config = parseConfig({
   repos: ["acme/widget"],

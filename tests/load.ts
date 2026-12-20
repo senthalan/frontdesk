@@ -1,9 +1,11 @@
 // Fixture loading for the tests. The fixtures are a trimmed real sync
-// (scripts/make-fixtures.ts); `now` is that sync's time so ages are stable.
+// (cli/make-fixtures.ts); `now` is that sync's time so ages are stable.
 
 import { readFileSync } from "node:fs";
-import { parseConfig } from "../src/lib/config";
-import type { DiscussionBoard, HistoryFile, IssueBoard, IssueHistoryFile, Snapshot } from "../src/lib/snapshot";
+import { parseConfig } from "../src/core/config";
+import type { HistoryFile, Snapshot } from "../src/subjects/pulls/files";
+import type { IssueBoard, IssueHistoryFile } from "../src/subjects/issues/files";
+import type { DiscussionBoard } from "../src/subjects/discussions/files";
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(new URL(`../fixtures/${f}`, import.meta.url), "utf8")) as T;
 
