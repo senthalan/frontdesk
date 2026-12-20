@@ -29,7 +29,7 @@ import { computeTrends, type MonthPr } from "./lib/trends";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { Queue, type QueueSection } from "./components/Queue";
 import { Drawer } from "./components/Drawer";
-import { Trends } from "./components/Trends";
+import { TREND_SUBJECTS, TrendSubjectTabs, Trends, trendSubjects, type TrendSubject } from "./components/Trends";
 import { People, PersonDrawer } from "./components/People";
 import { MergedDrawer } from "./components/MergedDrawer";
 import { ChangesBar, GroupChangesProvider } from "./components/Groups";
@@ -41,7 +41,7 @@ import { STAGE_TONE, TONE_CLASSES, formatHours, formatRelative, formatSpan, revi
 
 type View = "queue" | "issues" | "discussions" | "trends" | "people";
 const VIEWS: { key: View; label: string }[] = [
-  { key: "queue", label: "Open PRs" },
+  { key: "queue", label: "PRs" },
   { key: "issues", label: "Issues" },
   { key: "discussions", label: "Discussions" },
   { key: "trends", label: "Trends" },
@@ -131,6 +131,10 @@ export function App() {
   const [discussionError, setDiscussionError] = useState<string | null>(null);
   const [discussionsWanted, setDiscussionsWanted] = useState(false);
   const [category, setCategory] = useState<string | null>(q0.get("category"));
+  const [trendSubject, setTrendSubject] = useState<TrendSubject>(() => {
+    const v = q0.get("subject");
+    return TREND_SUBJECTS.some((s) => s.key === v) ? (v as TrendSubject) : "prs";
+  });
   const [history, setHistory] = useState<HistoryFile | null>(null);
   const [historyError, setHistoryError] = useState<string | null>(null);
   const [showDrafts, setShowDrafts] = useState(false);
@@ -203,16 +207,16 @@ export function App() {
   useEffect(() => {
     if (!snap) return;
     // An old link to a view this desk doesn't have falls back to the queue.
-    if (view === "issues") {
-      if (issuesOn) setIssuesWanted(true);
-      else setView("queue");
-    } else if (view === "discussions") {
-      if (!discussionsOn) return setView("queue");
-      setDiscussionsWanted(true);
-      // Ideas are matched against issues, so load those too.
-      if (issuesOn) setIssuesWanted(true);
-    }
-  }, [view, issuesOn, discussionsOn, snap]);
+    if ((view === "issues" && !issuesOn) || (view === "discussions" && !discussionsOn)) return setView("queue");
+    // Load the issue and discussion files only where they're shown: their own
+    // views, their Trends subjects, and People (counts and panel lists).
+    // Discussions also need issues, to tell an Idea's issue from a PR.
+    const subject = view === "trends" ? trendSubject : null;
+    const needDiscussions = view === "discussions" || subject === "discussions" || view === "people";
+    const needIssues = view === "issues" || subject === "issues" || needDiscussions;
+    if (needIssues && issuesOn) setIssuesWanted(true);
+    if (needDiscussions && discussionsOn) setDiscussionsWanted(true);
+  }, [view, trendSubject, issuesOn, discussionsOn, snap]);
 
   useEffect(() => {
     if (!discussionsWanted) return;
@@ -263,12 +267,14 @@ export function App() {
     const listed = issues || discussions;
     set("kind", issues ? kindTab : null);
     set("category", discussions ? activeCategory : null);
+    const subjectOn = trendSubjects(config).some((x) => x.key === trendSubject);
+    set("subject", view === "trends" && subjectOn && trendSubject !== "prs" ? trendSubject : null);
     set("outcome", listed ? outcome : null);
     set("sort", listed && issueSort !== "oldest" ? issueSort : null);
     set("page", listed && issuePage > 1 ? String(issuePage) : null);
     const qs = q.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [config, activeGroup, stage, repo, reviewer, view, kindTab, activeCategory, outcome, issueSort, issuePage]);
+  }, [config, activeGroup, stage, repo, reviewer, view, kindTab, activeCategory, outcome, issueSort, issuePage, trendSubject]);
 
   const derived = useMemo(() => {
     if (!snap) return [] as DerivedPr[];
@@ -306,9 +312,18 @@ export function App() {
 
   const labelOf = useCallback((key: string) => (config ? groupLabel(config, key) : key), [config]);
   const tabs = useMemo(
-    () => (config ? [{ key: COMMUNITY, label: config.community.label }, ...config.groups.map((g) => ({ key: g.key, label: g.label })), { key: ALL, label: "All" }] : []),
-    [config],
+    () => {
+      if (!config) return [];
+      const groups = [{ key: COMMUNITY, label: config.community.label }, ...config.groups.map((g) => ({ key: g.key, label: g.label }))];
+      // People shows one group at a time: an "All" list mixed everyone together and read as a different page.
+      return view === "people" ? groups : [...groups, { key: ALL, label: "All" }];
+    },
+    [config, view],
   );
+  // On People, "All" (from another view or an old link) shows the default group instead.
+  const peopleGroup =
+    activeGroup !== ALL ? activeGroup : config && config.defaultView !== ALL ? config.defaultView : COMMUNITY;
+  const shownGroup = view === "people" ? peopleGroup : activeGroup;
   const multiRepo = (config?.repos.length ?? 0) > 1;
 
   const inScope = useMemo(
@@ -348,14 +363,35 @@ export function App() {
   }, [filtered]);
 
   const people = useMemo(
-    () => (snap ? listPeople(snap.config, history, derived, repo || null) : []),
-    [snap, history, derived, repo],
+    () =>
+      snap
+        ? listPeople(
+            snap.config,
+            history,
+            derived,
+            repo || null,
+            issueBoard ? issuesInRepo : null,
+            discussionBoard ? discussionsInRepo : null,
+          )
+        : [],
+    [snap, history, derived, repo, issueBoard, issuesInRepo, discussionBoard, discussionsInRepo],
   );
 
   const tabCounts = useMemo(() => {
     if (view === "people") {
       const c: Record<string, number> = { [ALL]: people.length };
       for (const p of people) c[p.group] = (c[p.group] ?? 0) + 1;
+      return c;
+    }
+    // Trends counts what's open in its subject, like the matching view.
+    const subject = view === "trends" ? trendSubject : null;
+    if (subject === "issues" || subject === "discussions") {
+      const c: Record<string, number> = { [ALL]: 0 };
+      for (const x of subject === "issues" ? issuesInRepo : discussionsInRepo) {
+        if (!x.open) continue;
+        c[ALL]++;
+        c[x.group] = (c[x.group] ?? 0) + 1;
+      }
       return c;
     }
     if (view === "issues") {
@@ -383,7 +419,7 @@ export function App() {
       c[p.group] = (c[p.group] ?? 0) + 1;
     }
     return c;
-  }, [derived, repo, view, people, issuesInRepo, kindTab, discussionsInRepo, activeCategory]);
+  }, [derived, repo, view, people, issuesInRepo, kindTab, discussionsInRepo, activeCategory, trendSubject]);
 
   const kpis = useMemo(() => {
     const active = inScope.filter((p) => p.stage !== "draft");
@@ -466,6 +502,9 @@ export function App() {
           ...classifyAuthor(panel.login, snap.config),
           open: 0,
           merged: 0,
+          openIssues: 0,
+          issues: 0,
+          discussions: 0,
           lastActiveAt: null,
         }
       : null;
@@ -536,6 +575,7 @@ export function App() {
       )}
 
       {view === "issues" && snap.config.issues && <IssueKindTabs tab={kindTab} onTab={chooseKind} />}
+      {view === "trends" && <TrendSubjectTabs config={snap.config} subject={trendSubject} onSubject={setTrendSubject} />}
       {view === "discussions" && snap.config.discussions && (
         <CategoryTabs categories={categories} category={activeCategory} onCategory={chooseCategory} />
       )}
@@ -545,9 +585,9 @@ export function App() {
           <button
             key={t.key}
             onClick={() => chooseGroup(t.key)}
-            aria-pressed={activeGroup === t.key}
+            aria-pressed={shownGroup === t.key}
             className={`px-3 py-1.5 rounded text-sm border ${
-              activeGroup === t.key ? "bg-panel border-muted text-fg font-medium" : "border-transparent text-muted hover:text-fg"
+              shownGroup === t.key ? "bg-panel border-muted text-fg font-medium" : "border-transparent text-muted hover:text-fg"
             }`}
           >
             {t.label} <span className="text-muted font-normal">{tabCounts[t.key] ?? 0}</span>
@@ -660,6 +700,7 @@ export function App() {
 
       {view === "trends" ? (
         <Trends
+          subject={trendSubject}
           history={history}
           error={historyError}
           config={snap.config}
@@ -667,6 +708,14 @@ export function App() {
           repo={repo || null}
           now={now}
           onOpenPr={(pr) => setPanel({ kind: "merged", pr })}
+          issues={issueBoard ? issuesInRepo : null}
+          issueBoard={issueBoard}
+          issuesError={issueError}
+          // Ideas need the issues in before they can be judged.
+          discussions={discussionBoard && (!issuesOn || issueBoard || issueError) ? discussionsInRepo : null}
+          discussionsError={discussionError}
+          onOpenIssue={(id) => setPanel({ kind: "issue", id })}
+          onOpenDiscussion={(id) => setPanel({ kind: "discussion", id })}
         />
       ) : view === "issues" && snap.config.issues ? (
         <Issues
@@ -730,7 +779,14 @@ export function App() {
           onOpen={(d) => setPanel({ kind: "discussion", id: d.id })}
         />
       ) : view === "people" ? (
-        <People people={people} config={snap.config} group={activeGroup} onOpen={showPerson} />
+        <People
+          people={people}
+          config={snap.config}
+          group={peopleGroup}
+          issues={!issuesOn ? "off" : issueBoard ? "ready" : "loading"}
+          discussions={!discussionsOn ? "off" : discussionBoard ? "ready" : "loading"}
+          onOpen={showPerson}
+        />
       ) : (
         <Queue sections={sections} groupLabel={labelOf} showGroup={activeGroup === ALL} showRepo={multiRepo} onOpen={(p) => setPanel({ kind: "pr", id: p.id })} />
       )}
@@ -784,6 +840,10 @@ export function App() {
           repo={repo || null}
           onOpenPr={(id) => setPanel({ kind: "pr", id })}
           onOpenMerged={(pr) => setPanel({ kind: "merged", pr })}
+          issues={issueBoard ? issuesInRepo.filter((i) => i.author.toLowerCase() === openPerson.login.toLowerCase()) : null}
+          discussions={discussionBoard ? discussionsInRepo.filter((d) => d.author.toLowerCase() === openPerson.login.toLowerCase()) : null}
+          onOpenIssue={(id) => setPanel({ kind: "issue", id })}
+          onOpenDiscussion={(id) => setPanel({ kind: "discussion", id })}
           onClose={closePanel}
         />
       )}

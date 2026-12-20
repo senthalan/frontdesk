@@ -53,17 +53,20 @@ scripts/
 src/
   lib/config.ts              zod schema + parseConfig (sync/CI only — never imported at runtime by the page)
   lib/constants.ts           RESERVED_GROUP; split out so the page bundle doesn't pull in zod
-  lib/snapshot.ts            types for the three JSON files, with version constants
+  lib/snapshot.ts            types for every published JSON file, with version constants
   lib/derive.ts              pure: stage / turn / wait time / groups / business days
   lib/issues.ts              pure: issue kind / outcome / ages (open and closed)
   lib/discussions.ts         pure: discussion outcome per category mode, issue links
-  lib/trends.ts              pure: monthly and per-group stats from history.json
-  lib/people.ts              pure: everyone (open + merged authors, config members) with their group
+  lib/trends.ts              pure: monthly and per-group stats — merged PRs (history.json),
+                             issues and discussions (from the derived items)
+  lib/people.ts              pure: everyone (PR, issue and discussion authors, config members) with their group
   lib/bots.ts                bot detection (built-in list + config `bots`)
   App.tsx                    page shell, data loading, filters, URL state
   components/                Queue, Issues (kind tabs, chips, paged list), IssueDrawer,
                              Discussions (category tabs, same layout), DiscussionDrawer,
-                             Trends, People (page + PersonDrawer), Drawer (open PR),
+                             Trends (subject tabs + PR subject), IssueTrends, DiscussionTrends,
+                             Charts (shared chart parts, tiles, period picker),
+                             People (page + PersonDrawer), Drawer (open PR),
                              MergedDrawer, SidePanel (shared drawer shell), Groups (GroupField,
                              changes bar and their context), Parts (pills, chips, avatars)
 .github/workflows/pr-desk.yml  schedule → sync → build → deploy (+ keepalive)
@@ -87,8 +90,9 @@ every 20 min, best effort (and on push / manual run)
 browser
   fetch pr-board.json → derivePr() for every PR, in the browser
   fetch history.json  → computeTrends() / mergedInMonth()
-  fetch issue-*.json  → deriveIssues()   (only once the Issues view is opened)
-  fetch discussion-board.json → deriveDiscussions()   (Discussions view; also loads issues to resolve links)
+  fetch issue-*.json  → deriveIssues()   (Issues view, Trends → Issues/Discussions, People)
+  fetch discussion-board.json → deriveDiscussions()   (Discussions view, Trends → Discussions, People;
+                                                       always with the issue files, to resolve Idea links)
 ```
 
 Key decisions:
@@ -295,22 +299,49 @@ are dropped at sync.
 
 ## Views
 
-- **Queue**: open PRs only (drafts behind a toggle). No merged PRs —
+- **Queue** (the **PRs** tab; it was "Open PRs" until issues and discussions
+  joined): open PRs only (drafts behind a toggle). No merged PRs —
   those live in Trends. Queue sections: *Approved · conflicts* pinned first,
   then *Waiting on us*, then *Waiting on author*; sorted past-target first,
   then longest wait.
-- **Trends**: full merged history. Period picker (90 d / 6 m / 12 m / all),
-  per-group tiles and table, merged-per-month stacked bars, median
-  first-response-per-month lines, monthly data table. Clicking a month (or
-  Enter on a focused bar) lists that month's merged PRs; a row opens the
-  merged PR in `MergedDrawer`. Follows the group tab and repo filter.
+- **Trends**: subject tabs **above** the group tabs (like the issue kind and
+  discussion category tabs): Pull requests / Issues / Discussions (the last
+  two only when configured; `subject=` in the URL). Shared period picker
+  (90 d / 6 m / 12 m / all), group tab and repo filter; on Trends the group
+  tabs count what's open in the subject. Each subject: tiles, charts from
+  `components/Charts.tsx`, a per-group table (group tab "All"), a monthly data
+  table, and click a month (or Enter on a bar) to list its items, each opening
+  its side panel.
+  - *Pull requests* (unchanged): merged per month, median first response
+    (hours), first response median/p90, within target, time to merge.
+  - *Issues* (`IssueTrends.tsx`, `computeIssueTrends`): kind filter; opened
+    per month and closed per month on a **shared y-scale** with opened /
+    closed / net in both tooltips; median time to close (bugs and
+    improvements closed as done); median time to roadmap (features, by the
+    month they were added); not-planned share in tiles and tables only
+    (volumes are small).
+  - *Discussions* (`DiscussionTrends.tsx`, `computeDiscussionTrends`):
+    category filter; posted per month; median time to first reply; Q&A
+    answer rate and Ideas → issues in tiles and the group table only (9 Q&A
+    and 73 Ideas in total — monthly charts would be noise). Everything counts
+    by the month it was posted.
+  - Issue and discussion medians are business days; months run continuously
+    so the opened and closed charts line up. Stats are computed from the
+    derived items (`deriveIssues` / `deriveDiscussions`), not raw files.
 - **People**: everyone from `listPeople` (open-PR authors, merged-PR
-  authors, config members; bots left out), in queue-style sections by group;
-  the group tabs count people here. Column headers sort (one sort for all
-  sections; default open PRs, most first); a queued change shows as a tag by
-  the login. A row opens `PersonDrawer` (group, counts,
-  medians, open PRs → PR drawer, merged PRs → merged drawer).
-- The header switches views (Open PRs / Issues / Discussions / Trends /
+  authors, issue and discussion authors when tracked, config members; bots
+  left out), one group at a time: on People the group tabs have **no "All"**
+  (a mixed list read as a different page and made it long); an "All" carried
+  over from another view, or an old `group=all` link, shows the default
+  group. The group tabs count people here. Columns: Open PRs, Merged, Open
+  issues, Closed issues, Discussions, Last active (latest PR, issue or
+  discussion activity). The issue and discussion columns are hidden when not
+  configured and show "…" until their files load. Column headers sort
+  (default open PRs, most first); a queued change shows as a tag by
+  the login. A row opens `PersonDrawer` (group, counts, medians, open PRs →
+  PR drawer, merged PRs → merged drawer, open and closed issues → issue
+  drawer, discussions → discussion drawer).
+- The header switches views (PRs / Issues / Discussions / Trends /
   People; Issues and Discussions only with their config blocks); the first-response
   tile also opens Trends. There used to be a Board (kanban) view; it was
   dropped, and an old `?view=board` link opens the queue.
@@ -321,14 +352,19 @@ are dropped at sync.
   shows the pending change).
 - **Drawer** (open PR): stage, turn, wait, conflict times, group,
   approvers / reviewers / commenters / requested, last 60 timeline events.
-- Filters live in the URL (`group`, `stage`, `repo`, `reviewer`, `view`), so
-  `?reviewer=<login>` is a bookmarkable personal queue. View and reviewer are
-  also remembered in localStorage (wrapped in try/catch).
+- Filters live in the URL (`group`, `stage`, `repo`, `reviewer`, `view`; on
+  Issues and Discussions also `kind` / `category`, `outcome`, `sort`, `page`;
+  on Trends `subject`), so
+  `?reviewer=<login>` is a bookmarkable personal queue. View, reviewer and
+  issue kind are also remembered in localStorage (wrapped in try/catch).
 - The page warns when data is > 3 h old (the schedule has probably stopped).
 
 ## Charts
 
-Follow the dataviz rules already applied in `Trends.tsx`:
+Every Trends chart comes from `components/Charts.tsx` (`StackedMonthChart`,
+`MedianLineChart`, `ChartCard`, `Tile`), so the rules live in one place.
+Direct labels at line ends are pushed apart so lines that end close together
+stay readable. Follow these rules:
 - Categorical colors from `--series-1..8` in `src/index.css`, light and dark
   values both validated against the page surfaces. **Color follows the
   group, never its rank**: Community is slot 1, then groups in config order.

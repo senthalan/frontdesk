@@ -3,6 +3,9 @@ import type { PrDeskConfig } from "../lib/config";
 import { COMMUNITY, groupLabel, type DerivedPr } from "../lib/derive";
 import type { Person } from "../lib/people";
 import type { HistoryFile } from "../lib/snapshot";
+import type { IssueItem } from "../lib/issues";
+import type { DiscussionItem } from "../lib/discussions";
+import { OutcomePill } from "./Issues";
 import { median, mergedByAuthor, type MonthPr } from "../lib/trends";
 import { GroupField, useGroupChanges } from "./Groups";
 import { Avatar, Pill, StagePill, formatHours } from "./Parts";
@@ -11,19 +14,25 @@ import { SidePanel } from "./SidePanel";
 const SHOWN = 50;
 const PRS_SHOWN = 30;
 
-type SortKey = "login" | "open" | "merged" | "lastActive";
+type SortKey = "login" | "open" | "merged" | "openIssues" | "closedIssues" | "discussions" | "lastActive";
 type Sort = { key: SortKey; desc: boolean };
 
-const COLUMNS: { key: SortKey; label: string; align: "left" | "right"; width: string; firstDesc: boolean }[] = [
+const COLUMNS: { key: SortKey; label: string; align: "left" | "right"; width: string; firstDesc: boolean; hint?: string }[] = [
   { key: "login", label: "Person", align: "left", width: "", firstDesc: false },
   { key: "open", label: "Open PRs", align: "right", width: "w-28", firstDesc: true },
   { key: "merged", label: "Merged", align: "right", width: "w-28", firstDesc: true },
+  { key: "openIssues", label: "Open issues", align: "right", width: "w-28", firstDesc: true },
+  { key: "closedIssues", label: "Closed issues", align: "right", width: "w-28", firstDesc: true },
+  { key: "discussions", label: "Discussions", align: "right", width: "w-28", firstDesc: true },
   { key: "lastActive", label: "Last active", align: "left", width: "w-36", firstDesc: true },
 ];
 
 const VALUE: Record<Exclude<SortKey, "login">, (p: Person) => number> = {
   open: (p) => p.open,
   merged: (p) => p.merged,
+  openIssues: (p) => p.openIssues,
+  closedIssues: (p) => p.issues - p.openIssues,
+  discussions: (p) => p.discussions,
   lastActive: (p) => p.lastActiveAt ?? 0,
 };
 
@@ -36,6 +45,9 @@ function sortPeople(people: Person[], { key, desc }: Sort): Person[] {
   return people.slice().sort((a, b) => (desc ? -cmp(a, b) : cmp(a, b)));
 }
 
+// "off": not tracked (column hidden); "loading": file not in yet.
+export type Tracked = "off" | "loading" | "ready";
+
 export const day = (sec: number) => new Date(sec * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
 // Everyone, by group, laid out like the queue. A row opens the person's
@@ -44,13 +56,19 @@ export function People({
   people,
   config,
   group,
+  issues,
+  discussions,
   onOpen,
 }: {
   people: Person[];
   config: PrDeskConfig;
-  group: string; // tab: a group key, "community" or "all"
+  group: string; // tab: a group key or "community"
+  issues: Tracked;
+  discussions: Tracked;
   onOpen: (login: string) => void;
 }) {
+  const issueCol = (k: SortKey) => k === "openIssues" || k === "closedIssues";
+  const columns = COLUMNS.filter((c) => (!issueCol(c.key) || issues !== "off") && (c.key !== "discussions" || discussions !== "off"));
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<Sort>({ key: "open", desc: true });
   const { changes } = useGroupChanges();
@@ -63,7 +81,8 @@ export function People({
   // the same column again flips it.
   const onSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: COLUMNS.find((c) => c.key === key)!.firstDesc }));
-  const keys = group === "all" ? [COMMUNITY, ...config.groups.map((g) => g.key)] : [group];
+  // One group at a time (the group tabs have no "All" on People).
+  const keys = [group];
 
   return (
     <div className="space-y-5">
@@ -76,7 +95,9 @@ export function People({
           className="px-2.5 py-1.5 rounded border border-border bg-panel w-64 max-w-full"
         />
         <span className="text-xs text-muted">
-          Everyone who has opened a PR (bots aside) or is listed in the config. Open a person to change their group.
+          Everyone who has opened a PR{issues !== "off" ? ", issue" : ""}
+          {discussions !== "off" ? " or discussion" : ""} (bots aside) or is listed in the config. Open a person to change
+          their group.
         </span>
       </div>
       {keys.map((k) => (
@@ -87,6 +108,8 @@ export function People({
           people={matching.filter((p) => p.group === k)}
           config={config}
           changes={changes}
+          columns={columns}
+          loading={{ issues: issues === "loading", discussions: discussions === "loading" }}
           sort={sort}
           onSort={onSort}
           onOpen={onOpen}
@@ -102,6 +125,8 @@ function PeopleSection({
   people,
   config,
   changes,
+  columns,
+  loading,
   sort,
   onSort,
   onOpen,
@@ -111,6 +136,8 @@ function PeopleSection({
   people: Person[];
   config: PrDeskConfig;
   changes: Record<string, string>;
+  columns: typeof COLUMNS;
+  loading: { issues: boolean; discussions: boolean };
   sort: Sort;
   onSort: (key: SortKey) => void;
   onOpen: (login: string) => void;
@@ -131,7 +158,7 @@ function PeopleSection({
           <table className="w-full text-sm min-w-[600px]">
             <thead className="text-muted text-xs border-b border-border">
               <tr>
-                {COLUMNS.map((c) => {
+                {columns.map((c) => {
                   const active = sort.key === c.key;
                   return (
                     <th
@@ -141,6 +168,7 @@ function PeopleSection({
                     >
                       <button
                         onClick={() => onSort(c.key)}
+                        title={c.hint}
                         className={`inline-flex items-center gap-1 hover:text-fg ${active ? "text-fg" : ""}`}
                       >
                         {c.label}
@@ -175,6 +203,21 @@ function PeopleSection({
                   </td>
                   <td className="px-3 py-2.5 text-right font-mono text-xs">{p.open || <span className="text-muted">0</span>}</td>
                   <td className="px-3 py-2.5 text-right font-mono text-xs">{p.merged || <span className="text-muted">0</span>}</td>
+                  {columns.some((c) => c.key === "openIssues") && (
+                    <>
+                      <td className="px-3 py-2.5 text-right font-mono text-xs">
+                        {loading.issues ? <span className="text-muted">…</span> : p.openIssues || <span className="text-muted">0</span>}
+                      </td>
+                      <td className="px-3 py-2.5 text-right font-mono text-xs">
+                        {loading.issues ? <span className="text-muted">…</span> : p.issues - p.openIssues || <span className="text-muted">0</span>}
+                      </td>
+                    </>
+                  )}
+                  {columns.some((c) => c.key === "discussions") && (
+                    <td className="px-3 py-2.5 text-right font-mono text-xs">
+                      {loading.discussions ? <span className="text-muted">…</span> : p.discussions || <span className="text-muted">0</span>}
+                    </td>
+                  )}
                   <td className="px-3 py-2.5 text-xs text-muted">{p.lastActiveAt ? day(p.lastActiveAt) : "—"}</td>
                 </tr>
               ))}
@@ -199,8 +242,12 @@ export function PersonDrawer({
   config,
   openPrs,
   repo,
+  issues,
+  discussions,
   onOpenPr,
   onOpenMerged,
+  onOpenIssue,
+  onOpenDiscussion,
   onClose,
 }: {
   person: Person;
@@ -208,10 +255,18 @@ export function PersonDrawer({
   config: PrDeskConfig;
   openPrs: DerivedPr[];
   repo: string | null;
+  // This person's issues and discussions; null when not tracked or loading.
+  issues: IssueItem[] | null;
+  discussions: DiscussionItem[] | null;
   onOpenPr: (id: string) => void;
   onOpenMerged: (pr: MonthPr) => void;
+  onOpenIssue: (id: string) => void;
+  onOpenDiscussion: (id: string) => void;
   onClose: () => void;
 }) {
+  const openIssues = (issues ?? []).filter((i) => i.open).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  const closedIssues = (issues ?? []).filter((i) => !i.open).sort((a, b) => (b.closedAt ?? "").localeCompare(a.closedAt ?? ""));
+  const mine = (discussions ?? []).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const { login } = person;
   const prs = useMemo(() => (history ? mergedByAuthor(history, config, login, repo) : []), [history, config, login, repo]);
   const responses = prs.flatMap((p) => (p.firstResponseH == null ? [] : [p.firstResponseH]));
@@ -247,6 +302,21 @@ export function PersonDrawer({
             <dd className="text-xs">median {formatHours(median(prs.map((p) => p.timeToMergeH)))}</dd>
             <dt className="text-muted">First response</dt>
             <dd className="text-xs">median {formatHours(median(responses))}</dd>
+          </>
+        )}
+        {issues && (
+          <>
+            <dt className="text-muted">Issues</dt>
+            <dd className="text-xs">
+              {openIssues.length} open · {closedIssues.filter((i) => i.outcome.key === "closed_done").length} closed as done ·{" "}
+              {closedIssues.filter((i) => i.outcome.key !== "closed_done").length} not planned
+            </dd>
+          </>
+        )}
+        {discussions && (
+          <>
+            <dt className="text-muted">Discussions</dt>
+            <dd className="text-xs">{mine.length} posted</dd>
           </>
         )}
       </dl>
@@ -298,6 +368,37 @@ export function PersonDrawer({
         </>
       )}
 
+      {openIssues.length > 0 && (
+        <ItemList title="Open issues" items={openIssues} config={config} onOpen={onOpenIssue} sub={(i) => <OutcomePill outcome={i.outcome} />} />
+      )}
+      {closedIssues.length > 0 && (
+        <ItemList
+          title="Closed issues"
+          items={closedIssues}
+          config={config}
+          onOpen={onOpenIssue}
+          sub={(i) => (
+            <span className="text-xs text-muted">
+              {i.outcome.label} {day(Date.parse(i.closedAt!) / 1000)}
+            </span>
+          )}
+        />
+      )}
+      {mine.length > 0 && (
+        <ItemList
+          title="Discussions"
+          items={mine}
+          config={config}
+          onOpen={onOpenDiscussion}
+          sub={(d) => (
+            <span className="flex items-center gap-1.5">
+              <span className="text-xs text-muted">{d.category}</span>
+              <OutcomePill outcome={d.outcome} />
+            </span>
+          )}
+        />
+      )}
+
       <a
         href={`https://github.com/${login}`}
         target="_blank"
@@ -307,5 +408,42 @@ export function PersonDrawer({
         Open profile on GitHub ↗
       </a>
     </SidePanel>
+  );
+}
+
+// A panel list of issues or discussions, newest first, capped like the PR list.
+function ItemList<T extends { id: string; repo: string; number: number; title: string }>({
+  title,
+  items,
+  config,
+  onOpen,
+  sub,
+}: {
+  title: string;
+  items: T[];
+  config: PrDeskConfig;
+  onOpen: (id: string) => void;
+  sub: (item: T) => React.ReactNode;
+}) {
+  return (
+    <>
+      <h3 className="mt-6 mb-2 text-sm font-semibold">{title}</h3>
+      <ul className="space-y-1">
+        {items.slice(0, PRS_SHOWN).map((x) => (
+          <li key={x.id}>
+            <button onClick={() => onOpen(x.id)} className="w-full text-left rounded px-1.5 py-1 -mx-1.5 hover:bg-bg/60">
+              <span className="block truncate text-sm" title={x.title}>
+                <span className="text-muted font-mono text-xs mr-1.5">
+                  {config.repos.length > 1 ? x.repo.split("/")[1] : ""}#{x.number}
+                </span>
+                {x.title}
+              </span>
+              <span className="mt-0.5 block">{sub(x)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {items.length > PRS_SHOWN && <p className="mt-2 text-xs text-muted">and {items.length - PRS_SHOWN} more</p>}
+    </>
   );
 }

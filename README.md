@@ -34,34 +34,40 @@ On top of that:
   half the target and red past it.
 - **Badges:** rebased, conflict resolved, was approved, pushed after approval,
   changes requested, CI failing.
-- **Queue** of open PRs, a reviewer filter ("my queue"), and a detail
+- **PRs**: the queue of open PRs, a reviewer filter ("my queue"), and a detail
   drawer with each PR's recent activity. Filters are kept in the URL, so
   `?reviewer=your-login` is a bookmarkable personal queue.
-- **Trends** over your whole merged history: merged PRs per month, median
+- **Trends** over your whole history, for the last 90 days, 6 months, 12
+  months or all time, by group. **Pull requests**: merged per month, median
   time to first response per month, and per-group figures (first response
-  median and p90, share answered within target, time to merge) for the last
-  90 days, 6 months, 12 months or all time (**Trends** at the top, or the
-  first-response tile). Click a month in either chart to list the PRs merged
-  that month; click one of those for its details in a side panel.
+  median and p90, share answered within target, time to merge). With issues
+  and discussions tracked, two more subjects: **Issues** (opened vs closed
+  per month, median time to close bugs and improvements, median time for a
+  feature request to reach the roadmap, share closed as not planned) and
+  **Discussions** (posted per month, median time to first reply, Q&A answer
+  rate, share of Ideas linked to an issue). Click a month in a chart to list
+  what happened in it; click an item for its side panel.
 - **Issues** (optional, see [Issues](#issues)): open and closed issues by
   kind (bugs, improvements, features, others) and group, judged by where they
   ended up — bugs closed, feature requests on your roadmap project.
 - **Discussions** (optional, see [Discussions](#discussions)): discussions by
   category and group — Q&A answered or not, Ideas turned into issues or not,
   other categories replied to or not.
-- **People**: everyone who has opened a PR or is listed in the config, by
-  group, with open and merged counts. A person's side panel lists their PRs
-  and lets you change their group (see [Groups from the page](#groups-from-the-page)).
+- **People**: everyone who has opened a PR, issue or discussion or is listed
+  in the config, one group at a time, with open and merged PR counts and
+  (when tracked) open issues, closed issues and discussions. A person's side panel lists their PRs, issues
+  and discussions and lets you change their group (see
+  [Groups from the page](#groups-from-the-page)).
 
 ### What each view covers
 
 | View | Shows |
 | --- | --- |
-| **Queue** | Every open PR (drafts behind a toggle). No merged PRs. |
+| **PRs** | Every open PR (drafts behind a toggle). No merged PRs. |
 | **Issues** | Every open issue, and every closed one behind the Closed chips. Only with an `issues` block in the config. |
 | **Discussions** | Every discussion in the configured categories, open and closed. Only with a `discussions` block. |
-| **Trends** | Every merged PR since the repo's first one, by month and group. |
-| **People** | Everyone with a PR or a config entry, by group. |
+| **Trends** | Every merged PR since the repo's first one, by month and group; with issues and discussions tracked, every issue and discussion too. |
+| **People** | Everyone with a PR, issue, discussion or config entry, by group. |
 
 Bot PRs (Dependabot, Copilot, your `bots` list, …) are left out everywhere,
 so counts are a little lower than GitHub's.
