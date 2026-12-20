@@ -112,23 +112,26 @@ src/
 
 ```
 every 20 min, best effort (and on push / manual run)
-  restore state.json + history.json from the LIVE site (curl)
-  npm run check-config
-  npm run sync     → public/data/config.json     parsed config          (page loads first)
-                   → public/data/pr-board.json   open PRs               (unless pulls: false)
-                   → public/data/history.json    every merged PR        (Overview, PR queue tile, Insights, People)
-                   → public/data/state.json      conflict tracking      (only the next sync reads it)
-                   → public/data/issue-board.json    open issues          (config `issues`; Issues view only)
-                   → public/data/issue-history.json  every closed issue   (carried like history.json)
-                   → public/data/discussion-board.json  every discussion  (config `discussions`; refetched whole)
-  npm run build    → dist/ (public/ is copied in)
+  restore state.json, history.json, issue-history.json, pr-board.json,
+          discussion-board.json from the LIVE site (curl)
+  npm run check-config (+ --online, warnings only)
+  npm run sync     → config.json            parsed config                  (page loads first)
+                   → pr-board.json          open PRs (unless pulls: false) (page loads second)
+                   → overview.json          Overview counts, precomputed   (Overview)
+                   → history.json           every merged PR                (PR tile, Insights, People)
+                   → state.json             conflict tracking, fullAt      (only the next sync reads it)
+                   → issue-board.json       open issues                    (Issues, Insights, People, Discussions)
+                   → issue-history.json     every closed issue             (same)
+                   → discussion-board.json  every tracked discussion       (Discussions, Insights, People)
+                   → manifest.json          content hash per file, written last
+  npm run build    → dist/ (public/ is copied in);  npm run budget
   deploy to Pages
 browser
-  fetch pr-board.json → derivePr() for every PR, in the browser
-  fetch history.json  → computeTrends() / mergedInMonth()
-  fetch issue-*.json  → deriveIssues()   (Overview, Issues view, Insights → Issues/Discussions, People)
-  fetch discussion-board.json → deriveDiscussions()   (Overview, Discussions view, Insights → Discussions, People;
-                                                       always with the issue files, to resolve Idea links)
+  manifest.json (no-cache, every 5 min) → each file as file?v=<hash>, refetched only when its hash changes
+  config.json → which subjects, views and groups exist
+  pr-board.json → derivePr() for every PR, re-derived every minute
+  overview.json → the Overview (no histories or boards needed)
+  history.json / issue-*.json / discussion-board.json → derive*() when a view `need`s them
 ```
 
 Key decisions:
@@ -136,8 +139,29 @@ Key decisions:
 - **Stages are derived in the browser, not in the sync.** Wait times keep
   ticking between syncs (the page re-derives every minute), and config
   changes take effect as soon as the site redeploys.
+- **The Overview is precomputed, the queue isn't.** `overview.json`
+  (`subjects/overview.ts`, built by the sync from the same derive functions)
+  holds only what doesn't change between syncs: issue and discussion outcome
+  counts per tab/category, group and repo, 12-month series for the
+  sparklines, and the PR 90-day stats. Open PR waits tick, so they stay
+  derived from `pr-board.json`. A test checks the precomputed counts equal
+  what the views derive.
+- **Incremental fetch, daily full refetch.** Open PRs and discussions are
+  re-fetched in detail only when `updatedAt` changed since the previous run
+  (whose files are restored from the live site). Mergeability and CI state
+  change without touching `updatedAt`, so the PR listing reads them for every
+  PR each run. Everything is refetched in full every 24 h (`fullAt`) or when
+  `bots` / discussion categories change. Issues are **not** incremental:
+  project status and linked-PR state don't bump an issue's `updatedAt`.
+- **Hashed fetches.** The page reads `manifest.json` and fetches
+  `file?v=<hash>`: a file is downloaded again only when it changed, a reload
+  never mixes two syncs, and the 10-minute Pages cache can't serve a stale
+  mix. Files keep their plain names on disk, for the restore step.
+- **Timelines stay in `pr-board.json`.** Moving them out would mean deriving
+  stages in the sync; a compact encoding was measured at 37 → 32 KB gzipped,
+  not worth a format change.
 - **State is carried through the published site.** The workflow curls the
-  previous `state.json` and `history.json` from Pages before syncing. There's
+  previous state, histories and boards from Pages before syncing. There's
   no database, cache action or data branch. If a file is missing (first run,
   Pages down), the sync starts that part fresh — history re-backfills.
 - **`public/data/` is gitignored.** Data is never committed; CI regenerates
@@ -182,8 +206,9 @@ mergeability (`m: "C" | "M"`):
   approved PR look 1 hour old.
 - `UNKNOWN`: carry the previous entry unchanged.
 
-Cost for thunderid (~210 open, ~3,300 merged): ~25 GraphQL calls / ~12 s per
-sync after the one-time ~67-page backfill (~100 calls, ~3.5 min).
+Cost for thunderid (~230 open PRs, ~3,500 merged, ~900 open issues, ~320
+discussions): ~100 GraphQL calls / ~25 s on a full run, ~60 on an
+incremental one (most of the rest is issues), after the one-time backfills.
 
 ## Stage logic (`src/subjects/pulls/derive.ts`)
 
@@ -443,8 +468,10 @@ stay readable. Follow these rules:
 | `history.json` | `HISTORY_VERSION` (1) | `{ version, generatedAt, repos: { [repo]: { syncedAt, backfillCursor, backfilled, rows } } }`; row = `[number, title, author, createdAt, mergedAt, mergedBy, firstResponseAt]`, times in Unix seconds |
 | `issue-board.json` | `ISSUE_BOARD_VERSION` (2) | `{ version, generatedAt, projects: ProjectInfo[] (by config name), open: RawIssue[] }` |
 | `issue-history.json` | `ISSUE_HISTORY_VERSION` (1) | like `history.json`; row = `[number, title, author, createdAt, closedAt, reason ("C"/"N"/"D"), issueType, labels, roadmapAddedAt]` |
-| `discussion-board.json` | `DISCUSSION_BOARD_VERSION` (1) | `{ version, generatedAt, discussions: RawDiscussion[] }` (replies as `{at, author}`, `refs` as issue numbers) |
-| `state.json` | `version: 2` | `{ prs: { "owner/name#n": { m, conflictSince?, conflictResolvedAt? } } }` |
+| `discussion-board.json` | `DISCUSSION_BOARD_VERSION` (1) | `{ version, generatedAt, fullAt?, signature?, discussions: RawDiscussion[] }` (replies as `{at, author}`, `refs` as issue numbers) |
+| `overview.json` | `OVERVIEW_VERSION` (1) | `{ version, generatedAt, months, scopes: { [repo or ""]: { [group or "all"]: { pulls?, issues?, discussions? } } } }` (`subjects/overview-file.ts`) |
+| `manifest.json` | `version: 1` | `{ version, generatedAt, files: { [name]: hash } }` (not `state.json`) |
+| `state.json` | `version: 2` | `{ fullAt?, bots?, prs: { "owner/name#n": { m, conflictSince?, conflictResolvedAt? } } }` |
 
 **Bump the version** when a file's shape changes incompatibly. The page shows
 an error instead of misreading an old file, and the sync discards an old
@@ -489,7 +516,11 @@ an error instead of misreading an old file, and the sync discards an old
   from an outside scheduler.
 - GitHub disables schedules after 60 days without activity; the `keepalive`
   job pushes an empty commit after 50 quiet days.
-- **Pages caches for ~10 minutes**; the page re-fetches data every 5 minutes.
+- **Pages caches for ~10 minutes**; the page re-reads `manifest.json` every
+  5 minutes and fetches only files whose hash changed.
+- **Size budgets** (`npm run budget`, after a build): landing JS over 80 KB
+  gzipped fails the build; landing data (config, manifest, PR board,
+  overview) over 150 KB, or a single file over its budget, only warns.
 - **Local tokens can see more than CI's.** Never add data to the published
   files that only some tokens can read (see the profile lesson above, and the
   project privacy guard under Issues).

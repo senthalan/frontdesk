@@ -237,16 +237,21 @@ schedule (every 20 min, best effort)
   └─ npm run build     Vite → dist/
   └─ deploy            GitHub Pages
 browser
-  └─ loads data/config.json, then each subject's files as its views open, and
-     works out stages, outcomes and wait times locally, so they stay current
-     between syncs
+  └─ loads data/config.json, the PR board and a small precomputed overview,
+     then each subject's files as its views open, and works out stages,
+     outcomes and wait times locally, so they stay current between syncs
 ```
 
 - **API cost:** about 1 + open/10 GraphQL calls per repo for open PRs, plus
   usually one more for new merges; open/100 + open/25 for issues; n/100 + n/20
-  for discussions. About 100 calls a run for a repo with 230 open PRs, 900
-  open issues and 320 discussions, well within the built-in token's hourly
+  for discussions. Open PRs and discussions are re-fetched only when they
+  changed since the previous run (with a full refetch daily). About 100 calls
+  for a full run and 60 for a usual one, for a repo with 230 open PRs, 900
+  open issues and 320 discussions: well within the built-in token's hourly
   limit.
+- **Landing page:** about 57 KB of JavaScript and 40 KB of data, gzipped,
+  for that repo; other views load their code and data when opened. The
+  page only re-downloads a data file when its content changed.
 - **History:** the first run backfills every merged PR and closed issue
   (resumed over several runs for very large repos); later runs only add new
   ones. History is read back from the published site each run, so there's

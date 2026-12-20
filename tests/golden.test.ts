@@ -11,6 +11,8 @@ import { PERIODS } from "../src/core/stats";
 import { computeTrends } from "../src/subjects/pulls/insights";
 import { computeIssueTrends } from "../src/subjects/issues/insights";
 import { computeDiscussionTrends } from "../src/subjects/discussions/insights";
+import { buildOverview } from "../src/subjects/overview";
+import { groupKeys } from "../src/core/groups";
 import { config, discussionBoard, history, issueBoard, issueHistory, now, round, snap } from "./load";
 
 const json = (v: unknown) => JSON.stringify(v, (_, x) => (typeof x === "number" ? round(x) : x), 1) + "\n";
@@ -61,5 +63,25 @@ describe("golden", () => {
   it("people", async () => {
     const out = listPeople(config, history, prs, null, issues, discussions);
     await expect(json(out)).toMatchFileSnapshot("__snapshots__/people.json");
+  });
+
+  it("overview", async () => {
+    const out = buildOverview(config, now, { history, issueBoard, issueHistory, discussionBoard });
+    await expect(json(out)).toMatchFileSnapshot("__snapshots__/overview.json");
+  });
+
+  // The Overview's precomputed counts must match what the views derive.
+  it("overview agrees with the views", () => {
+    const out = buildOverview(config, now, { history, issueBoard, issueHistory, discussionBoard });
+    for (const g of ["all", ...groupKeys(config)]) {
+      const scope = out.scopes[""][g];
+      const mine = <T extends { group: string; open: boolean }>(xs: T[]) => xs.filter((x) => x.open && (g === "all" || x.group === g));
+      for (const [tab, s] of Object.entries(scope.issues!.tabs)) {
+        expect(s.open).toBe(mine(issues).filter((i) => i.tab === tab).length);
+      }
+      for (const [c, s] of Object.entries(scope.discussions!.categories)) {
+        expect(s.open).toBe(mine(discussions).filter((d) => d.category === c).length);
+      }
+    }
   });
 });

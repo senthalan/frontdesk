@@ -9,10 +9,15 @@
 import { isBot } from "../../core/bots";
 import type { DeskConfig } from "../../core/config";
 import { MERGE_HEADLINE } from "./derive";
-import { HISTORY_VERSION, type HistoryFile, type HistoryRow, type RawPr, type RawPrEvent, type RepoHistory, type SyncState } from "./files";
-import { RATE, fetchByNumber, listOpenNumbers, runQuery, type Gql } from "../../../cli/github";
+import { HISTORY_VERSION, SNAPSHOT_VERSION, type HistoryFile, type HistoryRow, type RawPr, type RawPrEvent, type RepoHistory, type Snapshot, type SyncState } from "./files";
+import { RATE, fetchByNumber, listOpen, runQuery, type Gql } from "../../../cli/github";
 
 const DETAIL_BATCH = 10;
+const CI_FIELD = "commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }";
+// A run reuses unchanged PRs from the previous one, but refetches everything
+// at least this often, as a safety net for changes GitHub doesn't reflect in
+// updatedAt.
+const FULL_EVERY_MS = 24 * 3_600_000;
 const DAY_MS = 86_400_000;
 
 const PR_FIELDS = `
@@ -24,7 +29,7 @@ const PR_FIELDS = `
     nodes { requestedReviewer { __typename ... on User { login } ... on Team { slug } } }
   }
   latestOpinionatedReviews(first: 20) { nodes { state submittedAt author { login } } }
-  commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
+  ${CI_FIELD}
   timelineItems(last: 60, itemTypes: [PULL_REQUEST_COMMIT, HEAD_REF_FORCE_PUSHED_EVENT, PULL_REQUEST_REVIEW, ISSUE_COMMENT, READY_FOR_REVIEW_EVENT, REVIEW_DISMISSED_EVENT]) {
     nodes {
       __typename
@@ -92,7 +97,7 @@ function mapPr(repo: string, n: any, bots: string[]): RawPr | null {
     mergeable: n.mergeable ?? "UNKNOWN",
     reviewDecision: n.reviewDecision ?? null,
     maintainerCanModify: !!n.maintainerCanModify,
-    ciState: n.commits?.nodes?.[0]?.commit?.statusCheckRollup?.state ?? null,
+    ciState: ciOf(n),
     labels: (n.labels?.nodes ?? []).map((l: any) => ({ name: l.name, color: l.color })),
     requestedReviewers: (n.reviewRequests?.nodes ?? [])
       .map((r: any) => r.requestedReviewer?.login ?? (r.requestedReviewer?.slug ? `team/${r.requestedReviewer.slug}` : null))
@@ -106,13 +111,27 @@ function mapPr(repo: string, n: any, bots: string[]): RawPr | null {
   };
 }
 
-async function fetchOpen(gql: Gql, repo: string, bots: string[]): Promise<RawPr[]> {
+const ciOf = (n: any): string | null => n?.commits?.nodes?.[0]?.commit?.statusCheckRollup?.state ?? null;
+
+// Open PRs. Incremental: the listing also reads each PR's updatedAt,
+// mergeability and CI state (cheap), and full detail is fetched only for PRs
+// that changed since the previous run. Mergeability and CI can change without
+// touching updatedAt (the base branch moves, a check finishes), which is why
+// they come from the listing for every PR. `prev` is null for a full fetch.
+async function fetchOpen(gql: Gql, repo: string, bots: string[], prev: Map<number, RawPr> | null): Promise<{ prs: RawPr[]; fetched: number }> {
   const { owner, name } = splitRepo(repo);
-  // Cursor pagination over full PR detail is slow (~6s per page of 25), so
-  // list open numbers cheaply, then fetch detail in parallel aliased batches.
-  const numbers = await listOpenNumbers(gql, owner, name, "pullRequests");
-  const nodes = await fetchByNumber(gql, owner, name, numbers, "pullRequest", PR_FIELDS, "open", DETAIL_BATCH);
-  const prs = numbers.map((n) => mapPr(repo, nodes.get(n), bots)).filter((p): p is RawPr => !!p);
+  const listed = await listOpen(gql, owner, name, "pullRequests", `updatedAt mergeable ${CI_FIELD}`);
+  const changed = listed.filter((n) => prev?.get(n.number)?.updatedAt !== n.updatedAt).map((n) => n.number as number);
+  const nodes = await fetchByNumber(gql, owner, name, changed, "pullRequest", PR_FIELDS, "open", DETAIL_BATCH);
+  const prs: RawPr[] = [];
+  for (const l of listed) {
+    const fresh = nodes.get(l.number);
+    const pr = fresh ? mapPr(repo, fresh, bots) : prev?.get(l.number) ? { ...prev.get(l.number)! } : null;
+    if (!pr) continue;
+    pr.mergeable = l.mergeable ?? pr.mergeable;
+    pr.ciState = ciOf(l);
+    prs.push(pr);
+  }
 
   // GitHub computes mergeability lazily: the first read after a push often
   // returns UNKNOWN and starts the computation. One delayed re-read settles most.
@@ -126,7 +145,7 @@ async function fetchOpen(gql: Gql, repo: string, bots: string[]): Promise<RawPr[
       console.warn(`  ! ${repo}: mergeable re-read failed: ${e?.message}`);
     }
   }
-  return prs;
+  return { prs, fetched: changed.length };
 }
 
 const MERGED_FIELDS = `
@@ -261,18 +280,26 @@ export async function syncPulls(
   gql: Gql,
   config: DeskConfig,
   now: string,
-  prev: { state: SyncState | null; history: HistoryFile | null },
+  prev: { state: SyncState | null; history: HistoryFile | null; board: Snapshot | null },
 ): Promise<{ open: RawPr[]; state: SyncState; history: HistoryFile }> {
   const prevState: SyncState = prev.state?.version === 2 ? prev.state : { version: 2, prs: {} };
   const prevHistory = prev.history?.version === HISTORY_VERSION ? prev.history.repos : {};
   const history: HistoryFile = { version: HISTORY_VERSION, generatedAt: now, repos: {} };
+  // Reuse the previous run's PRs unless it's time for a full fetch. The bot
+  // list is applied when mapping, so a changed `bots` config also forces one.
+  const full = !prev.board || prev.board.version !== SNAPSHOT_VERSION || !prevState.fullAt ||
+    Date.parse(now) - Date.parse(prevState.fullAt) > FULL_EVERY_MS || prevState.bots !== config.bots.join(",");
+  const reuse = full ? null : new Map(prev.board!.open.map((p) => [`${p.repo}#${p.number}`, p]));
   const open: RawPr[] = [];
   for (const repo of config.repos) {
-    const [o, h] = await Promise.all([fetchOpen(gql, repo, config.bots), updateHistory(gql, repo, prevHistory[repo], config.bots)]);
-    console.log(`${repo}: ${o.length} open`);
-    open.push(...o);
+    const mine = reuse ? new Map([...reuse.values()].filter((p) => p.repo === repo).map((p) => [p.number, p])) : null;
+    const [o, h] = await Promise.all([fetchOpen(gql, repo, config.bots, mine), updateHistory(gql, repo, prevHistory[repo], config.bots)]);
+    console.log(`${repo}: ${o.prs.length} open (${full ? "full fetch" : `${o.fetched} changed since the last run`})`);
+    open.push(...o.prs);
     history.repos[repo] = h;
   }
   const state = applyState(open, prevState);
+  state.fullAt = full ? now : prevState.fullAt;
+  state.bots = config.bots.join(",");
   return { open, state, history };
 }

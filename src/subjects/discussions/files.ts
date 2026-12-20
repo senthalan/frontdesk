@@ -1,6 +1,6 @@
 // public/data/discussion-board.json — every discussion (open and closed) in
 // the configured categories, written only when the config has a
-// `discussions` block. Small enough to refetch whole on every sync.
+// `discussions` block.
 
 export const DISCUSSION_BOARD_VERSION = 1;
 
@@ -31,5 +31,9 @@ export type RawDiscussion = {
 export type DiscussionBoard = {
   version: typeof DISCUSSION_BOARD_VERSION;
   generatedAt: string;
+  // For the incremental sync: when everything was last fetched, and the
+  // categories and bots then (a change forces a full fetch).
+  fullAt?: string;
+  signature?: string;
   discussions: RawDiscussion[];
 };

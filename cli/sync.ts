@@ -6,17 +6,24 @@
 //   issue-board.json     open issues        (config `issues`)
 //   issue-history.json   every closed issue (config `issues`)
 //   discussion-board.json every discussion (config `discussions`)
+//   overview.json        the Overview's counts, precomputed (subjects/overview.ts)
+//   manifest.json        a content hash per file; the page fetches file?v=<hash>
 // Each subject's fetching lives in src/subjects/<subject>/sync.ts; this file
-// runs them side by side and writes the results.
+// runs them side by side and writes the results. The previous run's files
+// (restored from the live site in CI) let PRs and discussions be fetched
+// incrementally and the histories be extended rather than rebuilt.
 //
 //   GITHUB_TOKEN=$(gh auth token) npm run sync
 
+import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseConfig, type DeskConfig } from "../src/core/config";
 import { CONFIG_FILE_VERSION, type PublishedConfig } from "../src/core/published";
 import { SNAPSHOT_VERSION, type HistoryFile, type Snapshot, type SyncState } from "../src/subjects/pulls/files";
 import type { IssueHistoryFile } from "../src/subjects/issues/files";
+import type { DiscussionBoard } from "../src/subjects/discussions/files";
+import { buildOverview } from "../src/subjects/overview";
 import { syncPulls } from "../src/subjects/pulls/sync";
 import { syncIssues } from "../src/subjects/issues/sync";
 import { syncDiscussions } from "../src/subjects/discussions/sync";
@@ -34,11 +41,16 @@ async function readJson<T>(file: string): Promise<T | null> {
   }
 }
 
+// Hash of every file the page reads, for manifest.json.
+const hashes: Record<string, string> = {};
+
 async function writeJson(file: string, value: unknown) {
   await mkdir(path.dirname(file), { recursive: true });
+  const text = JSON.stringify(value);
   const tmp = `${file}.${process.pid}.tmp`;
-  await writeFile(tmp, JSON.stringify(value), "utf8");
+  await writeFile(tmp, text, "utf8");
   await rename(tmp, file);
+  hashes[path.basename(file)] = createHash("sha256").update(text).digest("hex").slice(0, 12);
 }
 
 async function main() {
@@ -52,7 +64,9 @@ async function main() {
   const issuesSync = config.issues
     ? readJson<IssueHistoryFile>(out("issue-history.json")).then((prev) => syncIssues(gql, config, now, prev))
     : null;
-  const discussionsSync = config.discussions ? syncDiscussions(gql, config, now) : null;
+  const discussionsSync = config.discussions
+    ? readJson<DiscussionBoard>(out("discussion-board.json")).then((prev) => syncDiscussions(gql, config, now, prev))
+    : null;
   // Don't leave a rejection unhandled while the PR sync is still running.
   issuesSync?.catch(() => {});
   discussionsSync?.catch(() => {});
@@ -66,11 +80,16 @@ async function main() {
   await writeJson(out("config.json"), site);
 
   let note = "";
+  let pullHistory: HistoryFile | null = null;
+  let issueData: Awaited<NonNullable<typeof issuesSync>> | null = null;
+  let discussionBoard: DiscussionBoard | null = null;
   if (config.pulls !== false) {
     const pulls = await syncPulls(gql, config, now, {
       state: await readJson<SyncState>(out("state.json")),
       history: await readJson<HistoryFile>(out("history.json")),
+      board: await readJson<Snapshot>(out("pr-board.json")),
     });
+    pullHistory = pulls.history;
     const snapshot: Snapshot = { version: SNAPSHOT_VERSION, generatedAt: now, open: pulls.open };
     await writeJson(out("pr-board.json"), snapshot);
     await writeJson(out("state.json"), pulls.state);
@@ -80,17 +99,32 @@ async function main() {
   }
 
   if (issuesSync) {
-    const { board, history } = await issuesSync;
+    issueData = await issuesSync;
+    const { board, history } = issueData;
     await writeJson(out("issue-board.json"), board);
     await writeJson(out("issue-history.json"), history);
     const closed = Object.values(history.repos).reduce((n, h) => n + h.rows.length, 0);
     note += `, ${board.open.length} open and ${closed} closed issues`;
   }
   if (discussionsSync) {
-    const board = await discussionsSync;
+    const board = (discussionBoard = await discussionsSync);
     await writeJson(out("discussion-board.json"), board);
     note += `, ${board.discussions.length} discussions`;
   }
+
+  await writeJson(
+    out("overview.json"),
+    buildOverview(config, Date.parse(now), {
+      history: pullHistory,
+      issueBoard: issueData?.board ?? null,
+      issueHistory: issueData?.history ?? null,
+      discussionBoard,
+    }),
+  );
+  // Last, so it only ever names files that are already written. state.json
+  // is for the next sync, not the page.
+  const { ["state.json"]: _state, ...files } = hashes;
+  await writeJson(out("manifest.json"), { version: 1, generatedAt: now, files });
 
   const { calls, lastRemaining } = usage();
   console.log(

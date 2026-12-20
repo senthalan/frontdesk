@@ -60,29 +60,35 @@ export async function pool<T>(tasks: (() => Promise<T>)[], limit: number): Promi
 
 export const CONCURRENCY = 4;
 
-// Numbers of every open PR or issue. Listing is cheap (100 per page); detail
-// is fetched separately because cursor pages over full detail are slow.
-export async function listOpenNumbers(
+// Every open PR or issue, with a few cheap fields (`extra`). Listing is cheap
+// (100 per page); detail is fetched separately because cursor pages over full
+// detail are slow.
+export async function listOpen(
   gql: Gql,
   owner: string,
   name: string,
   connection: "pullRequests" | "issues",
-): Promise<number[]> {
+  extra = "",
+): Promise<any[]> {
   const q = `query($owner: String!, $name: String!, $cursor: String) { ${RATE}
     repository(owner: $owner, name: $name) {
-      ${connection}(states: OPEN, first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { number } }
+      ${connection}(states: OPEN, first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { number ${extra} } }
     } }`;
-  const out: number[] = [];
+  const out: any[] = [];
   let cursor: string | null = null;
   for (let p = 0; p < 100; p++) {
     const res: any = await runQuery(gql, `${owner}/${name} open ${connection} p${p}`, q, { owner, name, cursor });
     const page = res?.repository?.[connection];
     if (!page) throw new Error(`Repository ${owner}/${name} not found or not readable with this token`);
-    for (const n of page.nodes ?? []) if (n?.number) out.push(n.number);
+    for (const n of page.nodes ?? []) if (n?.number) out.push(n);
     if (!page.pageInfo?.hasNextPage) break;
     cursor = page.pageInfo.endCursor;
   }
   return out;
+}
+
+export async function listOpenNumbers(gql: Gql, owner: string, name: string, connection: "pullRequests" | "issues"): Promise<number[]> {
+  return (await listOpen(gql, owner, name, connection)).map((n) => n.number as number);
 }
 
 // Detail for many PRs, issues or discussions: aliased batches, a few in flight.

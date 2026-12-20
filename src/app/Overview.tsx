@@ -2,10 +2,11 @@ import { useEffect, useMemo } from "react";
 import { subjectOn } from "../core/subjects";
 import type { Outcome } from "../core/outcome";
 import { STAGE_LABELS, targetsOf, type DerivedPr } from "../subjects/pulls/derive";
-import { computeTrends } from "../subjects/pulls/insights";
 import { StagePill, WaitChip } from "../subjects/pulls/views/parts";
 import { issueTabs } from "../subjects/issues/derive";
+import type { OpenSummary } from "../subjects/overview-file";
 import { Avatar, OutcomePill, formatHours } from "../ui/Parts";
+import { Spark } from "../ui/Spark";
 import { ALL, countByGroup, inGroup, inRepo, useDesk, type View } from "./desk";
 import { GroupBar } from "./GroupBar";
 import { setQuery } from "./url";
@@ -16,15 +17,17 @@ const urgency = (a: DerivedPr, b: DerivedPr) =>
 
 // The landing page: for the selected group, what's waiting on us in each
 // subject, and how the project has responded lately. Every number opens the
-// matching filtered view.
+// matching filtered view. Open PRs are derived live from the board (waits
+// tick); everything else comes precomputed from overview.json, so landing
+// here doesn't download the histories or the issue and discussion boards.
 export default function Overview() {
   const desk = useDesk();
   const { config, group, repo, need, switchView, labelOf } = desk;
   const pullsOn = subjectOn(config, "pulls");
-  useEffect(
-    () => need([...(pullsOn ? (["history"] as const) : []), ...(config.issues ? (["issues"] as const) : []), ...(config.discussions ? (["discussions"] as const) : [])]),
-    [need, pullsOn, config],
-  );
+  useEffect(() => need(["overview"]), [need]);
+  const ov = desk.overview;
+  const scopeOf = (g: string) => ov?.scopes[repo]?.[g] ?? null;
+  const scope = scopeOf(group);
 
   // Open view `v` with its own URL keys preset (each view reads them on mount).
   const go = (v: View, params: Record<string, string> = {}) => {
@@ -33,23 +36,19 @@ export default function Overview() {
   };
 
   const prs = useMemo(() => inGroup(inRepo(desk.prs, repo), group).filter((p) => p.stage !== "draft"), [desk.prs, repo, group]);
-  const issues = useMemo(() => inGroup(inRepo(desk.issues, repo), group).filter((i) => i.open), [desk.issues, repo, group]);
-  const discussions = useMemo(() => inGroup(inRepo(desk.discussions, repo), group).filter((d) => d.open), [desk.discussions, repo, group]);
+  // Open items per group tab: live PRs plus the precomputed open issues and
+  // discussions.
   const counts = useMemo(() => {
     const c = countByGroup(inRepo(desk.prs, repo), (p) => p.stage !== "draft");
-    for (const x of [...inRepo(desk.issues, repo), ...inRepo(desk.discussions, repo)]) {
-      if (!x.open) continue;
-      c[ALL]++;
-      c[x.group] = (c[x.group] ?? 0) + 1;
-    }
+    const open = (xs: Record<string, OpenSummary> | undefined) => Object.values(xs ?? {}).reduce((n, x) => n + x.open, 0);
+    for (const [g, s] of Object.entries(ov?.scopes[repo] ?? {})) c[g] = (c[g] ?? 0) + open(s.issues?.tabs) + open(s.discussions?.categories);
     return c;
-  }, [desk.prs, desk.issues, desk.discussions, repo]);
+  }, [desk.prs, ov, repo]);
 
   const onUs = prs.filter((p) => p.onUs).sort(urgency);
-  const recent = useMemo(
-    () => (desk.history ? computeTrends(desk.history, config, desk.now, "90d", repo || null).byGroup[group === ALL ? "all" : group] : null),
-    [desk.history, config, desk.now, repo, group],
-  );
+  const recent = scope?.pulls?.recent ?? null;
+  const spark = (values: number[] | undefined, noun: string) =>
+    ov && values ? <Spark config={config} group={group} months={ov.months} values={values} noun={noun} /> : null;
   const targets = targetsOf(config);
   const who = group === ALL ? "everyone" : labelOf(group);
 
@@ -61,7 +60,7 @@ export default function Overview() {
       </p>
       <div className="grid gap-4 lg:grid-cols-2">
         {pullsOn && (
-          <Card title="Pull requests" action={() => go("queue")} actionLabel="Open the queue">
+          <Card title="Pull requests" action={() => go("queue")} actionLabel="Open the queue" spark={spark(scope?.pulls?.merged, "Merged")}>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
               <Stat label="Waiting on us" value={onUs.length} onClick={() => go("queue")} />
               <Stat
@@ -105,27 +104,27 @@ export default function Overview() {
                 ? `${recent.merged} merged · first response median ${formatHours(recent.medianFirstResponseH)} · ${
                     recent.withinTarget == null ? "—" : `${Math.round(recent.withinTarget * 100)}%`
                   } within ${targets.firstReview}d`
-                : desk.historyError ?? "loading…"}
+                : desk.overviewError ?? "loading…"}
             </p>
           </Card>
         )}
 
         {config.issues && (
-          <Card title="Issues" action={() => go("issues")} actionLabel="Open issues">
-            {!desk.issuesLoaded ? (
-              <p className="text-sm text-muted">{desk.issueError ?? "Loading…"}</p>
+          <Card title="Issues" action={() => go("issues")} actionLabel="Open issues" spark={spark(scope?.issues?.opened, "Opened")}>
+            {!scope?.issues ? (
+              <p className="text-sm text-muted">{desk.overviewError ?? "Loading…"}</p>
             ) : (
               <table className="w-full text-sm">
                 <tbody>
                   {issueTabs(config.issues).map((t) => {
-                    const mine = issues.filter((i) => i.tab === t.key);
+                    const s = scope.issues!.tabs[t.key];
                     return (
                       <Row
                         key={t.key}
                         label={t.label}
-                        open={mine.length}
+                        open={s?.open ?? 0}
                         onOpen={() => go("issues", { kind: t.key })}
-                        attention={attention(mine.map((i) => i.outcome))}
+                        attention={s?.attention ?? []}
                         onOutcome={(o) => go("issues", { kind: t.key, outcome: o })}
                       />
                     );
@@ -137,21 +136,21 @@ export default function Overview() {
         )}
 
         {config.discussions && (
-          <Card title="Discussions" action={() => go("discussions")} actionLabel="Open discussions">
-            {!desk.discussionsLoaded ? (
-              <p className="text-sm text-muted">{desk.discussionError ?? "Loading…"}</p>
+          <Card title="Discussions" action={() => go("discussions")} actionLabel="Open discussions" spark={spark(scope?.discussions?.posted, "Posted")}>
+            {!scope?.discussions ? (
+              <p className="text-sm text-muted">{desk.overviewError ?? "Loading…"}</p>
             ) : (
               <table className="w-full text-sm">
                 <tbody>
                   {Object.keys(config.discussions.categories).map((c) => {
-                    const mine = discussions.filter((d) => d.category === c);
+                    const s = scope.discussions!.categories[c];
                     return (
                       <Row
                         key={c}
                         label={c}
-                        open={mine.length}
+                        open={s?.open ?? 0}
                         onOpen={() => go("discussions", { category: c })}
-                        attention={attention(mine.map((d) => d.outcome))}
+                        attention={s?.attention ?? []}
                         onOutcome={(o) => go("discussions", { category: c, outcome: o })}
                       />
                     );
@@ -170,26 +169,29 @@ export default function Overview() {
   );
 }
 
-// Outcomes that ask for attention (warn or danger tone), with counts.
-function attention(outcomes: Outcome[]): { outcome: Outcome; n: number }[] {
-  const m = new Map<string, { outcome: Outcome; n: number }>();
-  for (const o of outcomes) {
-    if (o.tone !== "warn" && o.tone !== "danger") continue;
-    const e = m.get(o.key);
-    if (e) e.n++;
-    else m.set(o.key, { outcome: o, n: 1 });
-  }
-  return [...m.values()];
-}
-
-function Card({ title, action, actionLabel, children }: { title: string; action: () => void; actionLabel: string; children: React.ReactNode }) {
+function Card({
+  title,
+  action,
+  actionLabel,
+  spark,
+  children,
+}: {
+  title: string;
+  action: () => void;
+  actionLabel: string;
+  spark?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <section className="bg-panel border border-border rounded p-4">
-      <div className="flex items-baseline justify-between mb-3">
+      <div className="flex items-center justify-between gap-3 mb-3">
         <h2 className="text-sm font-semibold">{title}</h2>
-        <button onClick={action} className="text-xs text-muted hover:text-fg underline">
-          {actionLabel}
-        </button>
+        <div className="flex items-center gap-3">
+          {spark}
+          <button onClick={action} className="text-xs text-muted hover:text-fg underline">
+            {actionLabel}
+          </button>
+        </div>
       </div>
       {children}
     </section>

@@ -1,7 +1,9 @@
 // Discussions for the Discussions view, when the config has a `discussions`
 // block: discussion-board.json, every discussion (open and closed) in the
-// configured categories. A repo has few enough (~300 for thunderid) that the
-// whole set is refetched each run: ~n/100 calls to list, ~n/20 for detail.
+// configured categories. Listing costs ~n/100 calls; detail (~n/20 calls) is
+// fetched only for discussions updated since the previous run, with a full
+// refetch daily or when the categories or bots change (upvotes, for one,
+// don't touch updatedAt).
 
 import { isBot } from "../../core/bots";
 import type { DeskConfig } from "../../core/config";
@@ -21,20 +23,26 @@ const FIELDS = `
   } }
 `;
 
-async function listNumbers(gql: Gql, owner: string, name: string): Promise<number[]> {
+const FULL_EVERY_MS = 24 * 3_600_000;
+
+type Listed = { number: number; updatedAt: string; category: string | null };
+
+async function listAll(gql: Gql, owner: string, name: string): Promise<Listed[]> {
   const q = `query($owner: String!, $name: String!, $cursor: String) { ${RATE}
     repository(owner: $owner, name: $name) {
       hasDiscussionsEnabled
-      discussions(first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { number category { name } } }
+      discussions(first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { number updatedAt category { name } } }
     } }`;
-  const out: number[] = [];
+  const out: Listed[] = [];
   let cursor: string | null = null;
   for (let p = 0; p < 100; p++) {
     const res: any = await runQuery(gql, `${owner}/${name} discussions p${p}`, q, { owner, name, cursor });
     const repo = res?.repository;
     if (!repo) throw new Error(`Repository ${owner}/${name} not found or not readable with this token`);
     if (!repo.hasDiscussionsEnabled) return [];
-    for (const n of repo.discussions?.nodes ?? []) if (n?.number) out.push(n.number);
+    for (const n of repo.discussions?.nodes ?? []) {
+      if (n?.number) out.push({ number: n.number, updatedAt: n.updatedAt, category: n.category?.name ?? null });
+    }
     if (!repo.discussions?.pageInfo?.hasNextPage) break;
     cursor = repo.discussions.pageInfo.endCursor;
   }
@@ -87,15 +95,24 @@ function mapDiscussion(repo: string, n: any, config: DeskConfig): RawDiscussion 
   };
 }
 
-export async function syncDiscussions(gql: Gql, config: DeskConfig, now: string): Promise<DiscussionBoard> {
+export async function syncDiscussions(gql: Gql, config: DeskConfig, now: string, prev: DiscussionBoard | null): Promise<DiscussionBoard> {
+  const categories = config.discussions!.categories;
+  const signature = JSON.stringify([Object.keys(categories), config.bots]);
+  const full = !prev || prev.version !== DISCUSSION_BOARD_VERSION || !prev.fullAt || prev.signature !== signature ||
+    Date.parse(now) - Date.parse(prev.fullAt) > FULL_EVERY_MS;
+  const reuse = new Map(full ? [] : prev!.discussions.map((d) => [`${d.repo}#${d.number}`, d]));
   const discussions: RawDiscussion[] = [];
   for (const repo of config.repos) {
     const [owner, name] = repo.split("/");
-    const numbers = await listNumbers(gql, owner, name);
-    const nodes = await fetchByNumber(gql, owner, name, numbers, "discussion", FIELDS, "discussions", DETAIL_BATCH);
-    const mine = numbers.map((n) => mapDiscussion(repo, nodes.get(n), config)).filter((d): d is RawDiscussion => !!d);
-    console.log(`${repo}: ${mine.length} discussions in tracked categories (of ${numbers.length})`);
+    // Untracked categories are skipped before any detail is fetched.
+    const listed = (await listAll(gql, owner, name)).filter((l) => l.category && l.category in categories);
+    const changed = listed.filter((l) => reuse.get(`${repo}#${l.number}`)?.updatedAt !== l.updatedAt).map((l) => l.number);
+    const nodes = await fetchByNumber(gql, owner, name, changed, "discussion", FIELDS, "discussions", DETAIL_BATCH);
+    const mine = listed
+      .map((l) => (nodes.has(l.number) ? mapDiscussion(repo, nodes.get(l.number), config) : reuse.get(`${repo}#${l.number}`) ?? null))
+      .filter((d): d is RawDiscussion => !!d);
+    console.log(`${repo}: ${mine.length} discussions in tracked categories (${full ? "full fetch" : `${changed.length} changed since the last run`})`);
     discussions.push(...mine);
   }
-  return { version: DISCUSSION_BOARD_VERSION, generatedAt: now, discussions };
+  return { version: DISCUSSION_BOARD_VERSION, generatedAt: now, fullAt: full ? now : prev!.fullAt, signature, discussions };
 }

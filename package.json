@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",
     "check-config": "tsx cli/check-config.ts",
     "test": "vitest run",
-    "test:update": "vitest run -u"
+    "test:update": "vitest run -u",
+    "budget": "tsx cli/budget.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

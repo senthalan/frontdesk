@@ -74,6 +74,10 @@ export type HistoryFile = {
 // previously deployed site). Keyed by "owner/name#number".
 export type SyncState = {
   version: 2;
+  // When open PRs were last fetched in full, and the bot list then (the sync
+  // refetches everything daily or when `bots` changes; see pulls/sync.ts).
+  fullAt?: string;
+  bots?: string;
   // m: mergeability last seen (C = conflicting, M = mergeable).
   prs: Record<string, { m?: "C" | "M"; conflictSince?: string; conflictResolvedAt?: string }>;
 };

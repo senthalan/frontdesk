@@ -1,9 +1,12 @@
 // Loads the published data files and derives everything the views show.
-// config.json loads first (it says which subjects exist), then the PR board;
-// history, issues and discussions load when a view that shows them asks
-// (`need`), so the landing view never waits on them. Everything
-// is re-read every few minutes and re-derived every minute, so wait times
-// keep ticking between syncs.
+//
+// manifest.json (a content hash per file) is re-read every few minutes; each
+// file is fetched as `file?v=<hash>`, so it's only downloaded again when it
+// changed, a reload never mixes files from two syncs, and the browser cache
+// can keep it. config.json comes first (it says which subjects exist), then
+// the PR board; the rest load when a view that shows them asks (`need`), so
+// the landing view never waits on them. Wait times are re-derived every
+// minute, so they keep ticking between syncs.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CONFIG_FILE_VERSION, type PublishedConfig } from "../core/published";
@@ -13,34 +16,57 @@ import { deriveIssues, type IssueItem } from "../subjects/issues/derive";
 import { ISSUE_BOARD_VERSION, ISSUE_HISTORY_VERSION, type IssueBoard, type IssueHistoryFile } from "../subjects/issues/files";
 import { deriveDiscussions, type DiscussionItem } from "../subjects/discussions/derive";
 import { DISCUSSION_BOARD_VERSION, type DiscussionBoard } from "../subjects/discussions/files";
+import { OVERVIEW_VERSION, type OverviewFile } from "../subjects/overview-file";
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 // Pages caches for ~10 minutes; re-reading more often buys nothing.
 const RELOAD_MS = 5 * 60_000;
 
-class DataError extends Error {}
-
-async function fetchJson<T extends { version: number }>(file: string, version: number, what: string): Promise<T> {
-  const r = await fetch(BASE + file, { cache: "no-cache" });
-  if (!r.ok) throw new DataError(r.status === 404 ? `no ${what} yet — it's written by the next sync` : `HTTP ${r.status}`);
-  const j = (await r.json()) as T;
-  if (j.version !== version) throw new DataError(`${what} was written by a different version of the desk`);
-  return j;
-}
+type Manifest = { version: 1; generatedAt: string; files: Record<string, string> };
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-// Runs `load` now and every RELOAD_MS while the page is visible, once `on`.
-function usePeriodic(on: boolean, load: () => Promise<void>) {
+// One data file: fetched when `on`, and again whenever its hash in the
+// manifest changes. Without a manifest (an older deploy) it's re-read on
+// every `tick`, revalidating with the server.
+function useFile<T extends { version: number }>(
+  file: string,
+  version: number,
+  what: string,
+  on: boolean,
+  manifest: Manifest | null | undefined,
+  tick: number,
+): { data: T | null; error: string | null } {
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const hash = manifest?.files[file];
+  // undefined: the manifest hasn't been read yet.
+  const key = manifest === undefined ? undefined : manifest ? hash ?? "missing" : `tick${tick}`;
   useEffect(() => {
-    if (!on) return;
-    void load();
-    const t = window.setInterval(() => document.visibilityState === "visible" && void load(), RELOAD_MS);
-    return () => window.clearInterval(t);
-  }, [on, load]);
+    if (!on || key === undefined) return;
+    let live = true;
+    (async () => {
+      try {
+        const r = await fetch(BASE + file + (hash ? `?v=${hash}` : ""), hash ? undefined : { cache: "no-cache" });
+        if (!r.ok) throw new Error(r.status === 404 ? `no ${what} yet — it's written by the next sync` : `HTTP ${r.status}`);
+        const j = (await r.json()) as T;
+        if (j.version !== version) throw new Error(`${what} was written by a different version of the desk`);
+        if (live) {
+          setData(j);
+          setError(null);
+        }
+      } catch (e) {
+        if (live) setError(message(e));
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [on, key, file, hash, version, what]);
+  return { data, error };
 }
 
-export type Need = "history" | "issues" | "discussions";
+export type Need = "history" | "issues" | "discussions" | "overview";
 
 export type DeskData = {
   site: PublishedConfig | null;
@@ -62,92 +88,54 @@ export type DeskData = {
   // Discussions are only judged once the issues are in (an Idea's link must
   // be a known issue), so this waits for both.
   discussionsLoaded: boolean;
+  overview: OverviewFile | null;
+  overviewError: string | null;
   need: (what: Need[]) => void;
 };
 
 export function useDeskData(): DeskData {
-  const [site, setSite] = useState<PublishedConfig | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [boardError, setBoardError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const [wanted, setWanted] = useState<Record<Need, boolean>>({ history: false, issues: false, discussions: false });
-  const [history, setHistory] = useState<HistoryFile | null>(null);
-  const [historyError, setHistoryError] = useState<string | null>(null);
-  const [issueBoard, setIssueBoard] = useState<IssueBoard | null>(null);
-  const [issueHistory, setIssueHistory] = useState<IssueHistoryFile | null>(null);
-  const [issueError, setIssueError] = useState<string | null>(null);
-  const [discussionBoard, setDiscussionBoard] = useState<DiscussionBoard | null>(null);
-  const [discussionError, setDiscussionError] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
+  // undefined until first read; null when there's none.
+  const [manifest, setManifest] = useState<Manifest | null | undefined>(undefined);
+  const [wanted, setWanted] = useState<Record<Need, boolean>>({ history: false, issues: false, discussions: false, overview: false });
 
-  const loadSite = useCallback(async () => {
-    try {
-      setSite(await fetchJson<PublishedConfig>("config.json", CONFIG_FILE_VERSION, "data"));
-      setLoadError(null);
-    } catch (e) {
-      setLoadError(e instanceof DataError && e.message.startsWith("no data") ? "No data yet — the first sync hasn't run." : message(e));
-    }
+  useEffect(() => {
+    const read = async () => {
+      try {
+        const r = await fetch(`${BASE}manifest.json`, { cache: "no-cache" });
+        const m = r.ok ? ((await r.json()) as Manifest) : null;
+        // Keep the same object while nothing changed, so nothing re-renders.
+        setManifest((cur) => (cur && m && JSON.stringify(cur.files) === JSON.stringify(m.files) ? cur : m?.version === 1 ? m : null));
+      } catch {
+        setManifest((cur) => (cur === undefined ? null : cur));
+      }
+      setTick((t) => t + 1);
+    };
+    void read();
+    const reload = window.setInterval(() => document.visibilityState === "visible" && void read(), RELOAD_MS);
+    // Wait times are computed here, so tick them forward between syncs.
+    const clock = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => {
+      window.clearInterval(reload);
+      window.clearInterval(clock);
+    };
   }, []);
 
-  const loadBoard = useCallback(async () => {
-    try {
-      setSnap(await fetchJson<Snapshot>("pr-board.json", SNAPSHOT_VERSION, "pull request data"));
-      setBoardError(null);
-    } catch (e) {
-      setBoardError(message(e));
-    }
-  }, []);
-
-  const loadHistory = useCallback(async () => {
-    try {
-      setHistory(await fetchJson<HistoryFile>("history.json", HISTORY_VERSION, "history"));
-      setHistoryError(null);
-    } catch (e) {
-      setHistoryError(message(e));
-    }
-  }, []);
-
-  const loadIssues = useCallback(async () => {
-    try {
-      const [board, hist] = await Promise.all([
-        fetchJson<IssueBoard>("issue-board.json", ISSUE_BOARD_VERSION, "issue data"),
-        // Closed issues only feed the closed chips and the medians; open
-        // issues still show without them.
-        fetchJson<IssueHistoryFile>("issue-history.json", ISSUE_HISTORY_VERSION, "issue history").catch(() => null),
-      ]);
-      setIssueBoard(board);
-      setIssueHistory(hist);
-      setIssueError(null);
-    } catch (e) {
-      setIssueError(message(e));
-    }
-  }, []);
-
-  const loadDiscussions = useCallback(async () => {
-    try {
-      setDiscussionBoard(await fetchJson<DiscussionBoard>("discussion-board.json", DISCUSSION_BOARD_VERSION, "discussion data"));
-      setDiscussionError(null);
-    } catch (e) {
-      setDiscussionError(message(e));
-    }
-  }, []);
-
-  const config = site?.config ?? null;
+  const siteFile = useFile<PublishedConfig>("config.json", CONFIG_FILE_VERSION, "data", true, manifest, tick);
+  const config = siteFile.data?.config ?? null;
   const pullsOn = !!config && config.pulls !== false;
   const issuesOn = !!config?.issues;
   const discussionsOn = !!config?.discussions;
 
-  usePeriodic(true, loadSite);
-  usePeriodic(pullsOn, loadBoard);
-  usePeriodic(wanted.history && pullsOn, loadHistory);
-  usePeriodic(wanted.issues && issuesOn, loadIssues);
-  usePeriodic(wanted.discussions && discussionsOn, loadDiscussions);
-
-  useEffect(() => {
-    // Wait times are computed here, so tick them forward between syncs.
-    const t = window.setInterval(() => setNow(Date.now()), 60_000);
-    return () => window.clearInterval(t);
-  }, []);
+  const boardFile = useFile<Snapshot>("pr-board.json", SNAPSHOT_VERSION, "pull request data", pullsOn, manifest, tick);
+  const historyFile = useFile<HistoryFile>("history.json", HISTORY_VERSION, "history", wanted.history && pullsOn, manifest, tick);
+  const issueBoardFile = useFile<IssueBoard>("issue-board.json", ISSUE_BOARD_VERSION, "issue data", wanted.issues && issuesOn, manifest, tick);
+  // Closed issues only feed the closed chips and the medians; open issues
+  // still show without them.
+  const issueHistoryFile = useFile<IssueHistoryFile>("issue-history.json", ISSUE_HISTORY_VERSION, "issue history", wanted.issues && issuesOn, manifest, tick);
+  const discussionFile = useFile<DiscussionBoard>("discussion-board.json", DISCUSSION_BOARD_VERSION, "discussion data", wanted.discussions && discussionsOn, manifest, tick);
+  const overviewFile = useFile<OverviewFile>("overview.json", OVERVIEW_VERSION, "overview data", wanted.overview && !!config, manifest, tick);
 
   const need = useCallback((what: Need[]) => {
     setWanted((w) => {
@@ -160,6 +148,10 @@ export function useDeskData(): DeskData {
     });
   }, []);
 
+  const snap = boardFile.data;
+  const issueBoard = issueBoardFile.data;
+  const issueHistory = issueHistoryFile.data;
+  const discussionBoard = discussionFile.data;
   const prs = useMemo(() => (snap && config ? snap.open.map((p) => derivePr(p, { now, config })) : []), [snap, config, now]);
   const issues = useMemo(
     () => (config?.issues && issueBoard ? deriveIssues(issueBoard, issueHistory, config, now) : []),
@@ -171,23 +163,31 @@ export function useDeskData(): DeskData {
     [config, discussionBoard, issueById, now],
   );
 
+  const loadError = siteFile.error
+    ? siteFile.error.startsWith("no data")
+      ? "No data yet — the first sync hasn't run."
+      : siteFile.error
+    : null;
+
   return {
-    site,
+    site: siteFile.data,
     loadError,
     board: snap,
-    boardError,
+    boardError: boardFile.error,
     now,
     prs,
-    history,
-    historyError,
+    history: historyFile.data,
+    historyError: historyFile.error,
     issueBoard,
-    issueError,
+    issueError: issueBoardFile.error,
     issues,
     issuesLoaded: !!issueBoard,
     discussionBoard,
-    discussionError,
+    discussionError: discussionFile.error,
     discussions,
-    discussionsLoaded: !!discussionBoard && (!issuesOn || !!issueBoard || !!issueError),
+    discussionsLoaded: !!discussionBoard && (!issuesOn || !!issueBoard || !!issueBoardFile.error),
+    overview: overviewFile.data,
+    overviewError: overviewFile.error,
     need,
   };
 }
