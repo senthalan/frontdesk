@@ -1,4 +1,4 @@
-import type { PrDeskConfig } from "../../../core/config";
+import type { DeskConfig } from "../../../core/config";
 import { classifyAuthor } from "../../../core/groups";
 import type { MonthPr } from "../insights";
 import { GroupField } from "../../../app/Groups";
@@ -14,7 +14,7 @@ export function MergedDrawer({
   onClose,
 }: {
   pr: MonthPr;
-  config: PrDeskConfig;
+  config: DeskConfig;
   onOpenPerson: (login: string) => void;
   onClose: () => void;
 }) {

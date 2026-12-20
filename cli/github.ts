@@ -30,7 +30,7 @@ export async function runQuery<T = any>(gql: Gql, label: string, query: string, 
       calls++;
       const res: any = await gql(query, variables);
       if (res?.rateLimit) lastRemaining = res.rateLimit.remaining;
-      if (process.env.PR_DESK_VERBOSE) console.log(`  · ${label} ${Date.now() - t0}ms`);
+      if (process.env.DESK_VERBOSE) console.log(`  · ${label} ${Date.now() - t0}ms`);
       return res as T;
     } catch (e: any) {
       const status = e?.status ?? e?.response?.status;

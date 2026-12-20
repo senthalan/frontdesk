@@ -1,19 +1,10 @@
-import type { PrDeskConfig } from "../../../core/config";
-import { KIND_TABS, type IssueItem, type KindTab } from "../derive";
+import type { DeskConfig } from "../../../core/config";
+import { issueTabs, projectInfo, roadmapProject, type IssueItem } from "../derive";
 import type { IssueBoard, RawProjectItem } from "../files";
 import { GroupField } from "../../../app/Groups";
 import { IssueBadges } from "./Issues";
 import { Avatar, AvatarStack, OutcomePill, formatSpan } from "../../../ui/Parts";
 import { SidePanel } from "../../../ui/SidePanel";
-
-const KIND_LABEL: Record<IssueItem["kind"], string> = {
-  bug: "Bug",
-  improvement: "Improvement",
-  feature: "Feature request",
-  task: "Task",
-  question: "Question",
-  unclassified: "No type",
-};
 
 const PR_URL = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)/;
 
@@ -28,7 +19,7 @@ export function IssueDrawer({
 }: {
   issue: IssueItem;
   board: IssueBoard | null;
-  config: PrDeskConfig;
+  config: DeskConfig;
   // Ids ("owner/name#n") of open PRs the page has, so a linked PR opens its panel.
   openPrIds: Set<string>;
   onOpenPr: (id: string) => void;
@@ -36,8 +27,10 @@ export function IssueDrawer({
   onClose: () => void;
 }) {
   const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : "—");
-  const tabLabel = (t: KindTab) => KIND_TABS.find((k) => k.key === t)?.label ?? t;
-  const project = (role: "roadmap" | "triage") => board?.projects.find((p) => p.role === role) ?? null;
+  const cfg = config.issues!;
+  const tabLabel = issueTabs(cfg).find((t) => t.key === issue.tab)?.label ?? issue.tab;
+  const roadmap = roadmapProject(cfg);
+  const title = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 
   return (
     <SidePanel label={`Issue ${issue.id}`} onClose={onClose}>
@@ -60,7 +53,7 @@ export function IssueDrawer({
       <dl className="mt-4 grid grid-cols-[110px_1fr] gap-y-2 text-sm">
         <dt className="text-muted">Kind</dt>
         <dd>
-          {KIND_LABEL[issue.kind]} <span className="text-xs text-muted">· {tabLabel(issue.tab)} tab</span>
+          {issue.kind === "unclassified" ? "No type" : issue.kindLabel} <span className="text-xs text-muted">· {tabLabel} tab</span>
           <div className="text-xs text-muted">
             {issue.issueType ? `Issue type “${issue.issueType}”` : "No issue type"}
             {issue.kind === "unclassified" && " and no kind label"}
@@ -96,17 +89,17 @@ export function IssueDrawer({
         <dd>
           <GroupField login={issue.author} group={issue.group} source={issue.groupSource} />
         </dd>
-        {config.issues?.roadmap && (issue.tab === "feature" || issue.roadmapItem) && (
+        {issue.project && (issue.open || issue.mode === "roadmap") && (
           <ProjectRow
-            label="Roadmap"
-            item={issue.roadmapItem}
-            addedAt={issue.roadmapAddedAt}
-            info={project("roadmap")}
+            label={title(issue.project)}
+            item={issue.projectItem}
+            addedAt={issue.project === roadmap ? issue.roadmapAddedAt : issue.projectItem?.addedAt ?? null}
+            info={projectInfo(board, issue.project)}
             createdAt={issue.createdAt}
           />
         )}
-        {config.issues?.triage && issue.open && (issue.kind === "bug" || issue.triageItem) && (
-          <ProjectRow label="Triage" item={issue.triageItem} addedAt={issue.triageItem?.addedAt ?? null} info={project("triage")} createdAt={issue.createdAt} />
+        {roadmap && issue.project !== roadmap && issue.roadmapAddedAt && (
+          <ProjectRow label={title(roadmap)} item={null} addedAt={issue.roadmapAddedAt} info={projectInfo(board, roadmap)} createdAt={issue.createdAt} />
         )}
         {issue.linkedPrs.length > 0 && (
           <>

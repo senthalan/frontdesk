@@ -3,7 +3,7 @@ import { countByGroup, inGroup, inRepo, useDesk } from "../../../app/desk";
 import { GroupBar, SubjectTabs } from "../../../app/GroupBar";
 import { useListState } from "../../../app/listState";
 import { useUrlState } from "../../../app/url";
-import { KIND_TABS, type KindTab } from "../derive";
+import { issueTabs } from "../derive";
 import { Issues } from "./Issues";
 
 // Kind tabs → group tabs → outcome chips → list.
@@ -11,7 +11,9 @@ export default function IssuesView() {
   const desk = useDesk();
   const { config, group, repo, need, issues, issueBoard, issueError, now, labelOf, multiRepo, open } = desk;
   useEffect(() => need(["issues"]), [need]);
-  const [kind, setKind] = useUrlState("kind", "bug", { valid: (v) => KIND_TABS.some((t) => t.key === v), pref: "prdesk.kind" });
+  const tabs = useMemo(() => issueTabs(config.issues!), [config]);
+  const [kind, setKind] = useUrlState("kind", tabs[0].key, { valid: (v) => tabs.some((t) => t.key === v), pref: "desk.kind" });
+  const tab = tabs.find((t) => t.key === kind) ?? tabs[0];
   const list = useListState([group, repo, kind]);
 
   const inRepoItems = useMemo(() => inRepo(issues, repo), [issues, repo]);
@@ -24,8 +26,8 @@ export default function IssuesView() {
           group, and a count here read as a total when it was per group. */}
       <SubjectTabs
         label="Issue kind"
-        tabs={KIND_TABS}
-        value={kind as KindTab}
+        tabs={tabs}
+        value={tab.key}
         onChange={(k) => {
           setKind(k);
           list.resetOutcome();
@@ -37,7 +39,7 @@ export default function IssuesView() {
         items={items}
         board={issueBoard}
         config={config}
-        tab={kind as KindTab}
+        tab={tab}
         now={now}
         loading={!issueBoard && !issueError}
         error={issueError}

@@ -2,7 +2,7 @@
 // (deriveDiscussions). Everything counts by the month a discussion was posted.
 
 import { businessDaysBetween, monthKey, monthRange } from "../../core/calendar";
-import type { PrDeskConfig } from "../../core/config";
+import type { DeskConfig } from "../../core/config";
 import { groupKeys } from "../../core/groups";
 import { add, bucketMedians, medianOrNull, periodStartSec, sec, type Period } from "../../core/stats";
 import type { DiscussionItem } from "./derive";
@@ -31,14 +31,14 @@ export type DiscussionTrends = { byGroup: Record<string, DiscussionTrendStats>; 
 // Everything counts by the month a discussion was posted.
 export function computeDiscussionTrends(
   items: DiscussionItem[],
-  config: PrDeskConfig,
+  config: DeskConfig,
   now: number,
   period: Period,
   category: string | "all",
 ): DiscussionTrends {
   const from = periodStartSec(now, period);
-  const tz = config.businessDays.timezone;
-  const bd = (a: string, b: string) => businessDaysBetween(Date.parse(a), Date.parse(b), config.businessDays);
+  const tz = config.calendar.timezone;
+  const bd = (a: string, b: string) => businessDaysBetween(Date.parse(a), Date.parse(b), config.calendar);
   type Acc = { posted: number; replied: number; first: number[]; qa: number; answered: number; answer: number[]; ideas: number; linked: number; done: number };
   const acc: Record<string, Acc> = {};
   const get = (k: string) => (acc[k] ??= { posted: 0, replied: 0, first: [], qa: 0, answered: 0, answer: [], ideas: 0, linked: 0, done: 0 });
@@ -104,12 +104,12 @@ export function computeDiscussionTrends(
 
 export function discussionsInMonth(
   items: DiscussionItem[],
-  config: PrDeskConfig,
+  config: DeskConfig,
   month: string,
   group: string,
   category: string | "all",
 ): DiscussionItem[] {
-  const tz = config.businessDays.timezone;
+  const tz = config.calendar.timezone;
   return items
     .filter(
       (d) =>

@@ -2,6 +2,9 @@
 // config.ts so the browser bundle never pulls in zod.
 export const RESERVED_GROUP = "community";
 
+// Calendar day names, Monday first (config `calendar.weekend`).
+export const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
+
 // Group requests: every drawer's group picker queues changes, and the changes
 // bar opens one prefilled GitHub issue for them (the page has no token, so it
 // can't open a PR); the group-request workflow reads it back and opens the
@@ -9,7 +12,9 @@ export const RESERVED_GROUP = "community";
 // key "community" means "in no group". A single-person title carries the same
 // thing, in case the body was cleared. Logins have no "@" so GitHub doesn't
 // ping contributors about our bookkeeping.
-export const GROUP_REQUEST_PREFIX = "pr-desk: add ";
+export const GROUP_REQUEST_PREFIX = "frontdesk: add ";
+// Requests opened from a page built before the rename.
+const OLD_PREFIX = "pr-desk: add ";
 // Keeps the prefilled issue URL well under GitHub's length limit.
 export const GROUP_REQUEST_MAX = 50;
 
@@ -30,9 +35,9 @@ export function groupRequestTitle(people: Labeled[]): string {
 
 export function groupRequestBody(people: Labeled[]): string {
   return (
-    `Change the PR desk group for ${people.length === 1 ? "this person" : "these people"}:\n\n` +
+    `Change the front desk group for ${people.length === 1 ? "this person" : "these people"}:\n\n` +
     people.map((p) => `- add \`${p.login}\` to **${p.label}** [${p.key}]`).join("\n") +
-    "\n\nSubmitting this issue runs a workflow that opens a pull request editing `pr-desk.config.json`; " +
+    "\n\nSubmitting this issue runs a workflow that opens a pull request editing `desk.config.json`; " +
     "a maintainer reviews and merges it. Keep the `- add` lines as they are: the workflow reads them."
   );
 }
@@ -46,8 +51,9 @@ export function groupRequestUrl(host: string, people: Labeled[]): string {
 export function parseGroupRequest(title: string, body: string): GroupAssignment[] {
   const found: GroupAssignment[] = [...body.matchAll(LINE)].map((m) => ({ login: m[1], key: m[2] }));
   const t = title.trim();
-  if (!found.length && t.startsWith(GROUP_REQUEST_PREFIX)) {
-    const m = TITLE.exec(t.slice(GROUP_REQUEST_PREFIX.length));
+  const prefix = [GROUP_REQUEST_PREFIX, OLD_PREFIX].find((p) => t.startsWith(p));
+  if (!found.length && prefix) {
+    const m = TITLE.exec(t.slice(prefix.length));
     if (m) found.push({ login: m[1], key: m[2] });
   }
   const byLogin = new Map(found.map((a) => [a.login.toLowerCase(), a]));

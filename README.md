@@ -1,14 +1,34 @@
-# PR desk
+# Front desk
 
-A public, support-queue view of your team's open pull requests: whose turn
-each PR is, how long it has waited, and what's stuck. Built for projects that
-get outside contributions and need to stop them from going stale.
+A public front desk for an open-source project: what the community brought
+in, whose move it is, and how the project responds over time.
 
-It runs entirely on GitHub: a scheduled workflow fetches PR state every 20
-minutes and publishes a static page to GitHub Pages. No server, no database,
-no secrets for public repos.
+- **Pull requests** by whose turn it is, how long they've waited against a
+  review target, and what's stuck.
+- **Issues** and **discussions** by where they ended up: fixed, on the
+  roadmap, answered, or still waiting for a first reply.
+- **Insights** on how that's changing, month by month and by group.
+
+Built for projects that get outside contributions and need to stop them going
+stale. It runs entirely on GitHub: a scheduled workflow fetches the data and
+publishes a static page to GitHub Pages. No server, no database, no secrets
+for public repos.
+
+**We measure how the project responds, not individuals.** Speed and load are
+only shown for the project and its groups; people appear by name only to show
+what they have open.
 
 ## What it shows
+
+| View | Shows |
+| --- | --- |
+| **Overview** | The landing page: for the selected group, what's waiting on us in each subject, the most urgent PRs, and the last 90 days at a glance. Every number opens the filtered view. |
+| **PRs** | Every open PR in one stage, by whose move it is (drafts behind a toggle). A reviewer filter makes `?reviewer=<login>` a bookmarkable personal queue. |
+| **Issues** | Open and closed issues by kind (your tabs), group and outcome. Only with an `issues` block. |
+| **Discussions** | Discussions by category, group and outcome. Only with a `discussions` block. |
+| **Insights** | Trends for each subject over 90 days to all time, by group: merged PRs and first-response times, issues opened vs closed and time to close or reach the roadmap, discussions posted and time to first reply. Click a month to list what happened in it. |
+| **People** | Optional (`people.enabled`): everyone with a PR, issue or discussion, by group, and what each has open. |
+| **About** | What contributors can expect: the targets, what every stage and outcome means, how groups and business days work. Generated from the config. |
 
 Every open PR is placed in one stage, by whose move it is:
 
@@ -22,173 +42,156 @@ Every open PR is placed in one stage, by whose move it is:
 | **Conflicts** | Conflicts and not approved | Author |
 
 Conflicts are checked first, so a conflicting PR never shows as Approved or
-On author. Approved PRs with conflicts are pinned to the top of the queue,
-since they're the cheapest work to finish.
+On author. Waits count business days in your timezone (weekends and holidays
+left out) and turn amber at half the target and red past it. Badges flag
+rebased, conflict resolved, was approved, pushed after approval, changes
+requested and CI failing.
 
-On top of that:
-
-- **Groups.** Authors are split into the groups you list (for example "Core
-  team", "Partner Co") and **Community** for everyone else. Community opens
-  first.
-- **Waiting time** counts business days in your timezone, and turns amber at
-  half the target and red past it.
-- **Badges:** rebased, conflict resolved, was approved, pushed after approval,
-  changes requested, CI failing.
-- **PRs**: the queue of open PRs, a reviewer filter ("my queue"), and a detail
-  drawer with each PR's recent activity. Filters are kept in the URL, so
-  `?reviewer=your-login` is a bookmarkable personal queue.
-- **Trends** over your whole history, for the last 90 days, 6 months, 12
-  months or all time, by group. **Pull requests**: merged per month, median
-  time to first response per month, and per-group figures (first response
-  median and p90, share answered within target, time to merge). With issues
-  and discussions tracked, two more subjects: **Issues** (opened vs closed
-  per month, median time to close bugs and improvements, median time for a
-  feature request to reach the roadmap, share closed as not planned) and
-  **Discussions** (posted per month, median time to first reply, Q&A answer
-  rate, share of Ideas linked to an issue). Click a month in a chart to list
-  what happened in it; click an item for its side panel.
-- **Issues** (optional, see [Issues](#issues)): open and closed issues by
-  kind (bugs, improvements, features, others) and group, judged by where they
-  ended up — bugs closed, feature requests on your roadmap project.
-- **Discussions** (optional, see [Discussions](#discussions)): discussions by
-  category and group — Q&A answered or not, Ideas turned into issues or not,
-  other categories replied to or not.
-- **People**: everyone who has opened a PR, issue or discussion or is listed
-  in the config, one group at a time, with open and merged PR counts and
-  (when tracked) open issues, closed issues and discussions. A person's side panel lists their PRs, issues
-  and discussions and lets you change their group (see
-  [Groups from the page](#groups-from-the-page)).
-
-### What each view covers
-
-| View | Shows |
-| --- | --- |
-| **PRs** | Every open PR (drafts behind a toggle). No merged PRs. |
-| **Issues** | Every open issue, and every closed one behind the Closed chips. Only with an `issues` block in the config. |
-| **Discussions** | Every discussion in the configured categories, open and closed. Only with a `discussions` block. |
-| **Trends** | Every merged PR since the repo's first one, by month and group; with issues and discussions tracked, every issue and discussion too. |
-| **People** | Everyone with a PR, issue, discussion or config entry, by group. |
-
-Bot PRs (Dependabot, Copilot, your `bots` list, …) are left out everywhere,
-so counts are a little lower than GitHub's.
+Authors are split into the **groups** you list (for example "Core team",
+"Partner Co") and **Community** for everyone else, which opens first. Bot
+activity (Dependabot, Copilot, your `bots` list, …) is left out everywhere, so
+counts are a little lower than GitHub's.
 
 ## Set it up for your project
 
 1. **Create your copy.** Click **Use this template** (or fork / copy this
    repository). It can live under your user or your organization, and doesn't
    have to be in the same org as the repos it tracks.
-2. **Edit `pr-desk.config.json`.** At minimum set `title` and `repos`; then add
-   your groups. See [Configuration](#configuration) and
-   [`examples/pr-desk.config.example.json`](examples/pr-desk.config.example.json).
+2. **Edit `desk.config.json`.** At minimum set `site.title` and `repos`; then
+   add your groups, and `issues` / `discussions` blocks if you want them. See
+   [Configuration](#configuration) and
+   [`examples/desk.config.example.json`](examples/desk.config.example.json).
+   Run `npm run check-config -- --online` to check that your labels, issue
+   types, projects and categories exist.
 3. **Turn on Pages.** Settings → Pages → Source: **GitHub Actions**.
 4. **Run it.** Actions → **Sync and publish** → **Run workflow**, or just push
    a commit. After that it runs on a 20-minute schedule on its own.
 5. **Optional: group requests.** Settings → Actions → General → Workflow
    permissions → tick **Allow GitHub Actions to create and approve pull
-   requests**, so group changes made on the page can open config PRs
-   (see below).
+   requests**, so group changes made on the page can open config PRs.
 
-Your desk is then at `https://<owner>.github.io/<repo>/`.
+Your desk is then at `https://<owner>.github.io/<repo>/`. Everything that's
+yours is in `desk.config.json`, so pulling later changes from this repository
+into your copy merges cleanly.
 
 ## Configuration
 
-`pr-desk.config.json` (editors autocomplete it from
-`pr-desk.config.schema.json`):
+`desk.config.json` (editors autocomplete it, with a description of every
+field, from `desk.config.schema.json`). Shared settings sit at the top; each
+subject has its own block, and a block being there turns the subject on.
 
-```json
+```jsonc
 {
-  "$schema": "./pr-desk.config.schema.json",
-  "title": "Acme PR desk",
-  "description": "Open pull requests to Acme projects, by whose turn it is.",
+  "$schema": "./desk.config.schema.json",
+  "site": { "title": "Acme Front Desk", "description": "…", "landing": "overview", "defaultGroup": "community" },
   "repos": ["acme/widget", "acme/widget-docs"],
+  "calendar": { "timezone": "Europe/Berlin", "weekend": ["sat", "sun"], "holidays": ["2026-12-25"] },
   "groups": [
     { "key": "core", "label": "Core team", "members": ["alice", "bob"] },
     { "key": "partner", "label": "Partner Co", "members": ["carol"] }
   ],
   "community": { "label": "Community", "members": [] },
-  "defaultView": "community",
-  "targets": { "firstReviewDays": 2, "reReviewDays": 2, "mergeDays": 1 },
-  "businessDays": { "timezone": "Europe/Berlin", "weekendDays": [5, 6] },
-  "bots": ["acme-release-bot"]
+  "bots": ["acme-release-bot"],
+  "pulls": { "targets": { "firstReview": 2, "reReview": 2, "merge": 1 } },
+  "issues": { … },        // see Issues
+  "discussions": { … },   // see Discussions
+  "people": { "enabled": false }
 }
 ```
 
 | Field | Default | Meaning |
 | --- | --- | --- |
-| `title`, `description` | `"PR desk"` | Page heading. |
+| `site.title`, `site.description` | `"Front desk"` | Page heading. |
+| `site.landing` | `"overview"` | View the page opens on: `overview`, `pulls`, `issues` or `discussions`. |
+| `site.defaultGroup` | `"community"` | Group tab selected first: a group key, `community` or `all`. |
 | `repos` | required | `owner/name` of each repository to track. |
-| `groups[]` | `[]` | Your groups. `key` is lowercase and can't be `community`. |
-| `groups[].members` | `[]` | GitHub logins in this group. |
+| `calendar.timezone` | `"UTC"` | IANA timezone that defines your working days and months. |
+| `calendar.weekend` | `["sat", "sun"]` | Days off, by name (`mon` … `sun`). |
+| `calendar.holidays` | `[]` | Dates (`YYYY-MM-DD`) that don't count toward waiting time. |
+| `groups[]` | `[]` | Your groups. `key` is lowercase and can't be `community`; `members` are GitHub logins. |
 | `community.label` | `"Community"` | Name of the everyone-else group. |
 | `community.members` | `[]` | Optional: authors listed here count as Community even if a group also lists them. |
-| `defaultView` | `"community"` | Tab opened first: a group key, `community` or `all`. |
-| `targets` | `2 / 2 / 1` | Business days allowed for a first review, a re-review after an update, and merging an approved PR. |
-| `businessDays.timezone` | `"UTC"` | IANA timezone that defines your working days. |
-| `businessDays.weekendDays` | `[5, 6]` | Days off, **Monday-first**: `0` = Mon … `6` = Sun. |
 | `bots` | `[]` | Extra logins to ignore, on top of the built-in list (Dependabot, Renovate, Copilot, CodeRabbit, …). |
-| `issues` | off | Track issues too; see [Issues](#issues). |
-| `discussions` | off | Track discussions too; see [Discussions](#discussions). |
+| `pulls.targets` | `2 / 2 / 1` | Business days allowed for a first review, a re-review after an update, and merging an approved PR. `"pulls": false` turns PRs off (an issues-only desk). |
+| `issues` | off | Track issues; see [Issues](#issues). |
+| `discussions` | off | Track discussions; see [Discussions](#discussions). |
+| `people.enabled` | `false` | Show the People view and person panels. Off, a name links to the GitHub profile. |
 
 An author's group comes only from these lists: listed in a group's `members`
 → that group; otherwise → Community. Nothing is inferred from GitHub
-profiles.
+profiles. Unknown fields are ignored.
+
+`npm run check-config` validates the file without calling GitHub; the
+workflow runs it before every sync and stops on an error (the site keeps the
+previous deploy). `npm run check-config -- --online` also checks, with a
+token, that every repo, label, issue type, project field and value, and
+discussion category exists; the workflow runs that too, as warnings.
 
 ### Groups from the page
 
-Every side panel (open PR, merged PR in Trends, person in People) has the same
+Every side panel (open PR, merged PR, issue, discussion, person) has the same
 **Group** line: the current group and **Move to [group] · Add to changes**.
 Changes from anywhere collect in a bar at the bottom of the page, and
 **Request on GitHub** sends them as one prefilled issue, with one
 ``- add `login` to **Group** [key]`` line per person (up to 50; `community`
 means "in no group"). **or request now** sends just that one person. When the
-issue is submitted, the **Group request** workflow edits
-`pr-desk.config.json`, opens one pull request that closes the issue, and
-comments the link; a maintainer still reviews and merges it. People already in
-that group, or unknown groups, are noted and skipped. Batch changes into one
-request rather than sending many: separate PRs that all edit the same list
-conflict with each other. This needs Issues enabled and the Actions setting in
-step 5.
-
-Run `npm run check-config` to validate the file without calling GitHub; the
-workflow runs the same check before every sync.
+issue is submitted, the **Group request** workflow edits `desk.config.json`,
+opens one pull request that closes the issue, and comments the link; a
+maintainer still reviews and merges it. People already in that group, or
+unknown groups, are noted and skipped. Batch changes into one request rather
+than sending many: separate PRs that all edit the same list conflict with
+each other. This needs Issues enabled and the Actions setting in step 5.
 
 ### Issues
 
 Add an `issues` block to get an **Issues** view. There's no "whose turn" for
-issues: each one is judged by its outcome.
+issues: each one is judged by its outcome. You list the **kinds** of issue
+(in tab order), how each is recognized, and how it's judged:
 
 ```jsonc
 "issues": {
-  "roadmap": { "project": 6, "fields": ["Define Status", "Track"], "rejectedValues": ["Rejected"] },
-  "triage": { "project": 4 }
+  "projects": {
+    "roadmap": { "number": 6, "fields": ["Track"], "rejectedValues": ["Rejected"] },
+    "triage": { "number": 4 }
+  },
+  "kinds": [
+    { "key": "bug", "tab": "Bugs", "mode": "fix", "types": ["Bug"], "labels": ["bug"], "project": "triage", "untriaged": true },
+    { "key": "improvement", "tab": "Improvements", "mode": "fix", "labels": ["enhancement"], "closedLabel": "Closed · done" },
+    { "key": "feature", "tab": "Features", "mode": "roadmap", "types": ["Feature"], "project": "roadmap" },
+    { "key": "task", "tab": "Others", "mode": "plain", "label": "Task", "types": ["Task"] },
+    { "key": "question", "tab": "Others", "mode": "plain", "label": "Question", "labels": ["question"] }
+  ]
 }
 ```
 
-The view goes **kind → group → outcome**: tabs for Bugs, Improvements,
-Features and Others; then the group tabs; then outcome chips with counts and
-a list, 25 per page (page, kind, outcome and sort are kept in the URL).
+An issue's kind is the first kind whose `types` has its GitHub issue type;
+failing that, the first whose `labels` it carries. Issues no kind matches go
+to the last tab as **Needs a type**. Kinds that share a `tab` share a mode.
 
-| Kind | Outcomes |
+| Mode | Outcomes |
 | --- | --- |
-| Bugs, improvements | status on the `triage` project (bugs not on it are flagged), **Fix in review** when a linked PR is open, then **Closed · fixed** or **Closed · not planned** |
-| Features | **Not on roadmap**, or **Roadmap · *status*** on the `roadmap` project, **Rejected** (a field value in `rejectedValues`), then closed |
-| Others | **Task**, **Question**, or **Needs a type** (no issue type or kind label) |
+| `fix` | its status on `project` (with `untriaged`, those not on it are flagged), **Fix in review** when a linked PR is open, then **Closed · fixed** (or your `closedLabel`) or **Closed · not planned** |
+| `roadmap` | **Not on roadmap**, or **Roadmap · *status*** on `project`, **Rejected** (a field value in `rejectedValues`), then closed |
+| `plain` | the kind's `label` (e.g. **Task**) while open, then closed |
 
 | Field | Default | Meaning |
 | --- | --- | --- |
-| `issues.kinds.<kind>` | see below | `types` (GitHub issue types) and `labels` that make an issue a `bug`, `improvement`, `feature`, `task` or `question`. The issue type wins; labels are the fallback. Defaults: Bug / `Type/Bug`, `bug`; `Type/Improvement`, `enhancement`; Feature / `Type/New Feature`; Task / `Type/Task`; `Type/Question`, `question`. |
-| `issues.roadmap` | none | `{ project, owner?, statusField, fields, rejectedValues }`: the organization project (v2) whose items count as "on the roadmap". `fields` are extra single-select fields shown in the issue panel. |
-| `issues.triage` | none | Same shape: the project that holds bug triage status. |
-| `issues.reasonLabels` | `["Resolution/"]` | Label prefixes shown as the reason an issue was closed. |
-| `issues.highlightLabels` | `Severity/`, `Priority/`, `good first issue` | Labels shown next to titles (a trailing `/` makes it a prefix). |
+| `issues.projects.<name>` | `{}` | `{ number, owner?, statusField, fields, rejectedValues }`: a GitHub Project (v2) the kinds refer to by `<name>`. `fields` are extra single-select fields shown in the issue panel. |
+| `issues.kinds[]` | Bugs, Improvements, Features, Others (no projects) | `{ key, tab, mode, label?, types, labels, project?, untriaged?, closedLabel? }` as above. |
+| `issues.labels.closeReason` | `["Resolution/"]` | Label prefixes shown as the reason an issue was closed. |
+| `issues.labels.highlight` | `Severity/`, `Priority/`, `good first issue` | Labels shown next to titles (a trailing `/` makes it a prefix). |
+
+The view goes **tab → group → outcome**, 25 per page (page, tab, outcome and
+sort are kept in the URL). Insights shows median time to close for `fix`
+kinds and median time to reach the roadmap for `roadmap` kinds.
 
 Projects must be **public**: the sync stops with an error on a private one,
-and only the configured projects and fields are ever written to the page
-(a token can see private projects that the public can't). Reading organization
+and only the configured projects and fields are ever written to the page (a
+token can see private projects that the public can't). Reading organization
 projects needs a token with Projects read access: the built-in Actions token
-can't, so add a `PR_DESK_TOKEN` (fine-grained, organization **Projects: read**,
-plus read access to the repos). Without it the view still works and shows
-roadmap and triage status as unknown.
+can't, so add a `DESK_TOKEN` secret (fine-grained, organization **Projects:
+read**, plus read access to the repos). Without it the view still works and
+shows project status as unknown.
 
 ### Discussions
 
@@ -213,55 +216,50 @@ Idea counts as linked when a **comment or reply** links an issue (`#123` or
 an issue URL in this repo). Links in the description don't count, because
 they're usually related work rather than a follow-up issue. With `issues` on,
 only references to real issues count (not PRs or other discussions), and the
-issue's outcome is shown. The default is `{ "Q&A": "answer", "Ideas": "idea",
-"General": "list" }`.
+issue's outcome is shown.
 
 ## Private repositories
 
 The workflow's built-in token can read any public repository. To track
-private ones, add a repository secret `PR_DESK_TOKEN` holding a fine-grained
-personal access token with read access to those repos' pull requests. Note
-that publishing Pages from a private repository needs a paid GitHub plan, and
-the page is public unless your plan supports private Pages.
+private ones, add a repository secret `DESK_TOKEN` holding a fine-grained
+personal access token with read access to those repos. Publishing Pages from
+a private repository needs a paid GitHub plan, and the page is public unless
+your plan supports private Pages.
 
 ## How it works
 
 ```
 schedule (every 20 min, best effort)
-  └─ npm run sync      cli/sync.ts → public/data/pr-board.json, history.json, state.json
-                       (+ issue-board.json, issue-history.json with an `issues` block,
-                          discussion-board.json with a `discussions` block)
+  └─ npm run sync      cli/sync.ts → public/data/config.json, pr-board.json,
+                       history.json, state.json (+ issue-board.json,
+                       issue-history.json with `issues`, discussion-board.json
+                       with `discussions`)
   └─ npm run build     Vite → dist/
   └─ deploy            GitHub Pages
 browser
-  └─ loads data/pr-board.json and works out stages and wait times locally,
-     so wait times stay current between syncs
+  └─ loads data/config.json, then each subject's files as its views open, and
+     works out stages, outcomes and wait times locally, so they stay current
+     between syncs
 ```
 
 - **API cost:** about 1 + open/10 GraphQL calls per repo for open PRs, plus
-  usually one more for new merges. Around 25 calls for a repo with 200 open
-  PRs, well within the built-in token's hourly limit at a 20-minute schedule.
-- **Merged history:** the first run backfills every merged PR (merged/50
-  calls, resumed over several runs for very large repos); later runs only add
-  new merges. It's published as `data/history.json` (number, title, author,
-  times, merger, first-response time) and loaded only by the Trends view.
-- **Issues:** about open/100 + open/25 calls per repo (~50 for 1,000 open
-  issues), run alongside the PR sync, plus a one-time backfill of closed
-  issues (closed/50 calls). Both issue files are loaded only when the Issues
-  view opens.
-- **Discussions:** every discussion is refetched each run (~n/100 + n/20
-  calls; ~20 for 300 discussions), alongside the PR sync. Only issue numbers
-  referenced in comments are kept, never the comment text.
+  usually one more for new merges; open/100 + open/25 for issues; n/100 + n/20
+  for discussions. About 100 calls a run for a repo with 230 open PRs, 900
+  open issues and 320 discussions, well within the built-in token's hourly
+  limit.
+- **History:** the first run backfills every merged PR and closed issue
+  (resumed over several runs for very large repos); later runs only add new
+  ones. History is read back from the published site each run, so there's
+  nothing extra to store.
 - **Conflict tracking:** GitHub has no event for "a conflict started" or
   "was resolved", so each run compares mergeability with the previous run.
-  The previous state (and the history) is read back from the published site,
-  so there's nothing extra to store. Conflicts that already existed before the
-  first run show their start as unknown.
+  Conflicts that already existed before the first run show their start as
+  unknown.
 - **Schedule is best effort:** GitHub delays or drops scheduled runs under
   load, so on a quiet repo the 20-minute cron may fire far less often (we've
-  seen every 5-6 hours). The cron avoids the top of the hour, which is the
-  busiest. For a guaranteed interval, have an outside scheduler call the
-  workflow's `workflow_dispatch` API; don't keep a runner sleeping in a loop.
+  seen every 5-6 hours). For a guaranteed interval, have an outside scheduler
+  call the workflow's `workflow_dispatch` API; don't keep a runner sleeping in
+  a loop.
 - **Keepalive:** GitHub pauses scheduled workflows in a public repo after 60
   days without activity. The workflow pushes an empty commit if nothing has
   been committed for 50 days.
@@ -272,11 +270,13 @@ browser
 npm install
 GITHUB_TOKEN=$(gh auth token) npm run sync   # writes public/data/
 npm run dev                                   # http://localhost:5173
+npm test                                      # unit tests + golden output
 ```
 
-`npm run typecheck` checks both the page and the sync script.
-`npm run check-config -- --schema` regenerates `pr-desk.config.schema.json`
-after changing `src/core/config.ts`.
+`npm run typecheck` checks both the page and the sync code.
+`npm run check-config -- --schema` regenerates `desk.config.schema.json`
+after changing `src/core/config.ts`. See [AGENTS.md](AGENTS.md) for how it's
+built.
 
 ## License
 

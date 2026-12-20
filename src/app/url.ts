@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 
 export function readPref(key: string): string | null {
   try {
-    return localStorage.getItem(key);
+    // Keys were "prdesk.*" before the rename.
+    return localStorage.getItem(key) ?? localStorage.getItem(key.replace(/^desk\./, "prdesk."));
   } catch {
     return null;
   }

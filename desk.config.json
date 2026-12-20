@@ -1,0 +1,202 @@
+{
+  "$schema": "./desk.config.schema.json",
+  "site": {
+    "title": "ThunderID Front Desk",
+    "description": "How ThunderID responds to its community: pull requests by whose turn it is, issues and discussions by where they ended up.",
+    "landing": "overview",
+    "defaultGroup": "community"
+  },
+  "repos": [
+    "thunder-id/thunderid"
+  ],
+  "calendar": {
+    "timezone": "Asia/Colombo",
+    "weekend": [
+      "sat",
+      "sun"
+    ],
+    "holidays": []
+  },
+  "groups": [
+    {
+      "key": "wso2",
+      "label": "WSO2",
+      "members": [
+        "darshanasbg",
+        "senthalan",
+        "KaveeshaPiumini",
+        "thiva-k",
+        "ThumulaPerera",
+        "JeethJJ",
+        "ThaminduDilshan",
+        "rajithacharith",
+        "brionmario",
+        "jeradrutnam",
+        "DonOmalVindula",
+        "sahandilshan",
+        "NutharaNR",
+        "sadilchamishka",
+        "Malith-19",
+        "Dilusha-Madushan",
+        "indeewari",
+        "JayaShakthi97",
+        "madurangasiriwardena",
+        "UdeshAthukorala",
+        "ImalshaD",
+        "ZiyamSanthosh",
+        "AnuradhaSK",
+        "Osara-B",
+        "NipuniBhagya",
+        "Thumimku",
+        "ayshsandu",
+        "hwupathum",
+        "pavinduLakshan",
+        "RushanNanayakkara",
+        "piraveena",
+        "Yathusiga27",
+        "RandithaK",
+        "savindi7",
+        "himeshsiriwardana",
+        "Sadeesha-Sath",
+        "Thisara-Welmilla",
+        "samadhisakunika",
+        "sajitha-tj",
+        "bhagyasakalanka",
+        "lashinijay",
+        "sagara-gunathunga",
+        "AmshikaH",
+        "PasinduYeshan",
+        "janithjay",
+        "KD23243",
+        "Lakshan-Banneheke",
+        "pasindubalasooriya",
+        "shashimalcse",
+        "ravindu439",
+        "VishishtaDilsara",
+        "ayeshajay",
+        "JKAUSHALYA",
+        "HasiniSama",
+        "NilukaSripalim",
+        "ThaminduR",
+        "ranuka-laksika",
+        "ShanChathusanda93"
+      ]
+    },
+    {
+      "key": "mosip",
+      "label": "MOSIP",
+      "members": [
+        "sacrana0",
+        "anushasunkada",
+        "SajidMannikeri17",
+        "nandhu-kumar",
+        "Md-Humair-KK"
+      ]
+    }
+  ],
+  "community": {
+    "label": "Community",
+    "members": []
+  },
+  "bots": [
+    "thunder-automation-bot"
+  ],
+  "pulls": {
+    "targets": {
+      "firstReview": 2,
+      "reReview": 2,
+      "merge": 1
+    }
+  },
+  "issues": {
+    "projects": {
+      "roadmap": {
+        "number": 6,
+        "statusField": "Status",
+        "fields": [
+          "Define Status",
+          "Track",
+          "Adopter"
+        ],
+        "rejectedValues": [
+          "Rejected"
+        ]
+      },
+      "triage": {
+        "number": 4,
+        "statusField": "Status"
+      }
+    },
+    "kinds": [
+      {
+        "key": "bug",
+        "tab": "Bugs",
+        "mode": "fix",
+        "types": [
+          "Bug"
+        ],
+        "labels": [
+          "Type/Bug",
+          "bug"
+        ],
+        "project": "triage",
+        "untriaged": true
+      },
+      {
+        "key": "improvement",
+        "tab": "Improvements",
+        "mode": "fix",
+        "labels": [
+          "Type/Improvement",
+          "enhancement"
+        ],
+        "project": "triage",
+        "closedLabel": "Closed · done"
+      },
+      {
+        "key": "feature",
+        "tab": "Features",
+        "mode": "roadmap",
+        "types": [
+          "Feature"
+        ],
+        "labels": [
+          "Type/New Feature"
+        ],
+        "project": "roadmap"
+      },
+      {
+        "key": "task",
+        "tab": "Others",
+        "mode": "plain",
+        "label": "Task",
+        "types": [
+          "Task"
+        ],
+        "labels": [
+          "Type/Task"
+        ]
+      },
+      {
+        "key": "question",
+        "tab": "Others",
+        "mode": "plain",
+        "label": "Question",
+        "labels": [
+          "Type/Question"
+        ]
+      }
+    ]
+  },
+  "discussions": {
+    "categories": {
+      "Design": "list",
+      "Ideas": "idea",
+      "General": "list",
+      "Q&A": "answer"
+    }
+  },
+  "people": {
+    "enabled": true
+  }
+}

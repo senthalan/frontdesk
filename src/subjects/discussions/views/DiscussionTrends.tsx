@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import type { PrDeskConfig } from "../../../core/config";
+import type { DeskConfig } from "../../../core/config";
 import { groupLabel } from "../../../core/groups";
 import type { Period } from "../../../core/stats";
 import type { DiscussionItem } from "../derive";
@@ -20,7 +20,7 @@ export function DiscussionTrends({
   error,
   onOpenDiscussion,
 }: {
-  config: PrDeskConfig;
+  config: DeskConfig;
   group: string;
   now: number;
   period: Period;

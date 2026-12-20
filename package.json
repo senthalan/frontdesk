@@ -1,8 +1,8 @@
 {
-  "name": "pr-desk",
+  "name": "frontdesk",
   "version": "0.1.0",
   "private": true,
-  "description": "A public, support-queue style view of a team's open pull requests: whose turn it is, how long it has waited, and what's blocked.",
+  "description": "A public front desk for an open-source project: pull requests by whose turn it is, issues and discussions by where they ended up, and how the project responds over time.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {

@@ -1,7 +1,8 @@
 // Business days and calendar months in the configured timezone. Pure; used
 // by every subject for wait times, ages and monthly buckets.
 
-import type { PrDeskConfig } from "./config";
+import type { CalendarConfig } from "./config";
+import { WEEKDAYS } from "./constants";
 
 export const DAY_MS = 86_400_000;
 const offsetFormatters = new Map<string, Intl.DateTimeFormat>();
@@ -29,37 +30,50 @@ function tzOffsetMs(ms: number, timeZone: string): number {
   return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
 }
 
+// Parsed weekend and holiday sets, per calendar object (configs are parsed
+// once, so this is effectively one entry).
+const parsed = new WeakMap<CalendarConfig, { weekend: Set<number>; holidays: Set<number> }>();
+
+function sets(cal: CalendarConfig) {
+  let p = parsed.get(cal);
+  if (!p) {
+    p = {
+      // Monday-first index, matching the loop below.
+      weekend: new Set(cal.weekend.map((d) => WEEKDAYS.indexOf(d))),
+      // Days since the epoch, like the loop's `day`.
+      holidays: new Set(cal.holidays.map((h) => Math.floor(Date.parse(`${h}T00:00:00Z`) / DAY_MS))),
+    };
+    parsed.set(cal, p);
+  }
+  return p;
+}
+
 /**
- * Elapsed days between two instants with weekend days removed. Weekends are
- * whole local days in `timezone`, Monday-first indices. One UTC offset is used
- * for the whole span; a DST shift moves the result by at most an hour.
+ * Elapsed days between two instants with weekend days and holidays removed.
+ * Both are whole local days in `timezone`. One UTC offset is used for the
+ * whole span; a DST shift moves the result by at most an hour.
  */
-export function businessDaysBetween(
-  fromMs: number,
-  toMs: number,
-  days: PrDeskConfig["businessDays"],
-): number {
+export function businessDaysBetween(fromMs: number, toMs: number, cal: CalendarConfig): number {
   if (toMs <= fromMs) return 0;
   let off = 0;
   try {
-    off = tzOffsetMs(toMs, days.timezone);
+    off = tzOffsetMs(toMs, cal.timezone);
   } catch {
     off = 0;
   }
-  const weekend = new Set(days.weekendDays);
+  const { weekend, holidays } = sets(cal);
   const a = fromMs + off;
   const b = toMs + off;
   let total = 0;
   for (let day = Math.floor(a / DAY_MS); day * DAY_MS < b; day++) {
     // 1970-01-01 was a Thursday → Monday-first index 3.
     const dow = (((day + 3) % 7) + 7) % 7;
-    if (weekend.has(dow)) continue;
+    if (weekend.has(dow) || holidays.has(day)) continue;
     const start = day * DAY_MS;
     total += Math.min(b, start + DAY_MS) - Math.max(a, start);
   }
   return total / DAY_MS;
 }
-
 
 const monthFormatters = new Map<string, Intl.DateTimeFormat>();
 

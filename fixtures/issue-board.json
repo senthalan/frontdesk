@@ -1,9 +1,9 @@
 {
- "version": 1,
+ "version": 2,
  "generatedAt": "2026-12-20T16:47:24.865Z",
  "projects": [
   {
-   "role": "roadmap",
+   "name": "roadmap",
    "owner": "thunder-id",
    "number": 6,
    "title": "Delivery Board",
@@ -19,7 +19,7 @@
    "ok": true
   },
   {
-   "role": "triage",
+   "name": "triage",
    "owner": "thunder-id",
    "number": 4,
    "title": "Bug Triage Board",
@@ -406,7 +406,7 @@
   {
    "repo": "thunder-id/thunderid",
    "number": 897,
-   "title": "[Umbrella ☂️] Enhance Application Onboarding Experience (Continuous Task)",
+   "title": "[Umbrella \u2602\ufe0f] Enhance Application Onboarding Experience (Continuous Task)",
    "url": "https://github.com/thunder-id/thunderid/issues/897",
    "author": "brionmario",
    "createdAt": "2025-12-05T07:58:45Z",
@@ -1238,7 +1238,7 @@
   {
    "repo": "thunder-id/thunderid",
    "number": 3387,
-   "title": "[Umbrella ☂️] SPIFFE support in ThunderID",
+   "title": "[Umbrella \u2602\ufe0f] SPIFFE support in ThunderID",
    "url": "https://github.com/thunder-id/thunderid/issues/3387",
    "author": "sahandilshan",
    "createdAt": "2026-06-19T05:41:03Z",
@@ -1448,7 +1448,7 @@
   {
    "repo": "thunder-id/thunderid",
    "number": 3463,
-   "title": "Console user type schema attribute type list issue — enum listed as a type, array/object missing",
+   "title": "Console user type schema attribute type list issue \u2014 enum listed as a type, array/object missing",
    "url": "https://github.com/thunder-id/thunderid/issues/3463",
    "author": "AnuradhaSK",
    "createdAt": "2026-06-22T16:42:58Z",

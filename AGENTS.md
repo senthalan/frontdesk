@@ -1,24 +1,32 @@
 # AGENTS.md
 
-Guidance for coding agents (and people) working on pr-desk. `README.md` is the
+Guidance for coding agents (and people) working on frontdesk (it was
+"pr-desk" until it grew past pull requests). `README.md` is the
 user-facing guide; this file records **how it's built and why**, so changes
 keep the design intact.
 
 ## What this is
 
-A public, support-queue view of a team's open pull requests: which stage each
-PR is in, whose turn it is, how long it has waited against a review target,
-and what's stuck. Built to stop community contributions from going stale.
-Optionally (config `issues`, `discussions`) it also tracks issues and
-discussions, by outcome rather than by turn.
+A public front desk for an open-source project: pull requests by stage and
+whose turn it is, against review targets; issues and discussions by outcome
+(config `issues`, `discussions`); Insights on how that changes over time; an
+Overview landing page and an About page that tells contributors what to
+expect. Built to stop community contributions from going stale.
 
-- **No server.** A scheduled GitHub Actions workflow fetches PR state, writes
-  JSON, builds a static Vite + React site and deploys it to GitHub Pages.
-- **Reusable.** Another team copies the repo (it's a template), edits
-  `pr-desk.config.json`, turns on Pages, and runs the workflow. Nothing is
-  specific to one project outside that config file.
+- **No server.** A scheduled GitHub Actions workflow fetches GitHub state,
+  writes JSON, builds a static Vite + React site and deploys it to Pages.
+- **Reusable as a template copy.** Another team copies the repo, edits
+  `desk.config.json`, turns on Pages, and runs the workflow. Nothing is
+  specific to one project outside that config file, so a copy can pull later
+  changes from upstream without conflicts. (A reusable workflow / Action was
+  considered and not chosen for now.)
+- **We don't measure people.** No per-person speed, load or ranking figure in
+  any view, panel, digest or badge. People appear by name only to show what
+  they have open; speed and load are shown for the project and its groups.
+  This was a deliberate decision — don't add per-person medians back.
 - This copy tracks `thunder-id/thunderid` and is published at
-  `https://senthalan.github.io/pr-desk/`.
+  `https://senthalan.github.io/pr-desk/` (it moves to `/frontdesk/` when the
+  GitHub repo is renamed).
 
 ## Commands
 
@@ -29,8 +37,9 @@ npm run dev                                   # http://localhost:5173
 npm run build && npm run preview              # production build, served locally
 npm run typecheck                             # page AND sync script (two tsconfigs)
 npm test                                      # vitest: unit tests + golden output over fixtures/
-npm run check-config                          # validate pr-desk.config.json, no API calls
-npm run check-config -- --schema              # also regenerate pr-desk.config.schema.json
+npm run check-config                          # validate desk.config.json, no API calls
+npm run check-config -- --schema              # also regenerate desk.config.schema.json
+npm run check-config -- --online              # also check labels/types/projects/categories on GitHub
 ```
 
 Before pushing, run `npm run typecheck`, `npm run check-config` and
@@ -52,8 +61,8 @@ One folder per subject behind a small registry, shared code in `core/`,
 the page shell in `app/`, generic UI in `ui/`, entry points in `cli/`.
 
 ```
-pr-desk.config.json          the one file a team edits
-pr-desk.config.schema.json   generated from src/core/config.ts (editor autocomplete)
+desk.config.json             the one file a team edits
+desk.config.schema.json      generated from src/core/config.ts (editor autocomplete)
 examples/                    generic example config
 fixtures/                    trimmed real sync, for the tests (cli/make-fixtures.ts)
 tests/                       vitest: unit cases + golden snapshots
@@ -61,14 +70,15 @@ cli/
   sync.ts                    runs every subject's sync side by side, writes public/data/
   github.ts                  GraphQL client, retries on 5xx, small concurrency pool,
                              list-open-numbers and aliased fetch-by-number helpers
-  check-config.ts            validation + schema generation
-  group-request.ts           group-request issue → edit pr-desk.config.json
+  check-config.ts            validation + schema generation (+ --online: check-online.ts)
+  group-request.ts           group-request issue → edit desk.config.json
   make-fixtures.ts           public/data → fixtures/
 src/
   core/                      shared and pure: config (zod — sync/CI only, never imported
                              at runtime by the page), constants (RESERVED_GROUP, group
                              requests; zod-free), calendar (business days, months),
-                             groups, bots, stats (periods, medians), outcome
+                             groups, bots, stats (periods, medians), outcome,
+                             subjects (subjectOn, zod-free), published (config.json shape)
   subjects/
     index.ts                 the registry: key, view, labels, enabled(config)
     pulls/                   derive (stage/turn/wait), insights (merged-PR stats),
@@ -76,15 +86,16 @@ src/
     issues/                  derive (kind/outcome/ages), insights, files, sync, views/
     discussions/             derive (outcome per category mode, issue links),
                              insights, files, sync, views/
-  app/                       App (shell, header, view switch), data (loading + deriving),
+  app/                       App (shell, header, view switch), Overview, About,
+                             data (loading + deriving),
                              desk (shared context: data, group, repo, panel), url
-                             (per-view URL state), GroupBar, TrendsView, PeopleView,
+                             (per-view URL state), GroupBar, InsightsView, PeopleView,
                              People + PersonDrawer, Panels, Groups (GroupField, changes
                              bar), listPeople (pure)
   ui/                        Charts, Parts (pills, chips, avatars, pager), SidePanel, ThemeToggle
-.github/workflows/pr-desk.yml  schedule → sync → build → deploy (+ keepalive)
+.github/workflows/frontdesk.yml  schedule → check → sync → build → deploy (+ keepalive)
 .github/workflows/ci.yml       pull requests: typecheck, check-config, test, build
-.github/workflows/pr-desk-group-request.yml  group-request issue → config PR
+.github/workflows/group-request.yml  group-request issue → config PR
 ```
 
 - `src/**/sync.ts` run in Node only: the page tsconfig excludes them and the
@@ -103,8 +114,9 @@ src/
 every 20 min, best effort (and on push / manual run)
   restore state.json + history.json from the LIVE site (curl)
   npm run check-config
-  npm run sync     → public/data/pr-board.json   open PRs + config      (page loads first)
-                   → public/data/history.json    every merged PR        (loaded after, for Trends)
+  npm run sync     → public/data/config.json     parsed config          (page loads first)
+                   → public/data/pr-board.json   open PRs               (unless pulls: false)
+                   → public/data/history.json    every merged PR        (Overview, PR queue tile, Insights, People)
                    → public/data/state.json      conflict tracking      (only the next sync reads it)
                    → public/data/issue-board.json    open issues          (config `issues`; Issues view only)
                    → public/data/issue-history.json  every closed issue   (carried like history.json)
@@ -114,8 +126,8 @@ every 20 min, best effort (and on push / manual run)
 browser
   fetch pr-board.json → derivePr() for every PR, in the browser
   fetch history.json  → computeTrends() / mergedInMonth()
-  fetch issue-*.json  → deriveIssues()   (Issues view, Trends → Issues/Discussions, People)
-  fetch discussion-board.json → deriveDiscussions()   (Discussions view, Trends → Discussions, People;
+  fetch issue-*.json  → deriveIssues()   (Overview, Issues view, Insights → Issues/Discussions, People)
+  fetch discussion-board.json → deriveDiscussions()   (Overview, Discussions view, Insights → Discussions, People;
                                                        always with the issue files, to resolve Idea links)
 ```
 
@@ -133,7 +145,7 @@ Key decisions:
 
 ## Sync (`cli/sync.ts`, `src/subjects/*/sync.ts`)
 
-Token: `GITHUB_TOKEN` (CI passes `secrets.PR_DESK_TOKEN || github.token`;
+Token: `GITHUB_TOKEN` (CI passes `secrets.DESK_TOKEN || secrets.PR_DESK_TOKEN || github.token`;
 locally `gh auth token`). The built-in Actions token reads any public repo.
 
 **Open PRs** — per repo:
@@ -180,11 +192,11 @@ Checked in this order; first match wins:
 | Stage | Condition | Turn | Waiting since | Target |
 | --- | --- | --- | --- | --- |
 | draft | `isDraft` | author | last activity | — |
-| approved_conflict | conflicting **and** approved | `team` if `maintainerCanModify`, else author | later of approval and known conflict start | mergeDays |
+| approved_conflict | conflicting **and** approved | `team` if `maintainerCanModify`, else author | later of approval and known conflict start | merge |
 | conflict | conflicting | author | conflict start, else last activity | — |
-| approved | approved | maintainer | later of approval and conflict resolution | mergeDays |
-| new | no review/comment from anyone but the author | reviewer | created / ready-for-review | firstReviewDays |
-| updated | author acted after the last reviewer action | reviewer | author's **first** action after the last review | reReviewDays |
+| approved | approved | maintainer | later of approval and conflict resolution | merge |
+| new | no review/comment from anyone but the author | reviewer | created / ready-for-review | firstReview |
+| updated | author acted after the last reviewer action | reviewer | author's **first** action after the last review | reReview |
 | on_author | otherwise | author | reviewer's first action after the author's last | — |
 
 Definitions that matter:
@@ -199,8 +211,9 @@ Definitions that matter:
 - `reviewers` = people who **submitted a review** (approvers first).
   `commenters` = people who only commented on the conversation. Both are
   shown; a comment alone still counts as a response for staging.
-- Waiting time is in **business days** in `businessDays.timezone`, weekends
-  removed (`weekendDays` is **Monday-first**: 0 = Mon … 6 = Sun). SLA:
+- Targets are `pulls.targets` (`targetsOf(config)`). Waiting time is in
+  **business days** in `calendar.timezone`, with `calendar.weekend` (day
+  names) and `calendar.holidays` (local dates) removed. SLA:
   `warn` past half the target, `breach` past it; only for stages where it's
   our turn (`onUs`).
 - Badges: rebased (force-push or merge commit after the last review),
@@ -211,34 +224,43 @@ Definitions that matter:
 ## Issues (`src/subjects/issues/`)
 
 Off unless the config has an `issues` block (the Issues tab is hidden and an
-old `?view=issues` link falls back to the queue). Agreed with the maintainers:
-**no turn, no "waiting on us", no targets for issues** — an issue is judged by
-its outcome: bugs and improvements get closed, feature requests reach the
-roadmap project.
+old `?view=issues` link falls back to the landing view). Agreed with the
+maintainers: **no turn, no "waiting on us", no targets for issues** — an
+issue is judged by its outcome.
 
-- **Kind**: GitHub issue type first, then labels (`issues.kinds`), else
-  `unclassified`. Kind tabs: Bugs, Improvements, Features, Others (task,
-  question, unclassified). Type wins over a conflicting label (e.g. type
-  Task + `Type/Improvement` → task).
-- **Outcome**, first match wins:
+- **Kinds come from the config** (`issues.kinds`, in tab order). Each has a
+  `key`, a `tab` (kinds may share one; they must share its mode), a `mode`
+  (`fix` | `roadmap` | `plain`), match rules (`types` first, then `labels`)
+  and optionally a `project` (a name in `issues.projects`). Issues that match
+  no kind are `unclassified`, shown in the **last** tab as "Needs a type".
+  Type wins over a conflicting label (type Task + `Type/Improvement` → task).
+  Tab keys in the URL are the slugged tab names (`bugs`, `others`).
+- `issueTabs(cfg)`, `roadmapProject(cfg)` (the first roadmap kind's project:
+  "time to roadmap" and history's `roadmapAddedAt` use it) and
+  `projectInfo(board, name)` are the helpers; views branch on `mode`, never
+  on a kind or tab name.
+- **Outcome**, first match wins (`<p>` = the kind's project name):
 
-| Kind | Outcome | Condition |
+| Mode | Outcome | Condition |
 | --- | --- | --- |
-| any | closed_done / closed_not_planned | closed; `stateReason` COMPLETED (or null, pre-2022) vs NOT_PLANNED / DUPLICATE |
-| bug, improvement | fix_in_review | an OPEN PR in `closedByPullRequestsReferences` |
-| bug, improvement | `triage:<status>` | item on the triage project |
-| bug | untriaged | not on a readable triage project (improvements → plain `open`) |
-| feature | roadmap_unknown | roadmap project unreadable |
-| feature | rejected | any configured roadmap field value in `rejectedValues` |
-| feature | `roadmap:<status>` / not_on_roadmap | on the roadmap project or not |
-| task / question / unclassified | task / question / needs_type | |
+| any | closed_done / closed_not_planned | closed; `stateReason` COMPLETED (or null, pre-2022) vs NOT_PLANNED / DUPLICATE. Done label: `closedLabel`, else fixed / delivered / done by mode |
+| fix | fix_in_review | an OPEN PR in `closedByPullRequestsReferences` |
+| fix | `<p>:<status>` | item on the kind's project |
+| fix | untriaged | `untriaged: true` and not on a readable project (otherwise plain `open`) |
+| roadmap | roadmap_unknown | project unreadable |
+| roadmap | rejected | any configured field value in `rejectedValues` |
+| roadmap | `<p>:<status>` / not_on_roadmap | on the project or not |
+| plain | `<kind key>` (its `label`) | |
+| — | needs_type | no kind matched |
 
 - Ages are business days (open → now, closed → close). Tiles use the last
   90 days: median time to close (completed), median time to roadmap
   (opened → project item `createdAt`).
 - **View hierarchy** (from the mockup review): kind tabs → group tabs →
   outcome chips → list, 25 per page, client-side. `kind`, `outcome`, `sort`,
-  `page` live in the URL; kind also in localStorage.
+  `page` live in the URL; kind also in localStorage. Tiles depend on the
+  tab's mode (fix with `untriaged`: awaiting triage; fix: fix in review;
+  roadmap: not on roadmap and time to roadmap; plain: needs a type).
 - **Sync**: list open numbers (100/page), then aliased detail batches of 25
   (`fetchByNumber`). Closed issues: the same recent + resumable backfill walks
   as merged PRs, upserted by number; a reopened issue's row is dropped. The
@@ -253,8 +275,9 @@ roadmap project.
   `projectItems` data.
 - **Token**: the built-in Actions token can't read organization Projects v2.
   `probeProjects` reads each configured project first; if it can't, the
-  project is published with `ok: false`, project fields are left out of the
-  issue query, and the page shows "Roadmap unknown" plus a warning. The deploy
+  project is published with `ok: false` (`ProjectInfo.name` = its config
+  name), project fields are left out of the issue query, and the page shows
+  "Roadmap unknown" / plain "Open" plus a warning. The deploy
   still succeeds. Closed rows keep an earlier run's roadmap date in that case.
 - Bot-authored issues are excluded, like bot PRs.
 
@@ -300,7 +323,7 @@ are dropped at sync.
   `organizations` field returns *private* memberships visible to the token
   owner, which leaked onto a public page and made results depend on whose
   token ran the sync, and (b) profiles were unreliable. Don't reintroduce it.
-- Changing groups re-classifies history too (Trends uses today's config).
+- Changing groups re-classifies history too (Insights uses today's config).
 - **Group requests.** The page can't open a PR (no server, no token), and
   GitHub can't prefill an edit to an existing file by URL, only a new issue.
   So every side panel has the same `GroupField` (`app/Groups.tsx`),
@@ -309,11 +332,12 @@ are dropped at sync.
   (`core/constants.ts`):
   one ``- add `login` to **Label** [key]`` body line per person, at most
   `GROUP_REQUEST_MAX` (50, for URL length); a one-person title carries the
-  same, as a fallback if the body is cleared. `pr-desk-group-request.yml` runs
+  same, as a fallback if the body is cleared (title prefix `frontdesk: add `;
+  the old `pr-desk: add ` is still accepted). `group-request.yml` runs
   `cli/group-request.ts`, which parses it with `parseGroupRequest`, edits
   the **raw** config JSON (so defaults aren't written in), moves each login
   out of any other list (key `community` = only that: no group), skips
-  people already there and unknown groups, and validates. The workflow pushes `pr-desk/group-request-<issue>` and opens a
+  people already there and unknown groups, and validates. The workflow pushes `frontdesk/group-request-<issue>` and opens a
   PR with `Closes #<issue>`. Issue title and body are untrusted: they only
   reach the job through `env`, never `${{ }}` inside `run:`. Logins are
   written without `@` in titles, commits and PRs so contributors aren't
@@ -323,27 +347,39 @@ are dropped at sync.
 
 ## Views
 
-- **Queue** (the **PRs** tab; it was "Open PRs" until issues and discussions
-  joined): open PRs only (drafts behind a toggle). No merged PRs —
-  those live in Trends. Queue sections: *Approved · conflicts* pinned first,
-  then *Waiting on us*, then *Waiting on author*; sorted past-target first,
-  then longest wait.
-- **Trends**: subject tabs **above** the group tabs (like the issue kind and
-  discussion category tabs): Pull requests / Issues / Discussions (the last
-  two only when configured; `subject=` in the URL). Shared period picker
-  (90 d / 6 m / 12 m / all), group tab and repo filter; on Trends the group
-  tabs count what's open in the subject. Each subject: tiles, charts from
-  `ui/Charts.tsx`, a per-group table (group tab "All"), a monthly data
-  table, and click a month (or Enter on a bar) to list its items, each opening
-  its side panel.
-  - *Pull requests* (unchanged): merged per month, median first response
-    (hours), first response median/p90, within target, time to merge.
-  - *Issues* (`IssueTrends.tsx`, `computeIssueTrends`): kind filter; opened
+The header: **Overview**, then one tab per enabled subject (PRs, Issues,
+Discussions; from `subjects/index.ts`), **Insights**, **People** (only with
+`people.enabled`) and **About**. `site.landing` picks the view a link
+without `view=` opens (default Overview). Old links still land: `view=trends`
+→ Insights, `view=board` → the queue, and a queue filter without a view
+(`?reviewer=<login>`, `?stage=`) → the queue.
+
+- **Overview** (`app/Overview.tsx`): for the selected group, one card per
+  subject. PRs: waiting on us, past target, approved · conflicts, waiting on
+  author, the five most urgent PRs on us, and a 90-day line (merged, first
+  response median, share within target). Issues: per tab, open count and the
+  outcomes that need attention (warn/danger tone) as chips. Discussions: the
+  same per category. Every number opens the filtered view: `go(view,
+  params)` writes the target view's URL keys, then switches.
+- **Queue** (the **PRs** tab): open PRs only (drafts behind a toggle). No
+  merged PRs — those live in Insights. Sections: *Approved · conflicts*
+  pinned first, then *Waiting on us*, then *Waiting on author*; sorted
+  past-target first, then longest wait.
+- **Insights** (`app/InsightsView.tsx`; was "Trends"): subject tabs **above**
+  the group tabs (like the issue kind and discussion category tabs): Pull
+  requests / Issues / Discussions (enabled ones; `subject=` in the URL).
+  Shared period picker (90 d / 6 m / 12 m / all), group tab and repo filter;
+  the group tabs count what's open in the subject. Each subject: tiles,
+  charts from `ui/Charts.tsx`, a per-group table (group tab "All"), a monthly
+  data table, and click a month (or Enter on a bar) to list its items, each
+  opening its side panel.
+  - *Pull requests*: merged per month, median first response (hours), first
+    response median/p90, within target, time to merge.
+  - *Issues* (`IssueTrends.tsx`, `computeIssueTrends`): tab filter; opened
     per month and closed per month on a **shared y-scale** with opened /
-    closed / net in both tooltips; median time to close (bugs and
-    improvements closed as done); median time to roadmap (features, by the
-    month they were added); not-planned share in tiles and tables only
-    (volumes are small).
+    closed / net in both tooltips; median time to close (`fix` kinds closed
+    as done); median time to roadmap (`roadmap` kinds, by the month they were
+    added); not-planned share in tiles and tables only (volumes are small).
   - *Discussions* (`DiscussionTrends.tsx`, `computeDiscussionTrends`):
     category filter; posted per month; median time to first reply; Q&A
     answer rate and Ideas → issues in tiles and the group table only (9 Q&A
@@ -352,40 +388,40 @@ are dropped at sync.
   - Issue and discussion medians are business days; months run continuously
     so the opened and closed charts line up. Stats are computed from the
     derived items (`deriveIssues` / `deriveDiscussions`), not raw files.
-- **People**: everyone from `listPeople` (open-PR authors, merged-PR
-  authors, issue and discussion authors when tracked, config members; bots
-  left out), one group at a time: on People the group tabs have **no "All"**
-  (a mixed list read as a different page and made it long); an "All" carried
-  over from another view, or an old `group=all` link, shows the default
-  group. The group tabs count people here. Columns: Open PRs, Merged, Open
-  issues, Closed issues, Discussions, Last active (latest PR, issue or
-  discussion activity). The issue and discussion columns are hidden when not
-  configured and show "…" until their files load. Column headers sort
-  (default open PRs, most first); a queued change shows as a tag by
-  the login. A row opens `PersonDrawer` (group, counts, medians, open PRs →
-  PR drawer, merged PRs → merged drawer, open and closed issues → issue
-  drawer, discussions → discussion drawer).
-- The header switches views (PRs / Issues / Discussions / Trends /
-  People; Issues and Discussions only with their config blocks); the first-response
-  tile also opens Trends. There used to be a Board (kanban) view; it was
-  dropped, and an old `?view=board` link opens the queue.
-- **Side panels**: one at a time (`panel` in `App.tsx`), linked: a PR's author
-  opens the person, a person's PRs open the PR, an issue's linked open PR
-  opens the PR panel, a discussion's linked issue opens the issue panel. All share `SidePanel` and the
-  same `GroupField`. The changes bar hides while a panel is open (the field
-  shows the pending change).
+- **People** (`people.enabled`, off by default): a lookup of what each
+  person has open, not a scoreboard. Everyone from `listPeople` (open-PR
+  authors, merged-PR authors, issue and discussion authors when tracked,
+  config members; bots left out), one group at a time: on People the group
+  tabs have **no "All"** (a mixed list read as a different page and made it
+  long); an "All" carried over from another view shows the default group.
+  Columns are counts only: Open PRs, Merged, Open issues, Closed issues,
+  Discussions, Last active. A row opens `PersonDrawer`: group, counts, open
+  PRs, open issues, merged PRs, closed issues, discussions — **no medians or
+  durations**. With People off there's no person panel: a name opens the
+  GitHub profile.
+- **About** (`app/About.tsx`): generated from the config — targets, stage
+  meanings (`STAGE_HINTS`), each issue tab's mode, each discussion category's
+  mode, groups, business days, and the "we don't measure people" statement.
+- **Side panels**: one at a time (`panel` in `App.tsx`, rendered by
+  `app/Panels.tsx`), linked: a PR's author opens the person, a person's PRs
+  open the PR, an issue's linked open PR opens the PR panel, a discussion's
+  linked issue opens the issue panel. All share `SidePanel` and the same
+  `GroupField`. The changes bar hides while a panel is open (the field shows
+  the pending change).
 - **Drawer** (open PR): stage, turn, wait, conflict times, group,
   approvers / reviewers / commenters / requested, last 60 timeline events.
-- Filters live in the URL (`group`, `stage`, `repo`, `reviewer`, `view`; on
-  Issues and Discussions also `kind` / `category`, `outcome`, `sort`, `page`;
-  on Trends `subject`), so
-  `?reviewer=<login>` is a bookmarkable personal queue. View, reviewer and
-  issue kind are also remembered in localStorage (wrapped in try/catch).
+- Filters live in the URL (`group`, `repo`, `view`; the queue's `stage`,
+  `reviewer`; Issues and Discussions' `kind` / `category`, `outcome`,
+  `sort`, `page`; Insights' `subject`), so `?reviewer=<login>` is a
+  bookmarkable personal queue. Reviewer and issue tab are also remembered in
+  localStorage (`desk.*`, falling back to the old `prdesk.*`; wrapped in
+  try/catch). The last view is **not** remembered: a plain link opens the
+  landing view.
 - The page warns when data is > 3 h old (the schedule has probably stopped).
 
 ## Charts
 
-Every Trends chart comes from `ui/Charts.tsx` (`StackedMonthChart`,
+Every Insights chart comes from `ui/Charts.tsx` (`StackedMonthChart`,
 `MedianLineChart`, `ChartCard`, `Tile`), so the rules live in one place.
 Direct labels at line ends are pushed apart so lines that end close together
 stay readable. Follow these rules:
@@ -402,9 +438,10 @@ stay readable. Follow these rules:
 
 | File | Version constant | Shape |
 | --- | --- | --- |
-| `pr-board.json` | `SNAPSHOT_VERSION` (4) | `{ version, generatedAt, host, config, open: RawPr[] }` |
+| `config.json` | `CONFIG_FILE_VERSION` (1) | `{ version, generatedAt, host, config }`: the parsed config; the page loads it first |
+| `pr-board.json` | `SNAPSHOT_VERSION` (5) | `{ version, generatedAt, open: RawPr[] }` (not written with `"pulls": false`) |
 | `history.json` | `HISTORY_VERSION` (1) | `{ version, generatedAt, repos: { [repo]: { syncedAt, backfillCursor, backfilled, rows } } }`; row = `[number, title, author, createdAt, mergedAt, mergedBy, firstResponseAt]`, times in Unix seconds |
-| `issue-board.json` | `ISSUE_BOARD_VERSION` (1) | `{ version, generatedAt, projects: ProjectInfo[], open: RawIssue[] }` |
+| `issue-board.json` | `ISSUE_BOARD_VERSION` (2) | `{ version, generatedAt, projects: ProjectInfo[] (by config name), open: RawIssue[] }` |
 | `issue-history.json` | `ISSUE_HISTORY_VERSION` (1) | like `history.json`; row = `[number, title, author, createdAt, closedAt, reason ("C"/"N"/"D"), issueType, labels, roadmapAddedAt]` |
 | `discussion-board.json` | `DISCUSSION_BOARD_VERSION` (1) | `{ version, generatedAt, discussions: RawDiscussion[] }` (replies as `{at, author}`, `refs` as issue numbers) |
 | `state.json` | `version: 2` | `{ prs: { "owner/name#n": { m, conflictSince?, conflictResolvedAt? } } }` |
@@ -415,18 +452,31 @@ an error instead of misreading an old file, and the sync discards an old
 
 ## Config rules
 
-- Unknown keys are ignored (zod strips them), so removing a field never
-  breaks existing configs. Removed so far: `historyDays`,
-  `recentMergedDays`, `groups[].match`.
+- **Shape** (v2, `desk.config.json`): shared settings at the top (`site`,
+  `repos`, `calendar`, `groups`, `community`, `bots`), one block per subject
+  (`pulls`, `issues`, `discussions`) plus `people`. A block present = the
+  subject is on; `pulls` is on unless `false`. `subjectOn(config, s)`
+  (`core/subjects.ts`) is the one check.
+- v1 (`pr-desk.config.json`: top-level `title`, `targets`, `businessDays`
+  with Monday-first numbers, `defaultView`, `issues.roadmap/triage`, fixed
+  kinds) was replaced outright, with **no migration path**, by decision: an
+  old file fails `check-config` with a clear error.
+- Unknown keys are ignored (zod strips them). Every field has a
+  `.describe()`; it becomes the editor hover text in the generated schema.
 - After changing `src/core/config.ts`, run `npm run check-config -- --schema`
   and commit the regenerated schema.
-- `parseConfig` also checks duplicate group keys, `defaultView`, and the
-  timezone.
+- `parseConfig` also checks duplicate group keys, `site.defaultGroup`,
+  `site.landing` against enabled subjects, the timezone, and issue kinds
+  (unique keys, one mode per tab, projects that exist, no project on plain
+  kinds, `untriaged` only on fix kinds).
+- `--online` (`cli/check-online.ts`) reports labels, issue types, project
+  fields/values and categories that don't exist. Warnings only; CI runs it
+  with `continue-on-error`.
 
 ## Gotchas
 
 - **Hand-edited config JSON often has a trailing comma** or a group placed
-  outside `groups`. The workflow fails at "Validate pr-desk.config.json" and
+  outside `groups`. The workflow fails at "Validate desk.config.json" and
   the site keeps the previous deploy. Run `npm run check-config` before
   pushing.
 - **Every push to `main` redeploys** the public site (the workflow runs on
@@ -443,15 +493,22 @@ an error instead of misreading an old file, and the sync discards an old
 - **Local tokens can see more than CI's.** Never add data to the published
   files that only some tokens can read (see the profile lesson above, and the
   project privacy guard under Issues).
-- **Stale local data after a config change**: `pr-board.json` embeds the
-  parsed config. After adding a config field, re-run `npm run sync` before
-  `npm run build`, or the page reads the old config (CI always runs both).
+- **Stale local data after a config change**: the page reads the config from
+  `data/config.json`, written by the sync. After changing the config, re-run
+  `npm run sync` before `npm run build`, or the page reads the old one (CI
+  always runs both).
 - **Bot logins without `[bot]`** (for example `thunder-automation-bot`) must
   be added to config `bots`, or they count as people.
 - **Bot PRs are excluded everywhere**, so counts are slightly lower than
   GitHub's totals; that's expected.
 - **Keep the page bundle free of zod**: import only types from
-  `core/config.ts` in browser code; runtime constants go in `core/constants.ts`.
+  `core/config.ts` in browser code; runtime constants go in
+  `core/constants.ts`, runtime helpers in zod-free modules like
+  `core/subjects.ts`.
+- **The Pages URL follows the repo name.** Renaming the repo (pr-desk →
+  frontdesk) moves the site; GitHub doesn't redirect Pages. The state carried
+  through the live site (state.json, histories) is read from the new URL, so
+  the first run after a rename starts fresh and backfills.
 
 ## Conventions
 

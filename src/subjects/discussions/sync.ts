@@ -4,7 +4,7 @@
 // whole set is refetched each run: ~n/100 calls to list, ~n/20 for detail.
 
 import { isBot } from "../../core/bots";
-import type { PrDeskConfig } from "../../core/config";
+import type { DeskConfig } from "../../core/config";
 import { DISCUSSION_BOARD_VERSION, type DiscussionBoard, type RawDiscussion } from "./files";
 import { RATE, fetchByNumber, runQuery, type Gql } from "../../../cli/github";
 
@@ -51,7 +51,7 @@ function issueRefs(text: string, repo: string): number[] {
   return out;
 }
 
-function mapDiscussion(repo: string, n: any, config: PrDeskConfig): RawDiscussion | null {
+function mapDiscussion(repo: string, n: any, config: DeskConfig): RawDiscussion | null {
   const author = n?.author?.login;
   const category = n?.category?.name;
   const categories = config.discussions!.categories;
@@ -87,7 +87,7 @@ function mapDiscussion(repo: string, n: any, config: PrDeskConfig): RawDiscussio
   };
 }
 
-export async function syncDiscussions(gql: Gql, config: PrDeskConfig, now: string): Promise<DiscussionBoard> {
+export async function syncDiscussions(gql: Gql, config: DeskConfig, now: string): Promise<DiscussionBoard> {
   const discussions: RawDiscussion[] = [];
   for (const repo of config.repos) {
     const [owner, name] = repo.split("/");

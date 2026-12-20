@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { PrDeskConfig } from "../core/config";
+import type { DeskConfig } from "../core/config";
 import { GROUP_REQUEST_MAX, groupRequestUrl } from "../core/constants";
 import { COMMUNITY, groupLabel, type GroupSource } from "../core/groups";
 import { Pill } from "../ui/Parts";
@@ -13,7 +13,7 @@ import { Pill } from "../ui/Parts";
 type Changes = Record<string, string>; // login → group key ("community" = no group)
 
 type GroupChanges = {
-  config: PrDeskConfig;
+  config: DeskConfig;
   host: string | null;
   changes: Changes;
   setChange: (login: string, key: string | null) => void;
@@ -22,7 +22,7 @@ type GroupChanges = {
 
 const Ctx = createContext<GroupChanges | null>(null);
 
-export function GroupChangesProvider({ config, host, children }: { config: PrDeskConfig; host: string | null; children: ReactNode }) {
+export function GroupChangesProvider({ config, host, children }: { config: DeskConfig; host: string | null; children: ReactNode }) {
   const [changes, setChanges] = useState<Changes>({});
   const setChange = (login: string, key: string | null) =>
     setChanges((c) => {

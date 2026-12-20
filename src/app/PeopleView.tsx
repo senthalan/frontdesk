@@ -12,7 +12,7 @@ export default function PeopleView() {
   const { config, group, need, issuesLoaded, discussionBoard, open } = useDesk();
   useEffect(() => need(["history", "issues", "discussions"]), [need]);
   const people = usePeople();
-  const shown = group !== ALL ? group : config.defaultView !== ALL ? config.defaultView : COMMUNITY;
+  const shown = group !== ALL ? group : config.site.defaultGroup !== ALL ? config.site.defaultGroup : COMMUNITY;
   const counts = useMemo(() => {
     const c: Record<string, number> = { [ALL]: people.length };
     for (const p of people) c[p.group] = (c[p.group] ?? 0) + 1;

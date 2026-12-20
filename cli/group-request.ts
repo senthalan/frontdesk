@@ -1,5 +1,5 @@
-// Turns a group-request issue into a change to pr-desk.config.json. Run by
-// .github/workflows/pr-desk-group-request.yml.
+// Turns a group-request issue into a change to desk.config.json. Run by
+// .github/workflows/group-request.yml.
 //
 // The page is static and holds no token, so it can't open a PR itself. The
 // drawer and Trends open GitHub's new-issue form prefilled with one
@@ -8,7 +8,7 @@
 // and body are untrusted: they arrive through env vars, never interpolated into
 // the workflow's shell, and only validated values leave here.
 //
-//   ISSUE_TITLE="pr-desk: add octocat to Core [core]" npx tsx cli/group-request.ts
+//   ISSUE_TITLE="frontdesk: add octocat to Core [core]" npx tsx cli/group-request.ts
 //
 // Writes `status` (change | skip), `title` (for the PR) and `message` to
 // $GITHUB_OUTPUT (or prints them when run locally).
@@ -17,7 +17,7 @@ import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { parseConfig } from "../src/core/config";
 import { GROUP_REQUEST_MAX, RESERVED_GROUP, parseGroupRequest } from "../src/core/constants";
 
-const file = process.env.PR_DESK_CONFIG ?? "pr-desk.config.json";
+const file = process.env.DESK_CONFIG ?? "desk.config.json";
 
 type Result = { status: "change" | "skip"; message: string; title?: string };
 
@@ -30,7 +30,7 @@ async function run(): Promise<Result> {
       status: "skip",
       message:
         "I couldn't find anyone to add. Each person needs a line like ``- add `octocat` to **Core** [core]``; " +
-        "open the request again from the PR desk.",
+        "open the request again from the front desk.",
     };
   }
   if (requests.length > GROUP_REQUEST_MAX) {

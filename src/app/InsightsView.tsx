@@ -9,14 +9,14 @@ const PrTrends = lazy(() => import("../subjects/pulls/views/PrTrends"));
 const IssueTrends = lazy(() => import("../subjects/issues/views/IssueTrends"));
 const DiscussionTrends = lazy(() => import("../subjects/discussions/views/DiscussionTrends"));
 
-// Trends: one subject at a time (subject tabs above the group tabs, like the
+// Insights: one subject at a time (subject tabs above the group tabs, like the
 // issue kind and discussion category tabs), sharing the period, the group
 // tabs and the repo filter. The group tabs count what's open in the subject.
 export default function TrendsView() {
   const desk = useDesk();
   const { config, group, repo, now, need, prs, open } = desk;
   const subjects = enabledSubjects(config);
-  const [subjectS, setSubject] = useUrlState("subject", "prs", { valid: (v) => subjects.some((s) => s.key === v) });
+  const [subjectS, setSubject] = useUrlState("subject", subjects[0]?.key ?? "prs", { valid: (v) => subjects.some((s) => s.key === v) });
   const subject = subjectS as SubjectKey;
   const [period, setPeriod] = useState<Period>("12m");
 

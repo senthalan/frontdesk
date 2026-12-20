@@ -1,0 +1,122 @@
+{
+  "$schema": "../desk.config.schema.json",
+  "site": {
+    "title": "Acme Front Desk",
+    "description": "How Acme responds to its community: pull requests, issues and discussions.",
+    "landing": "overview",
+    "defaultGroup": "community"
+  },
+  "repos": [
+    "acme/widget",
+    "acme/widget-docs"
+  ],
+  "calendar": {
+    "timezone": "Europe/Berlin",
+    "weekend": [
+      "sat",
+      "sun"
+    ],
+    "holidays": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
+  },
+  "groups": [
+    {
+      "key": "core",
+      "label": "Core team",
+      "members": [
+        "alice",
+        "bob"
+      ]
+    },
+    {
+      "key": "partner",
+      "label": "Partner Co",
+      "members": []
+    }
+  ],
+  "community": {
+    "label": "Community",
+    "members": []
+  },
+  "bots": [
+    "acme-release-bot"
+  ],
+  "pulls": {
+    "targets": {
+      "firstReview": 2,
+      "reReview": 2,
+      "merge": 1
+    }
+  },
+  "issues": {
+    "projects": {
+      "roadmap": {
+        "number": 3,
+        "statusField": "Status",
+        "fields": [
+          "Priority"
+        ],
+        "rejectedValues": [
+          "Won't do"
+        ]
+      },
+      "triage": {
+        "number": 4
+      }
+    },
+    "kinds": [
+      {
+        "key": "bug",
+        "tab": "Bugs",
+        "mode": "fix",
+        "types": [
+          "Bug"
+        ],
+        "labels": [
+          "bug"
+        ],
+        "project": "triage",
+        "untriaged": true
+      },
+      {
+        "key": "enhancement",
+        "tab": "Improvements",
+        "mode": "fix",
+        "labels": [
+          "enhancement"
+        ],
+        "closedLabel": "Closed · done"
+      },
+      {
+        "key": "feature",
+        "tab": "Features",
+        "mode": "roadmap",
+        "types": [
+          "Feature"
+        ],
+        "project": "roadmap"
+      },
+      {
+        "key": "question",
+        "tab": "Others",
+        "mode": "plain",
+        "label": "Question",
+        "labels": [
+          "question"
+        ]
+      }
+    ]
+  },
+  "discussions": {
+    "categories": {
+      "Q&A": "answer",
+      "Ideas": "idea",
+      "General": "list"
+    }
+  },
+  "people": {
+    "enabled": false
+  }
+}

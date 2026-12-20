@@ -15,7 +15,7 @@ permissions:
 
 # One run at a time; a queued run picks up the latest state.
 concurrency:
-  group: pr-desk
+  group: frontdesk
   cancel-in-progress: false
 
 jobs:
@@ -32,8 +32,16 @@ jobs:
 
       - run: npm ci
 
-      - name: Validate pr-desk.config.json
+      - name: Validate desk.config.json
         run: npm run check-config
+
+      # Labels, issue types, projects and categories that don't exist on
+      # GitHub show as warnings on the run; they never stop the deploy.
+      - name: Check the config against GitHub
+        continue-on-error: true
+        run: npm run check-config -- --online
+        env:
+          GITHUB_TOKEN: ${{ secrets.DESK_TOKEN || secrets.PR_DESK_TOKEN || github.token }}
 
       - id: pages
         uses: actions/configure-pages@v6
@@ -49,13 +57,14 @@ jobs:
               || echo "No previous $f (first run?)"
           done
 
-      - name: Sync pull requests
+      - name: Sync from GitHub
         run: npm run sync
         env:
-          # The built-in token reads any public repo. Add a PR_DESK_TOKEN secret
+          # The built-in token reads any public repo. Add a DESK_TOKEN secret
           # (a fine-grained PAT with read access) to track private repos, or to
-          # read the organization projects behind issues.roadmap / issues.triage.
-          GITHUB_TOKEN: ${{ secrets.PR_DESK_TOKEN || github.token }}
+          # read the organization projects in issues.projects. PR_DESK_TOKEN is
+          # the secret's name from before the rename.
+          GITHUB_TOKEN: ${{ secrets.DESK_TOKEN || secrets.PR_DESK_TOKEN || github.token }}
 
       - run: npm run build
 

@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import type { PrDeskConfig } from "../../../core/config";
+import type { DeskConfig } from "../../../core/config";
 import { groupLabel } from "../../../core/groups";
 import type { Period } from "../../../core/stats";
+import { targetsOf } from "../derive";
 import { computeTrends, mergedInMonth, type MonthPr, type Trends as TrendsData } from "../insights";
 import type { HistoryFile } from "../files";
 import { Avatar, formatHours } from "../../../ui/Parts";
@@ -22,7 +23,7 @@ export default function PrTrends({
 }: {
   history: HistoryFile | null;
   error: string | null;
-  config: PrDeskConfig;
+  config: DeskConfig;
   group: string;
   repo: string | null;
   now: number;
@@ -30,6 +31,7 @@ export default function PrTrends({
   onPeriod: (p: Period) => void;
   onOpenPr: (pr: MonthPr) => void;
 }) {
+  const targets = targetsOf(config);
   const [showTable, setShowTable] = useState(false);
   const [month, setMonth] = useState<string | null>(null);
   const listRef = useRef<HTMLElement>(null);
@@ -71,7 +73,7 @@ export default function PrTrends({
         <Tile label="First response · median" value={formatHours(stats?.medianFirstResponseH ?? null)} />
         <Tile label="First response · p90" value={formatHours(stats?.p90FirstResponseH ?? null)} />
         <Tile
-          label={`Responded within ${config.targets.firstReviewDays}d`}
+          label={`Responded within ${targets.firstReview}d`}
           value={pct(stats?.withinTarget ?? null)}
           hint="Share of merged PRs whose first review or comment came within the first-review target (business days)"
         />
@@ -183,7 +185,7 @@ export default function PrTrends({
                 <th className="text-right font-normal px-3 py-2">Merged</th>
                 <th className="text-right font-normal px-3 py-2">First response · median</th>
                 <th className="text-right font-normal px-3 py-2">First response · p90</th>
-                <th className="text-right font-normal px-3 py-2">Within {config.targets.firstReviewDays}d</th>
+                <th className="text-right font-normal px-3 py-2">Within {targets.firstReview}d</th>
                 <th className="text-right font-normal px-3 py-2">Time to merge · median</th>
               </tr>
             </thead>

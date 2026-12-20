@@ -1,15 +1,14 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import type { PrDeskConfig } from "../../../core/config";
+import type { DeskConfig } from "../../../core/config";
 import { groupLabel } from "../../../core/groups";
 import type { Period } from "../../../core/stats";
-import { KIND_TABS, type IssueItem, type KindTab } from "../derive";
+import { issueTabs, projectInfo, roadmapProject, type IssueItem } from "../derive";
 import type { IssueBoard } from "../files";
 import { computeIssueTrends, issuesInMonth } from "../insights";
 import { ChartCard, MedianLineChart, PeriodPicker, Segmented, StackedMonthChart, Tile, groupSeries, monthLabel, pct } from "../../../ui/Charts";
 import { Avatar, OutcomePill, formatSpan } from "../../../ui/Parts";
 
 const ALL = "all";
-const KINDS: { key: KindTab | "all"; label: string }[] = [{ key: "all", label: "All kinds" }, ...KIND_TABS];
 
 export function IssueTrends({
   config,
@@ -22,7 +21,7 @@ export function IssueTrends({
   error,
   onOpenIssue,
 }: {
-  config: PrDeskConfig;
+  config: DeskConfig;
   group: string;
   now: number;
   period: Period;
@@ -32,7 +31,10 @@ export function IssueTrends({
   error: string | null;
   onOpenIssue: (id: string) => void;
 }) {
-  const [kind, setKind] = useState<KindTab | "all">("all");
+  const tabs = useMemo(() => issueTabs(config.issues!), [config]);
+  const kinds = useMemo(() => [{ key: ALL, label: "All kinds" }, ...tabs.map((t) => ({ key: t.key, label: t.label }))], [tabs]);
+  const [kind, setKind] = useState<string>(ALL);
+  const mode = tabs.find((t) => t.key === kind)?.mode ?? null;
   const [sel, setSel] = useState<{ month: string; which: "opened" | "closed" } | null>(null);
   const [showTable, setShowTable] = useState(false);
   const listRef = useRef<HTMLElement>(null);
@@ -71,16 +73,20 @@ export function IssueTrends({
   };
   const select = (which: "opened" | "closed") => (month: string) =>
     setSel((cur) => (cur?.month === month && cur.which === which ? null : { month, which }));
-  const roadmap = board?.projects.find((p) => p.role === "roadmap") ?? null;
-  const showClose = kind === "all" || kind === "bug" || kind === "improvement";
-  const showRoadmap = !!config.issues?.roadmap && (kind === "all" || kind === "feature");
+  const roadmapName = roadmapProject(config.issues!);
+  const roadmap = projectInfo(board, roadmapName);
+  const showClose = kind === ALL || mode === "fix";
+  const showRoadmap = !!roadmapName && (kind === ALL || mode === "roadmap");
+  const names = (m: string) => tabs.filter((t) => t.mode === m).map((t) => t.label.toLowerCase()).join(" and ") || "none";
+  const fixTabs = names("fix");
+  const roadmapTabs = names("roadmap");
   const empty = data.months.length ? null : "No issues opened or closed in this period.";
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <PeriodPicker period={period} onPeriod={onPeriod} note="Opened, closed and roadmap counts by when they happened" />
-        <Segmented label="Kind" options={KINDS} value={kind} onChange={(k) => { setKind(k); setSel(null); }} />
+        <Segmented label="Kind" options={kinds} value={kind} onChange={(k) => { setKind(k); setSel(null); }} />
       </div>
 
       <section className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -95,14 +101,14 @@ export function IssueTrends({
         <Tile
           label="Time to close · median"
           value={formatSpan(stats?.medianCloseDays ?? null)}
-          sub={`${stats?.closeN ?? 0} bugs and improvements · business days`}
-          hint="From opening to closed as done, for bugs and improvements"
+          sub={`${stats?.closeN ?? 0} closed · business days`}
+          hint={`From opening to closed as done, for ${fixTabs}`}
         />
         <Tile
           label="Time to roadmap · median"
           value={roadmap && !roadmap.ok ? "—" : formatSpan(stats?.medianRoadmapDays ?? null)}
-          sub={roadmap && !roadmap.ok ? "roadmap project unreadable" : `${stats?.roadmapN ?? 0} features added · business days`}
-          hint="From opening to being added to the roadmap project, for feature requests"
+          sub={roadmap && !roadmap.ok ? "roadmap project unreadable" : `${stats?.roadmapN ?? 0} added · business days`}
+          hint={`From opening to being added to the roadmap project, for ${roadmapTabs}`}
         />
       </section>
 

@@ -10,7 +10,7 @@ const config = parseConfig({
   groups: [{ key: "core", label: "Core", members: ["alice", "bob"] }],
   community: { members: ["carol"] },
   bots: ["acme-bot"],
-  businessDays: { timezone: "UTC", weekendDays: [5, 6] },
+  calendar: { timezone: "UTC", weekend: ["sat", "sun"], holidays: ["2026-03-04"] },
 });
 
 // Monday 2026-03-02 00:00 UTC.
@@ -48,18 +48,22 @@ const derive = (p: RawPr, nowDays = 1) => derivePr(p, { now: MON + nowDays * 86_
 describe("business days", () => {
   it("skips the weekend", () => {
     // Friday noon → Monday noon is one business day.
-    expect(businessDaysBetween(MON - 2.5 * 86_400_000, MON + 0.5 * 86_400_000, config.businessDays)).toBeCloseTo(1);
+    expect(businessDaysBetween(MON - 2.5 * 86_400_000, MON + 0.5 * 86_400_000, config.calendar)).toBeCloseTo(1);
+  });
+  it("skips holidays", () => {
+    // Monday 00:00 → Thursday 00:00 with Wednesday 2026-03-04 a holiday.
+    expect(businessDaysBetween(MON, MON + 3 * 86_400_000, config.calendar)).toBeCloseTo(2);
   });
   it("is zero for a backwards span", () => {
-    expect(businessDaysBetween(MON + 1, MON, config.businessDays)).toBe(0);
+    expect(businessDaysBetween(MON + 1, MON, config.calendar)).toBe(0);
   });
   it("uses the configured timezone's local days", () => {
-    const colombo = { timezone: "Asia/Colombo", weekendDays: [5, 6] };
+    const colombo = { timezone: "Asia/Colombo", weekend: ["sat" as const, "sun" as const], holidays: [] };
     // Saturday 00:00 Colombo = Friday 18:30 UTC: Fri 18:30 → Sat 00:00 UTC is
     // 5.5 h of Friday in UTC, but all of it is Saturday in Colombo.
     const from = Date.UTC(2026, 2, 6, 18, 30);
     expect(businessDaysBetween(from, Date.UTC(2026, 2, 7), colombo)).toBe(0);
-    expect(businessDaysBetween(from, Date.UTC(2026, 2, 7), config.businessDays)).toBeCloseTo(5.5 / 24);
+    expect(businessDaysBetween(from, Date.UTC(2026, 2, 7), config.calendar)).toBeCloseTo(5.5 / 24);
   });
 });
 

@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from "vitest";
 import { derivePr } from "../src/subjects/pulls/derive";
-import { deriveIssues } from "../src/subjects/issues/derive";
+import { deriveIssues, issueTabs } from "../src/subjects/issues/derive";
 import { deriveDiscussions } from "../src/subjects/discussions/derive";
 import { listPeople } from "../src/app/listPeople";
 import { PERIODS } from "../src/core/stats";
@@ -49,7 +49,7 @@ describe("golden", () => {
   it("trends", async () => {
     const out = {
       prs: PERIODS.map((p) => computeTrends(history, config, now, p.key)),
-      issues: (["all", "bug", "improvement", "feature", "other"] as const).map((k) => computeIssueTrends(issues, config, now, "all", k)),
+      issues: ["all", ...issueTabs(config.issues!).map((t) => t.key)].map((k) => computeIssueTrends(issues, config, now, "all", k)),
       issues90d: computeIssueTrends(issues, config, now, "90d", "all"),
       discussions: ["all", ...Object.keys(config.discussions!.categories)].map((c) =>
         computeDiscussionTrends(discussions, config, now, "all", c),

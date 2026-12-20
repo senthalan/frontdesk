@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { businessDaysBetween } from "../../../core/calendar";
-import type { PrDeskConfig } from "../../../core/config";
+import type { DeskConfig } from "../../../core/config";
 import type { Outcome } from "../../../core/outcome";
 import { middleMedian as median } from "../../../core/stats";
-import { KIND_TABS, outcomeOrder, type IssueItem, type KindTab } from "../derive";
+import { outcomeOrder, projectInfo, roadmapProject, type IssueItem, type IssueTab } from "../derive";
 import type { IssueBoard } from "../files";
 import { Avatar, Chip, LIST_SORTS, OutcomePill, PAGE_SIZE, Pager, Pill, formatSpan, type ListSort } from "../../../ui/Parts";
 
@@ -33,8 +33,8 @@ export function Issues({
   // Already narrowed to the group, repo and kind tab.
   items: IssueItem[];
   board: IssueBoard | null;
-  config: PrDeskConfig;
-  tab: KindTab;
+  config: DeskConfig;
+  tab: IssueTab;
   outcome: string | null;
   onOutcome: (o: string | null) => void;
   sort: ListSort;
@@ -109,9 +109,8 @@ export function Issues({
     <div>
       {unreadable.length > 0 && (
         <div className="mb-4 border border-warn-border bg-warn-bg text-warn-fg rounded p-3 text-sm">
-          The sync couldn&apos;t read the {unreadable.map((p) => `${p.role} project (#${p.number})`).join(" and ")}, so
-          roadmap and triage status are unknown. Give the workflow a <code>PR_DESK_TOKEN</code> that can read organization
-          projects.
+          The sync couldn&apos;t read the {unreadable.map((p) => `${p.name} project (#${p.number})`).join(" and ")}, so
+          project status is unknown. Give the workflow a <code>DESK_TOKEN</code> that can read organization projects.
         </div>
       )}
 
@@ -236,16 +235,17 @@ export function IssueBadges({ issue }: { issue: IssueItem }) {
 type Tile = { label: string; value: string; sub?: string; hint?: string };
 
 function tilesFor(
-  tab: KindTab,
+  tab: IssueTab,
   items: IssueItem[],
   open: IssueItem[],
   board: IssueBoard | null,
-  config: PrDeskConfig,
+  config: DeskConfig,
   now: number,
 ): Tile[] {
   const since = now - WINDOW_MS;
   const count = (f: (i: IssueItem) => boolean) => String(open.filter(f).length);
   const openTile: Tile = { label: "Open", value: String(open.length) };
+  const project = tab.kinds.find((k) => k.project)?.project ?? null;
   const closeTile = (): Tile => {
     const closed = items.filter((i) => i.outcome.key === "closed_done" && Date.parse(i.closedAt!) >= since);
     const m = median(closed.map((i) => i.ageDays));
@@ -256,25 +256,25 @@ function tilesFor(
       hint: "From opening to closing as completed, for issues closed in the last 90 days",
     };
   };
-  if (tab === "bug") {
-    const first = board?.projects.find((p) => p.role === "triage")?.statusOptions[0];
+  if (tab.mode === "fix" && tab.kinds.some((k) => k.untriaged)) {
+    const first = projectInfo(board, project)?.statusOptions[0];
     return [
       openTile,
       closeTile(),
       {
         label: "Awaiting triage",
-        value: count((i) => i.outcome.key === "untriaged" || (!!first && i.outcome.key === `triage:${first}`)),
-        sub: first ? `not on the triage board, or in “${first}”` : "not on the triage board",
+        value: count((i) => i.outcome.key === "untriaged" || (!!first && i.outcome.key === `${project}:${first}`)),
+        sub: first ? `not on the ${project} board, or in “${first}”` : `not on the ${project} board`,
       },
     ];
   }
-  if (tab === "improvement") {
+  if (tab.mode === "fix") {
     return [openTile, closeTile(), { label: "Fix in review", value: count((i) => i.outcome.key === "fix_in_review"), sub: "an open PR closes it" }];
   }
-  if (tab === "feature") {
-    const roadmap = board?.projects.find((p) => p.role === "roadmap");
+  if (tab.mode === "roadmap") {
+    const roadmap = projectInfo(board, project ?? roadmapProject(config.issues!));
     const added = items.filter((i) => i.roadmapAddedAt && Date.parse(i.roadmapAddedAt) >= since);
-    const m = median(added.map((i) => businessDaysBetween(Date.parse(i.createdAt), Date.parse(i.roadmapAddedAt!), config.businessDays)));
+    const m = median(added.map((i) => businessDaysBetween(Date.parse(i.createdAt), Date.parse(i.roadmapAddedAt!), config.calendar)));
     return [
       openTile,
       {
@@ -293,6 +293,6 @@ function tilesFor(
   return [
     openTile,
     { label: "Needs a type", value: count((i) => i.outcome.key === "needs_type"), sub: "no issue type or kind label" },
-    { label: "Tasks", value: count((i) => i.kind === "task") },
+    ...tab.kinds.slice(0, 1).map((k) => ({ label: `${k.label ?? k.key}s`, value: count((i) => i.kind === k.key) })),
   ];
 }

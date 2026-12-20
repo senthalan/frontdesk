@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { COMMUNITY, groupLabel } from "../core/groups";
+import type { DeskConfig } from "../core/config";
 import { enabledSubjects } from "../subjects";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { formatRelative } from "../ui/Parts";
@@ -7,71 +8,91 @@ import { useDeskData } from "./data";
 import { DeskContext, type Desk, type Panel, type View } from "./desk";
 import { ChangesBar, GroupChangesProvider } from "./Groups";
 import { Panels } from "./Panels";
-import { readPref, readQuery, setQuery, writePref } from "./url";
+import { readQuery, setQuery } from "./url";
 
 // Views load on demand: the landing view's code comes first, the rest
 // (charts, issue and discussion lists, people) when they're opened.
 const VIEWS: Record<View, React.LazyExoticComponent<() => React.JSX.Element>> = {
+  overview: lazy(() => import("./Overview")),
   queue: lazy(() => import("../subjects/pulls/views/PullsView")),
   issues: lazy(() => import("../subjects/issues/views/IssuesView")),
   discussions: lazy(() => import("../subjects/discussions/views/DiscussionsView")),
-  trends: lazy(() => import("./TrendsView")),
+  insights: lazy(() => import("./InsightsView")),
   people: lazy(() => import("./PeopleView")),
+  about: lazy(() => import("./About")),
 };
+
+// The header tabs this config has, in order.
+function viewsFor(config: DeskConfig): { key: View; label: string }[] {
+  return [
+    { key: "overview", label: "Overview" },
+    ...enabledSubjects(config).map((s) => ({ key: s.view as View, label: s.label })),
+    { key: "insights", label: "Insights" },
+    ...(config.people.enabled ? [{ key: "people" as View, label: "People" }] : []),
+    { key: "about", label: "About" },
+  ];
+}
+
+const LANDING: Record<DeskConfig["site"]["landing"], View> = { overview: "overview", pulls: "queue", issues: "issues", discussions: "discussions" };
+
+// The view a link asks for. "trends" is Insights' old name and "board" a view
+// that was dropped; a queue filter without a view (the bookmarkable
+// `?reviewer=<login>`) still means the queue.
+function linkedView(): View | null {
+  const v = readQuery("view");
+  if (v === "trends") return "insights";
+  if (v === "board") return "queue";
+  if (v && v in VIEWS) return v as View;
+  if (!v && (readQuery("reviewer") || readQuery("stage"))) return "queue";
+  return null;
+}
 
 // Past this, the scheduled sync has probably stopped (GitHub pauses
 // schedules on inactive repos) — say so instead of showing stale data quietly.
 const STALE_MS = 3 * 60 * 60_000;
-const isView = (v: string | null): v is View => !!v && v in VIEWS;
 
 export function App() {
   const data = useDeskData();
-  const { snap, loadError, now } = data;
-  const config = snap?.config ?? null;
+  const { site, loadError, now } = data;
+  const config = site?.config ?? null;
 
-  const [view, setView] = useState<View>(() => {
-    // "board" was a view until it was dropped; old links fall back to the queue.
-    const v = readQuery("view") ?? readPref("prdesk.view");
-    return isView(v) ? v : "queue";
-  });
+  // null until chosen: then the config's landing view.
+  const [view, setView] = useState<View | null>(linkedView);
   const [groupChoice, setGroup] = useState<string | null>(readQuery("group"));
   const [repo, setRepo] = useState(readQuery("repo") ?? "");
   const [panel, setPanel] = useState<Panel>(null);
 
-  const group = groupChoice ?? config?.defaultView ?? COMMUNITY;
-  const views = useMemo(
-    () => (config ? [...enabledSubjects(config).map((s) => ({ key: s.view as View, label: s.label })), { key: "trends" as View, label: "Trends" }, { key: "people" as View, label: "People" }] : []),
-    [config],
-  );
-  // An old link to a view this desk doesn't have falls back to the queue.
-  const shownView: View = config && !views.some((v) => v.key === view) ? "queue" : view;
+  const group = groupChoice ?? config?.site.defaultGroup ?? COMMUNITY;
+  const views = useMemo(() => (config ? viewsFor(config) : []), [config]);
+  const landing = config ? LANDING[config.site.landing] : "overview";
+  // A link to a view this desk doesn't have falls back to the landing view.
+  const shownView: View = view && views.some((v) => v.key === view) ? view : landing;
 
   useEffect(() => {
-    if (config) document.title = config.title;
+    if (config) document.title = config.site.title;
   }, [config]);
 
   // Keep the shared filters in the URL; each view keeps its own keys.
   useEffect(() => {
     if (!config) return;
-    setQuery("group", group === config.defaultView ? null : group);
+    setQuery("group", group === config.site.defaultGroup ? null : group);
     setQuery("repo", repo || null);
-    setQuery("view", shownView === "queue" ? null : shownView);
-  }, [config, group, repo, shownView]);
+    setQuery("view", shownView === landing ? null : shownView);
+  }, [config, group, repo, shownView, landing]);
 
   const switchView = useCallback((v: View) => {
     setView(v);
-    writePref("prdesk.view", v);
     window.scrollTo({ top: 0 });
   }, []);
   const closePanel = useCallback(() => setPanel(null), []);
 
   const desk: Desk | null = useMemo(
     () =>
-      config && snap
+      config && site
         ? {
             ...data,
             config,
-            host: snap.host,
+            host: site.host,
             group,
             setGroup,
             repo,
@@ -82,33 +103,34 @@ export function App() {
             switchView,
           }
         : null,
-    [data, config, snap, group, repo, switchView],
+    [data, config, site, group, repo, switchView],
   );
 
-  if (!snap || !desk || !config) {
+  if (!site || !desk || !config) {
     return (
       <main className="min-h-screen px-6 py-16 max-w-xl mx-auto text-center">
-        <h1 className="text-xl font-semibold">PR desk</h1>
-        <p className="text-sm text-muted mt-2">{loadError ?? "Loading pull requests…"}</p>
+        <h1 className="text-xl font-semibold">Front desk</h1>
+        <p className="text-sm text-muted mt-2">{loadError ?? "Loading…"}</p>
       </main>
     );
   }
 
   const ViewComponent = VIEWS[shownView];
-  const configUrl = snap.host ? `https://github.com/${snap.host}/edit/main/pr-desk.config.json` : null;
-  const stale = now - Date.parse(snap.generatedAt) > STALE_MS;
+  const configUrl = site.host ? `https://github.com/${site.host}/edit/main/desk.config.json` : null;
+  const stale = now - Date.parse(site.generatedAt) > STALE_MS;
+  const reloadError = loadError ?? data.boardError;
 
   return (
     <DeskContext.Provider value={desk}>
-      <GroupChangesProvider config={config} host={snap.host}>
+      <GroupChangesProvider config={config} host={site.host}>
         <main className="min-h-screen px-4 sm:px-6 pt-6 pb-24 max-w-7xl mx-auto">
           <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
             <div className="min-w-0">
-              <h1 className="text-2xl font-semibold">{config.title}</h1>
-              <p className="text-sm text-muted mt-0.5">{config.description ?? "Open pull requests by whose turn it is"}</p>
+              <h1 className="text-2xl font-semibold">{config.site.title}</h1>
+              {config.site.description && <p className="text-sm text-muted mt-0.5">{config.site.description}</p>}
               <p className="text-xs text-muted mt-1 flex flex-wrap gap-x-3">
                 {config.repos.map((r) => (
-                  <a key={r} href={`https://github.com/${r}/pulls`} target="_blank" rel="noreferrer" className="font-mono hover:text-fg">
+                  <a key={r} href={`https://github.com/${r}`} target="_blank" rel="noreferrer" className="font-mono hover:text-fg">
                     {r}
                   </a>
                 ))}
@@ -129,8 +151,8 @@ export function App() {
                   </button>
                 ))}
               </nav>
-              <span className="text-xs text-muted" title={new Date(snap.generatedAt).toLocaleString()}>
-                Synced {formatRelative(snap.generatedAt)}
+              <span className="text-xs text-muted" title={new Date(site.generatedAt).toLocaleString()}>
+                Synced {formatRelative(site.generatedAt)}
               </span>
               <ThemeToggle />
             </div>
@@ -138,13 +160,13 @@ export function App() {
 
           {stale && (
             <div className="mb-4 border border-warn-border bg-warn-bg text-warn-fg rounded p-3 text-sm">
-              This data is from {new Date(snap.generatedAt).toLocaleString()}. The scheduled sync may have stopped; check the
+              This data is from {new Date(site.generatedAt).toLocaleString()}. The scheduled sync may have stopped; check the
               repository&apos;s Actions tab.
             </div>
           )}
-          {loadError && (
+          {reloadError && (
             <div className="mb-4 border border-warn-border bg-warn-bg text-warn-fg rounded p-3 text-sm">
-              Couldn&apos;t reload data: {loadError}. Showing what was loaded earlier.
+              Couldn&apos;t load data: {reloadError}. Showing what was loaded earlier, if anything.
             </div>
           )}
 
@@ -154,16 +176,16 @@ export function App() {
 
           <footer className="mt-10 pt-4 border-t border-border text-xs text-muted flex flex-wrap gap-x-4 gap-y-1">
             <span>
-              Waiting times are in business days ({config.businessDays.timezone}). Groups come from the member lists in the
-              config.
+              Times are in business days ({config.calendar.timezone}). Groups come from the member lists in the config. We
+              measure how the project responds, not individuals.
             </span>
             {configUrl && (
               <a href={configUrl} target="_blank" rel="noreferrer" className="underline hover:text-fg">
                 Edit configuration
               </a>
             )}
-            {snap.host && (
-              <a href={`https://github.com/${snap.host}`} target="_blank" rel="noreferrer" className="underline hover:text-fg">
+            {site.host && (
+              <a href={`https://github.com/${site.host}`} target="_blank" rel="noreferrer" className="underline hover:text-fg">
                 Source
               </a>
             )}

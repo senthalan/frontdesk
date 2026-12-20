@@ -2,7 +2,7 @@ name: Group request
 
 # Group changes made on the page (any side panel's Group line) go out as a
 # prefilled issue (the page is static and has no token). This turns that issue
-# into a PR that edits pr-desk.config.json; a maintainer still reviews and
+# into a PR that edits desk.config.json; a maintainer still reviews and
 # merges it.
 #
 # Needs Settings → Actions → General → Workflow permissions → "Allow GitHub
@@ -19,12 +19,12 @@ permissions:
   issues: write
 
 concurrency:
-  group: pr-desk-group-request
+  group: group-request
   cancel-in-progress: false
 
 jobs:
   request:
-    if: "startsWith(github.event.issue.title, 'pr-desk: add ')"
+    if: "startsWith(github.event.issue.title, 'frontdesk: add ') || startsWith(github.event.issue.title, 'pr-desk: add ')"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -46,7 +46,7 @@ jobs:
       - run: npm ci
 
       - id: edit
-        name: Edit pr-desk.config.json
+        name: Edit desk.config.json
         run: npx tsx cli/group-request.ts
 
       - name: Open or update the pull request
@@ -56,10 +56,10 @@ jobs:
           MESSAGE: ${{ steps.edit.outputs.message }}
         run: |
           npm run check-config
-          branch="pr-desk/group-request-$ISSUE"
+          branch="frontdesk/group-request-$ISSUE"
           body="$MESSAGE
 
-          Requested in #$ISSUE from the PR desk. Merging redeploys the site with the new group.
+          Requested in #$ISSUE from the front desk. Merging redeploys the site with the new group.
 
           Closes #$ISSUE"
           git config user.name "github-actions[bot]"

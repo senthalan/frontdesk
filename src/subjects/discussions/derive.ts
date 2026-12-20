@@ -6,7 +6,7 @@
 
 import { isBot } from "../../core/bots";
 import { businessDaysBetween } from "../../core/calendar";
-import type { DiscussionMode, PrDeskConfig } from "../../core/config";
+import type { DiscussionMode, DeskConfig } from "../../core/config";
 import { classifyAuthor, type GroupSource } from "../../core/groups";
 import type { Outcome } from "../../core/outcome";
 import type { IssueItem } from "../issues/derive";
@@ -58,7 +58,7 @@ const REASONS: Record<string, string> = { RESOLVED: "Resolved", OUTDATED: "Outda
 
 export function deriveDiscussions(
   board: DiscussionBoard | null,
-  config: PrDeskConfig,
+  config: DeskConfig,
   // Issues by id ("owner/name#n"); null when issues aren't tracked.
   issues: Map<string, IssueItem> | null,
   now: number,
@@ -122,14 +122,14 @@ export function deriveDiscussions(
       updatedAt: d.updatedAt,
       closedAt: d.closedAt,
       reason: d.stateReason ? REASONS[d.stateReason] ?? d.stateReason.toLowerCase() : null,
-      ageDays: businessDaysBetween(Date.parse(d.createdAt), end, config.businessDays),
+      ageDays: businessDaysBetween(Date.parse(d.createdAt), end, config.calendar),
       replyCount: others.length,
       repliers: Array.from(new Set(others.map((r) => r.author))),
       firstReplyAt: others[0]?.at ?? null,
       lastReplyAt: others.at(-1)?.at ?? null,
       answeredAt: d.answeredAt,
       answeredBy: d.answeredBy,
-      answerDays: d.answeredAt ? businessDaysBetween(Date.parse(d.createdAt), Date.parse(d.answeredAt), config.businessDays) : null,
+      answerDays: d.answeredAt ? businessDaysBetween(Date.parse(d.createdAt), Date.parse(d.answeredAt), config.calendar) : null,
       upvotes: d.upvotes,
       linked,
       otherRefs,

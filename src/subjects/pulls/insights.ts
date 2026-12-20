@@ -4,9 +4,10 @@
 
 import { isBot } from "../../core/bots";
 import { businessDaysBetween, monthKey } from "../../core/calendar";
-import type { PrDeskConfig } from "../../core/config";
+import type { DeskConfig } from "../../core/config";
 import { classifyAuthor, groupKeys } from "../../core/groups";
 import { PERIODS, median, quantile, type Period } from "../../core/stats";
+import { targetsOf } from "./derive";
 import type { HistoryFile, HistoryRow } from "./files";
 
 export type GroupStats = {
@@ -36,7 +37,7 @@ export type Trends = {
 
 export function computeTrends(
   history: HistoryFile,
-  config: PrDeskConfig,
+  config: DeskConfig,
   now: number,
   period: Period,
   repo: string | null = null,
@@ -44,6 +45,7 @@ export function computeTrends(
   const days = PERIODS.find((p) => p.key === period)?.days ?? null;
   const fromSec = days == null ? -Infinity : (now - days * 86_400_000) / 1000;
   const keys = groupKeys(config);
+  const targets = targetsOf(config);
   const groupOf = new Map<string, string>();
   const group = (author: string) => {
     let g = groupOf.get(author);
@@ -68,7 +70,7 @@ export function computeTrends(
       if (firstMergedAt == null || mergedAt < firstMergedAt) firstMergedAt = mergedAt;
       if (mergedAt < fromSec) continue;
       const g = group(author);
-      const m = monthKey(mergedAt, config.businessDays.timezone);
+      const m = monthKey(mergedAt, config.calendar.timezone);
       let mrow = months.get(m);
       if (!mrow) months.set(m, (mrow = { merged: {}, first: {} }));
       mrow.merged[g] = (mrow.merged[g] ?? 0) + 1;
@@ -81,7 +83,7 @@ export function computeTrends(
         a.merge.push(Math.max(0, mergedAt - created) / 3600);
         if (firstH != null) {
           a.first.push(firstH);
-          if (businessDaysBetween(created * 1000, firstAt! * 1000, config.businessDays) <= config.targets.firstReviewDays) a.within++;
+          if (businessDaysBetween(created * 1000, firstAt! * 1000, config.calendar) <= targets.firstReview) a.within++;
         }
       }
     }
@@ -147,7 +149,7 @@ function toMonthPr(repo: string, row: HistoryRow, group: string): MonthPr {
 // `group` is a group key, "community", or "all".
 export function mergedInMonth(
   history: HistoryFile,
-  config: PrDeskConfig,
+  config: DeskConfig,
   month: string,
   group: string,
   repo: string | null = null,
@@ -158,7 +160,7 @@ export function mergedInMonth(
     for (const row of h.rows) {
       const author = row[2];
       if (isBot(author, config.bots)) continue;
-      if (monthKey(row[4], config.businessDays.timezone) !== month) continue;
+      if (monthKey(row[4], config.calendar.timezone) !== month) continue;
       const g = classifyAuthor(author, config).group;
       if (group !== "all" && g !== group) continue;
       out.push(toMonthPr(r, row, g));
@@ -168,7 +170,7 @@ export function mergedInMonth(
 }
 
 // Every merged PR by one author, newest first.
-export function mergedByAuthor(history: HistoryFile, config: PrDeskConfig, login: string, repo: string | null = null): MonthPr[] {
+export function mergedByAuthor(history: HistoryFile, config: DeskConfig, login: string, repo: string | null = null): MonthPr[] {
   const l = login.toLowerCase();
   const g = classifyAuthor(login, config).group;
   const out: MonthPr[] = [];

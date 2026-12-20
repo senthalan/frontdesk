@@ -3,7 +3,7 @@ import { ALL, countByGroup, inGroup, inRepo, useDesk } from "../../../app/desk";
 import { GroupBar } from "../../../app/GroupBar";
 import { useUrlState } from "../../../app/url";
 import { TONE_CLASSES, formatHours, formatSpan } from "../../../ui/Parts";
-import { STAGE_HINTS, STAGE_LABELS, STAGE_ORDER, type DerivedPr, type Stage } from "../derive";
+import { STAGE_HINTS, STAGE_LABELS, STAGE_ORDER, targetsOf, type DerivedPr, type Stage } from "../derive";
 import { computeTrends } from "../insights";
 import { STAGE_TONE, reviewSide } from "./parts";
 import { Queue, type QueueSection } from "./Queue";
@@ -28,10 +28,11 @@ export default function PullsView() {
   const stage = (stageS || null) as Stage | null;
   const setStage = (s: Stage | null) => setStageS(s ?? "");
   // Remembered, so ?reviewer=<login> works as a personal queue.
-  const [reviewer, setReviewer] = useUrlState("reviewer", "", { pref: "prdesk.reviewer" });
+  const [reviewer, setReviewer] = useUrlState("reviewer", "", { pref: "desk.reviewer" });
   const [showDrafts, setShowDrafts] = useState(false);
   const [search, setSearch] = useState("");
 
+  const targets = targetsOf(config);
   const inScope = useMemo(() => inGroup(inRepo(prs, repo), group), [prs, repo, group]);
   const counts = useMemo(() => countByGroup(inRepo(prs, repo), (p) => p.stage !== "draft"), [prs, repo]);
 
@@ -118,7 +119,7 @@ export default function PullsView() {
           label="Past target"
           value={String(kpis.breach)}
           tone={kpis.breach > 0 ? "danger" : undefined}
-          hint={`First review ${config.targets.firstReviewDays}d · re-review ${config.targets.reReviewDays}d · merge ${config.targets.mergeDays}d (business days)`}
+          hint={`First review ${targets.firstReview}d · re-review ${targets.reReview}d · merge ${targets.merge}d (business days)`}
         />
         <Kpi
           label="Approved · conflicts"
@@ -131,8 +132,8 @@ export default function PullsView() {
           label="First response · 90d"
           value={stats?.p90FirstResponseH != null ? `p90 ${formatHours(stats.p90FirstResponseH)}` : "—"}
           sub={stats ? `median ${formatHours(stats.medianFirstResponseH)} · ${stats.merged} merged PRs` : history ? "no merged PRs" : "loading…"}
-          hint="Time from opening to the first review or comment by someone other than the author, for PRs merged in the last 90 days. See Trends for more."
-          onClick={() => switchView("trends")}
+          hint="Time from opening to the first review or comment by someone other than the author, for PRs merged in the last 90 days. See Insights for more."
+          onClick={() => switchView("insights")}
         />
       </section>
 

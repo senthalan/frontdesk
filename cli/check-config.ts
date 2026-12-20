@@ -1,30 +1,41 @@
-// Validates pr-desk.config.json without calling GitHub, and regenerates the
+// Validates desk.config.json without calling GitHub, and regenerates the
 // JSON Schema that editors use for autocomplete.
 //
-//   npm run check-config            validate
-//   npm run check-config -- --schema  also rewrite pr-desk.config.schema.json
+//   npm run check-config              validate
+//   npm run check-config -- --schema  also rewrite desk.config.schema.json
+//   npm run check-config -- --online  also check labels, issue types, projects
+//                                     and categories exist on GitHub (needs a
+//                                     token; findings are warnings)
 
 import { readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
 import { ConfigSchema, parseConfig } from "../src/core/config";
+import { checkOnline } from "./check-online";
 
-const file = process.env.PR_DESK_CONFIG ?? "pr-desk.config.json";
+const file = process.env.DESK_CONFIG ?? "desk.config.json";
 
 async function main() {
   if (process.argv.includes("--schema")) {
     const schema: any = z.toJSONSchema(ConfigSchema, { io: "input" });
-    schema.title = "pr-desk configuration";
+    schema.title = "frontdesk configuration";
     schema.properties = { $schema: { type: "string" }, ...schema.properties };
-    await writeFile("pr-desk.config.schema.json", JSON.stringify(schema, null, 2) + "\n");
-    console.log("Wrote pr-desk.config.schema.json");
+    await writeFile("desk.config.schema.json", JSON.stringify(schema, null, 2) + "\n");
+    console.log("Wrote desk.config.schema.json");
   }
   try {
     const config = parseConfig(JSON.parse(await readFile(file, "utf8")));
     const members = config.groups.reduce((n, g) => n + g.members.length, 0);
     console.log(
       `${file} is valid: ${config.repos.length} repo(s), ${config.groups.length} group(s) with ${members} pinned member(s), ` +
-        `timezone ${config.businessDays.timezone}.`,
+        `timezone ${config.calendar.timezone}.`,
     );
+    if (process.argv.includes("--online")) {
+      const warnings = await checkOnline(config);
+      // In Actions, ::warning:: shows on the run summary.
+      const prefix = process.env.GITHUB_ACTIONS ? "::warning::" : "  ! ";
+      for (const w of warnings) console.log(`${prefix}${w}`);
+      console.log(warnings.length ? `${warnings.length} warning(s) from GitHub.` : "Everything in the config exists on GitHub.");
+    }
   } catch (e: any) {
     if (e instanceof z.ZodError) {
       console.error(`${file} is invalid:`);

@@ -3,7 +3,7 @@
 // the group today's config puts them in. Pure, like derive.ts and trends.ts.
 
 import { isBot } from "../core/bots";
-import type { PrDeskConfig } from "../core/config";
+import type { DeskConfig } from "../core/config";
 import { classifyAuthor, type GroupSource } from "../core/groups";
 import type { HistoryFile } from "../subjects/pulls/files";
 import type { IssueItem } from "../subjects/issues/derive";
@@ -24,7 +24,7 @@ export type Person = {
 };
 
 export function listPeople(
-  config: PrDeskConfig,
+  config: DeskConfig,
   history: HistoryFile | null,
   openPrs: { author: string; repo: string; createdAt: string }[],
   repo: string | null = null,

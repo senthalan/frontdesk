@@ -4,10 +4,10 @@
 // opened and closed charts line up.
 
 import { businessDaysBetween, monthKey, monthRange } from "../../core/calendar";
-import type { PrDeskConfig } from "../../core/config";
+import type { DeskConfig } from "../../core/config";
 import { groupKeys } from "../../core/groups";
 import { add, bucketMedians, medianOrNull, periodStartSec, sec, type Period } from "../../core/stats";
-import type { IssueItem, KindTab } from "./derive";
+import type { IssueItem } from "./derive";
 
 export type IssueTrendStats = {
   opened: number;
@@ -17,10 +17,10 @@ export type IssueTrendStats = {
   // Share of closes that were not planned or duplicates.
   notPlannedShare: number | null;
   openNow: number;
-  // Bugs and improvements closed as done.
+  // Issues of fix kinds closed as done.
   medianCloseDays: number | null;
   closeN: number;
-  // Feature requests added to the roadmap project.
+  // Issues of roadmap kinds added to the roadmap project.
   medianRoadmapDays: number | null;
   roadmapN: number;
 };
@@ -38,13 +38,13 @@ export type IssueTrends = { byGroup: Record<string, IssueTrendStats>; months: Is
 
 export function computeIssueTrends(
   items: IssueItem[],
-  config: PrDeskConfig,
+  config: DeskConfig,
   now: number,
   period: Period,
-  kind: KindTab | "all",
+  kind: string, // a tab key, or "all"
 ): IssueTrends {
   const from = periodStartSec(now, period);
-  const tz = config.businessDays.timezone;
+  const tz = config.calendar.timezone;
   type Acc = { opened: number; closed: number; done: number; notPlanned: number; open: number; close: number[]; roadmap: number[] };
   const acc: Record<string, Acc> = {};
   const get = (k: string) => (acc[k] ??= { opened: 0, closed: 0, done: 0, notPlanned: 0, open: 0, close: [], roadmap: [] });
@@ -74,7 +74,7 @@ export function computeIssueTrends(
       const closed = sec(i.closedAt);
       const m = month(closed);
       const done = i.outcome.key === "closed_done";
-      const timed = done && (i.tab === "bug" || i.tab === "improvement");
+      const timed = done && i.mode === "fix";
       for (const g of groups) {
         const a = get(g);
         a.closed++;
@@ -90,9 +90,9 @@ export function computeIssueTrends(
         }
       }
     }
-    if (i.tab === "feature" && i.roadmapAddedAt && sec(i.roadmapAddedAt) >= from) {
+    if (i.mode === "roadmap" && i.roadmapAddedAt && sec(i.roadmapAddedAt) >= from) {
       const added = sec(i.roadmapAddedAt);
-      const d = businessDaysBetween(created * 1000, added * 1000, config.businessDays);
+      const d = businessDaysBetween(created * 1000, added * 1000, config.calendar);
       const m = month(added);
       for (const g of groups) {
         get(g).roadmap.push(d);
@@ -129,13 +129,13 @@ export function computeIssueTrends(
 // Issues opened or closed in one month, newest first.
 export function issuesInMonth(
   items: IssueItem[],
-  config: PrDeskConfig,
+  config: DeskConfig,
   month: string,
   which: "opened" | "closed",
   group: string,
-  kind: KindTab | "all",
+  kind: string, // a tab key, or "all"
 ): IssueItem[] {
-  const tz = config.businessDays.timezone;
+  const tz = config.calendar.timezone;
   const at = (i: IssueItem) => (which === "opened" ? i.createdAt : i.closedAt);
   return items
     .filter((i) => {

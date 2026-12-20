@@ -7,7 +7,8 @@
 // backfill of closed issues (closed/50 calls).
 
 import { isBot } from "../../core/bots";
-import type { PrDeskConfig, ProjectRefConfig } from "../../core/config";
+import type { DeskConfig, ProjectConfig } from "../../core/config";
+import { roadmapProject } from "./derive";
 import {
   ISSUE_BOARD_VERSION,
   ISSUE_HISTORY_VERSION,
@@ -25,20 +26,16 @@ const DETAIL_BATCH = 25;
 const BACKFILL_PAGES_PER_RUN = 120;
 const DAY_MS = 86_400_000;
 
-type ProjectTarget = ProjectRefConfig & { role: ProjectInfo["role"]; owner: string };
+type ProjectTarget = ProjectConfig & { name: string; owner: string };
 
 function splitRepo(repo: string): { owner: string; name: string } {
   const [owner, name] = repo.split("/");
   return { owner, name };
 }
 
-function targets(config: PrDeskConfig): ProjectTarget[] {
-  const issues = config.issues!;
+function targets(config: DeskConfig): ProjectTarget[] {
   const defaultOwner = splitRepo(config.repos[0]).owner;
-  const out: ProjectTarget[] = [];
-  if (issues.roadmap) out.push({ ...issues.roadmap, role: "roadmap", owner: issues.roadmap.owner ?? defaultOwner });
-  if (issues.triage) out.push({ ...issues.triage, role: "triage", owner: issues.triage.owner ?? defaultOwner });
-  return out;
+  return Object.entries(config.issues!.projects).map(([name, p]) => ({ ...p, name, owner: p.owner ?? defaultOwner }));
 }
 
 // Read each configured project once: its title and status options, and
@@ -47,7 +44,7 @@ function targets(config: PrDeskConfig): ProjectTarget[] {
 async function probeProjects(gql: Gql, list: ProjectTarget[]): Promise<ProjectInfo[]> {
   const out: ProjectInfo[] = [];
   for (const t of list) {
-    const base = { role: t.role, owner: t.owner, number: t.project, title: null, url: null, statusOptions: [] as string[] };
+    const base = { name: t.name, owner: t.owner, number: t.number, title: null, url: null, statusOptions: [] as string[] };
     const q = `query($owner: String!, $number: Int!) { ${RATE}
       repositoryOwner(login: $owner) { ... on ProjectV2Owner { projectV2(number: $number) {
         title url public
@@ -55,11 +52,11 @@ async function probeProjects(gql: Gql, list: ProjectTarget[]): Promise<ProjectIn
       } } } }`;
     let p: any;
     try {
-      const res: any = await runQuery(gql, `project ${t.owner}#${t.project}`, q, { owner: t.owner, number: t.project });
+      const res: any = await runQuery(gql, `project ${t.owner}#${t.number}`, q, { owner: t.owner, number: t.number });
       p = res?.repositoryOwner?.projectV2;
     } catch (e: any) {
       const msg = e?.errors?.[0]?.message ?? e?.message ?? String(e);
-      console.warn(`  ! ${t.role} project ${t.owner}#${t.project}: ${msg}`);
+      console.warn(`  ! project ${t.name} (${t.owner}#${t.number}): ${msg}`);
       out.push({ ...base, ok: false, error: "This token can't read the project" });
       continue;
     }
@@ -69,7 +66,7 @@ async function probeProjects(gql: Gql, list: ProjectTarget[]): Promise<ProjectIn
     }
     if (!p.public) {
       throw new Error(
-        `issues.${t.role}: project ${t.owner}#${t.project} is private. The page is public, so only public projects can be used.`,
+        `issues.projects.${t.name}: project ${t.owner}#${t.number} is private. The page is public, so only public projects can be used.`,
       );
     }
     const status = (p.fields?.nodes ?? []).find((f: any) => f?.name === t.statusField);
@@ -95,7 +92,7 @@ function keepItems(nodes: any[], readable: ProjectTarget[]): RawProjectItem[] {
     const p = n?.project;
     if (!p?.public || !n.createdAt) continue;
     const t = readable.find(
-      (r) => r.project === p.number && ownerLogin(p)?.toLowerCase() === r.owner.toLowerCase(),
+      (r) => r.number === p.number && ownerLogin(p)?.toLowerCase() === r.owner.toLowerCase(),
     );
     if (!t) continue;
     const wanted = new Set([t.statusField, ...t.fields]);
@@ -155,7 +152,7 @@ function mapIssue(repo: string, n: any, bots: string[], readable: ProjectTarget[
   };
 }
 
-async function fetchOpenIssues(gql: Gql, repo: string, config: PrDeskConfig, readable: ProjectTarget[]): Promise<RawIssue[]> {
+async function fetchOpenIssues(gql: Gql, repo: string, config: DeskConfig, readable: ProjectTarget[]): Promise<RawIssue[]> {
   const { owner, name } = splitRepo(repo);
   const numbers = await listOpenNumbers(gql, owner, name, "issues");
   const fields = openFields(readable.length > 0);
@@ -191,7 +188,7 @@ async function updateIssueHistory(
   gql: Gql,
   repo: string,
   prev: RepoIssueHistory | undefined,
-  config: PrDeskConfig,
+  config: DeskConfig,
   roadmap: ProjectTarget | undefined,
   openNumbers: Set<number>,
 ): Promise<RepoIssueHistory> {
@@ -269,14 +266,15 @@ async function updateIssueHistory(
 
 export async function syncIssues(
   gql: Gql,
-  config: PrDeskConfig,
+  config: DeskConfig,
   now: string,
   prevHistory: IssueHistoryFile | null,
 ): Promise<{ board: IssueBoard; history: IssueHistoryFile }> {
   const list = targets(config);
   const projects = await probeProjects(gql, list);
-  const readable = list.filter((t) => projects.find((p) => p.role === t.role)?.ok);
-  const roadmap = readable.find((t) => t.role === "roadmap");
+  const readable = list.filter((t) => projects.find((p) => p.name === t.name)?.ok);
+  const roadmapName = roadmapProject(config.issues!);
+  const roadmap = readable.find((t) => t.name === roadmapName);
   const prev = prevHistory?.version === ISSUE_HISTORY_VERSION ? prevHistory.repos : {};
 
   const open: RawIssue[] = [];

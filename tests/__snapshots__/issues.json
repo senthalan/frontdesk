@@ -3,7 +3,7 @@
   "id": "thunder-id/thunderid#141",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "open",
    "label": "Open",
@@ -20,7 +20,7 @@
   "id": "thunder-id/thunderid#158",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "open",
    "label": "Open",
@@ -37,7 +37,7 @@
   "id": "thunder-id/thunderid#161",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "open",
    "label": "Open",
@@ -54,7 +54,7 @@
   "id": "thunder-id/thunderid#167",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "needs_type",
    "label": "Needs a type",
@@ -71,7 +71,7 @@
   "id": "thunder-id/thunderid#239",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "open",
    "label": "Open",
@@ -90,7 +90,7 @@
   "id": "thunder-id/thunderid#255",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "open",
    "label": "Open",
@@ -107,7 +107,7 @@
   "id": "thunder-id/thunderid#271",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "needs_type",
    "label": "Needs a type",
@@ -124,7 +124,7 @@
   "id": "thunder-id/thunderid#272",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "needs_type",
    "label": "Needs a type",
@@ -141,7 +141,7 @@
   "id": "thunder-id/thunderid#360",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "needs_type",
    "label": "Needs a type",
@@ -158,7 +158,7 @@
   "id": "thunder-id/thunderid#361",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "task",
    "label": "Task",
@@ -175,7 +175,7 @@
   "id": "thunder-id/thunderid#443",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "needs_type",
    "label": "Needs a type",
@@ -192,7 +192,7 @@
   "id": "thunder-id/thunderid#478",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "not_on_roadmap",
    "label": "Not on roadmap",
@@ -209,7 +209,7 @@
   "id": "thunder-id/thunderid#524",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "not_on_roadmap",
    "label": "Not on roadmap",
@@ -226,7 +226,7 @@
   "id": "thunder-id/thunderid#600",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "task",
    "label": "Task",
@@ -243,7 +243,7 @@
   "id": "thunder-id/thunderid#614",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -260,7 +260,7 @@
   "id": "thunder-id/thunderid#659",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "task",
    "label": "Task",
@@ -277,7 +277,7 @@
   "id": "thunder-id/thunderid#896",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "not_on_roadmap",
    "label": "Not on roadmap",
@@ -294,7 +294,7 @@
   "id": "thunder-id/thunderid#897",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "task",
    "label": "Task",
@@ -311,7 +311,7 @@
   "id": "thunder-id/thunderid#992",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "not_on_roadmap",
    "label": "Not on roadmap",
@@ -328,7 +328,7 @@
   "id": "thunder-id/thunderid#1073",
   "group": "community",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -345,7 +345,7 @@
   "id": "thunder-id/thunderid#1079",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -362,7 +362,7 @@
   "id": "thunder-id/thunderid#1114",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "not_on_roadmap",
    "label": "Not on roadmap",
@@ -379,7 +379,7 @@
   "id": "thunder-id/thunderid#1199",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -396,7 +396,7 @@
   "id": "thunder-id/thunderid#1207",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "task",
    "label": "Task",
@@ -413,7 +413,7 @@
   "id": "thunder-id/thunderid#1617",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Define",
    "label": "Roadmap · In Define",
@@ -430,7 +430,7 @@
   "id": "thunder-id/thunderid#1696",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -449,7 +449,7 @@
   "id": "thunder-id/thunderid#1969",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -466,7 +466,7 @@
   "id": "thunder-id/thunderid#2017",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Development",
    "label": "Roadmap · In Development",
@@ -485,7 +485,7 @@
   "id": "thunder-id/thunderid#2037",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:Backlog",
    "label": "Roadmap · Backlog",
@@ -504,7 +504,7 @@
   "id": "thunder-id/thunderid#2456",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:On Hold",
    "label": "Roadmap · On Hold",
@@ -521,7 +521,7 @@
   "id": "thunder-id/thunderid#2484",
   "group": "community",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:Backlog",
    "label": "Roadmap · Backlog",
@@ -538,7 +538,7 @@
   "id": "thunder-id/thunderid#2651",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:Triaged",
    "label": "Triaged",
@@ -555,7 +555,7 @@
   "id": "thunder-id/thunderid#2690",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -572,7 +572,7 @@
   "id": "thunder-id/thunderid#2926",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -589,7 +589,7 @@
   "id": "thunder-id/thunderid#3089",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:Backlog",
    "label": "Roadmap · Backlog",
@@ -606,7 +606,7 @@
   "id": "thunder-id/thunderid#3110",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Development",
    "label": "Roadmap · In Development",
@@ -625,7 +625,7 @@
   "id": "thunder-id/thunderid#3156",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:Triaged",
    "label": "Triaged",
@@ -644,7 +644,7 @@
   "id": "thunder-id/thunderid#3228",
   "group": "community",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Development",
    "label": "Roadmap · In Development",
@@ -661,7 +661,7 @@
   "id": "thunder-id/thunderid#3229",
   "group": "community",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:Backlog",
    "label": "Roadmap · Backlog",
@@ -678,7 +678,7 @@
   "id": "thunder-id/thunderid#3363",
   "group": "community",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "untriaged",
    "label": "Not on triage board",
@@ -695,7 +695,7 @@
   "id": "thunder-id/thunderid#3387",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:Backlog",
    "label": "Roadmap · Backlog",
@@ -712,7 +712,7 @@
   "id": "thunder-id/thunderid#3394",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Development",
    "label": "Roadmap · In Development",
@@ -731,7 +731,7 @@
   "id": "thunder-id/thunderid#3400",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Development",
    "label": "Roadmap · In Development",
@@ -750,7 +750,7 @@
   "id": "thunder-id/thunderid#3420",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -769,7 +769,7 @@
   "id": "thunder-id/thunderid#3434",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:Triaged",
    "label": "Triaged",
@@ -786,7 +786,7 @@
   "id": "thunder-id/thunderid#3463",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:Triaged",
    "label": "Triaged",
@@ -803,7 +803,7 @@
   "id": "thunder-id/thunderid#3517",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "untriaged",
    "label": "Not on triage board",
@@ -820,7 +820,7 @@
   "id": "thunder-id/thunderid#3565",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:Triaged",
    "label": "Triaged",
@@ -839,7 +839,7 @@
   "id": "thunder-id/thunderid#3880",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:On Hold",
    "label": "Roadmap · On Hold",
@@ -856,7 +856,7 @@
   "id": "thunder-id/thunderid#4005",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:In Progress",
    "label": "In Progress",
@@ -873,7 +873,7 @@
   "id": "thunder-id/thunderid#4315",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "untriaged",
    "label": "Not on triage board",
@@ -890,7 +890,7 @@
   "id": "thunder-id/thunderid#4774",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:In Progress",
    "label": "In Progress",
@@ -909,7 +909,7 @@
   "id": "thunder-id/thunderid#4905",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:In Progress",
    "label": "In Progress",
@@ -926,7 +926,7 @@
   "id": "thunder-id/thunderid#4909",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "untriaged",
    "label": "Not on triage board",
@@ -946,7 +946,7 @@
   "id": "thunder-id/thunderid#4910",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "untriaged",
    "label": "Not on triage board",
@@ -966,7 +966,7 @@
   "id": "thunder-id/thunderid#4961",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:In Progress",
    "label": "In Progress",
@@ -983,7 +983,7 @@
   "id": "thunder-id/thunderid#5107",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -1000,7 +1000,7 @@
   "id": "thunder-id/thunderid#5112",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -1020,7 +1020,7 @@
   "id": "thunder-id/thunderid#5158",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Define",
    "label": "Roadmap · In Define",
@@ -1037,7 +1037,7 @@
   "id": "thunder-id/thunderid#5160",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Define",
    "label": "Roadmap · In Define",
@@ -1054,7 +1054,7 @@
   "id": "thunder-id/thunderid#5161",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Define",
    "label": "Roadmap · In Define",
@@ -1071,7 +1071,7 @@
   "id": "thunder-id/thunderid#5163",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Define",
    "label": "Roadmap · In Define",
@@ -1088,7 +1088,7 @@
   "id": "thunder-id/thunderid#5276",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "triage:In Progress",
    "label": "In Progress",
@@ -1105,7 +1105,7 @@
   "id": "thunder-id/thunderid#5438",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:On Hold",
    "label": "Roadmap · On Hold",
@@ -1122,7 +1122,7 @@
   "id": "thunder-id/thunderid#5465",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Design",
    "label": "Roadmap · In Design",
@@ -1139,7 +1139,7 @@
   "id": "thunder-id/thunderid#5625",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:On Hold",
    "label": "Roadmap · On Hold",
@@ -1156,7 +1156,7 @@
   "id": "thunder-id/thunderid#5714",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -1173,7 +1173,7 @@
   "id": "thunder-id/thunderid#7025",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -1190,7 +1190,7 @@
   "id": "thunder-id/thunderid#7051",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -1207,7 +1207,7 @@
   "id": "thunder-id/thunderid#7101",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -1224,7 +1224,7 @@
   "id": "thunder-id/thunderid#7117",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "fix_in_review",
    "label": "Fix in review",
@@ -1243,7 +1243,7 @@
   "id": "thunder-id/thunderid#7122",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -1260,7 +1260,7 @@
   "id": "thunder-id/thunderid#7123",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "triage:To Triage",
    "label": "To Triage",
@@ -1277,7 +1277,7 @@
   "id": "thunder-id/thunderid#7309",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:",
    "label": "On roadmap",
@@ -1294,7 +1294,7 @@
   "id": "thunder-id/thunderid#7310",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "roadmap:In Design",
    "label": "Roadmap · In Design",
@@ -1311,7 +1311,7 @@
   "id": "thunder-id/thunderid#54",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1328,7 +1328,7 @@
   "id": "thunder-id/thunderid#59",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_not_planned",
    "label": "Closed · not planned",
@@ -1345,7 +1345,7 @@
   "id": "thunder-id/thunderid#49",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1362,7 +1362,7 @@
   "id": "thunder-id/thunderid#51",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1379,7 +1379,7 @@
   "id": "thunder-id/thunderid#50",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1396,7 +1396,7 @@
   "id": "thunder-id/thunderid#79",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1413,7 +1413,7 @@
   "id": "thunder-id/thunderid#78",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1430,7 +1430,7 @@
   "id": "thunder-id/thunderid#81",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1447,7 +1447,7 @@
   "id": "thunder-id/thunderid#97",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1464,7 +1464,7 @@
   "id": "thunder-id/thunderid#120",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -1481,7 +1481,7 @@
   "id": "thunder-id/thunderid#83",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1498,7 +1498,7 @@
   "id": "thunder-id/thunderid#174",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1515,7 +1515,7 @@
   "id": "thunder-id/thunderid#175",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1532,7 +1532,7 @@
   "id": "thunder-id/thunderid#176",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -1549,7 +1549,7 @@
   "id": "thunder-id/thunderid#177",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1566,7 +1566,7 @@
   "id": "thunder-id/thunderid#179",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1583,7 +1583,7 @@
   "id": "thunder-id/thunderid#178",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1600,7 +1600,7 @@
   "id": "thunder-id/thunderid#137",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1617,7 +1617,7 @@
   "id": "thunder-id/thunderid#140",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1634,7 +1634,7 @@
   "id": "thunder-id/thunderid#203",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1651,7 +1651,7 @@
   "id": "thunder-id/thunderid#82",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1668,7 +1668,7 @@
   "id": "thunder-id/thunderid#241",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1685,7 +1685,7 @@
   "id": "thunder-id/thunderid#243",
   "group": "community",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -1702,7 +1702,7 @@
   "id": "thunder-id/thunderid#240",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -1719,7 +1719,7 @@
   "id": "thunder-id/thunderid#208",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1736,7 +1736,7 @@
   "id": "thunder-id/thunderid#290",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1753,7 +1753,7 @@
   "id": "thunder-id/thunderid#296",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1770,7 +1770,7 @@
   "id": "thunder-id/thunderid#287",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1787,7 +1787,7 @@
   "id": "thunder-id/thunderid#278",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1804,7 +1804,7 @@
   "id": "thunder-id/thunderid#214",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1821,7 +1821,7 @@
   "id": "thunder-id/thunderid#329",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1838,7 +1838,7 @@
   "id": "thunder-id/thunderid#334",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1855,7 +1855,7 @@
   "id": "thunder-id/thunderid#346",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -1872,7 +1872,7 @@
   "id": "thunder-id/thunderid#345",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1889,7 +1889,7 @@
   "id": "thunder-id/thunderid#373",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -1906,7 +1906,7 @@
   "id": "thunder-id/thunderid#367",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1923,7 +1923,7 @@
   "id": "thunder-id/thunderid#370",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1940,7 +1940,7 @@
   "id": "thunder-id/thunderid#386",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -1957,7 +1957,7 @@
   "id": "thunder-id/thunderid#53",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -1974,7 +1974,7 @@
   "id": "thunder-id/thunderid#324",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -1991,7 +1991,7 @@
   "id": "thunder-id/thunderid#6567",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2008,7 +2008,7 @@
   "id": "thunder-id/thunderid#6307",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2025,7 +2025,7 @@
   "id": "thunder-id/thunderid#2409",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2044,7 +2044,7 @@
   "id": "thunder-id/thunderid#3107",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2063,7 +2063,7 @@
   "id": "thunder-id/thunderid#3108",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2082,7 +2082,7 @@
   "id": "thunder-id/thunderid#3109",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2101,7 +2101,7 @@
   "id": "thunder-id/thunderid#6020",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2118,7 +2118,7 @@
   "id": "thunder-id/thunderid#5869",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2135,7 +2135,7 @@
   "id": "thunder-id/thunderid#6561",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2152,7 +2152,7 @@
   "id": "thunder-id/thunderid#6559",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2169,7 +2169,7 @@
   "id": "thunder-id/thunderid#6025",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2186,7 +2186,7 @@
   "id": "thunder-id/thunderid#5548",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2203,7 +2203,7 @@
   "id": "thunder-id/thunderid#5870",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2220,7 +2220,7 @@
   "id": "thunder-id/thunderid#5891",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2237,7 +2237,7 @@
   "id": "thunder-id/thunderid#6662",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2254,7 +2254,7 @@
   "id": "thunder-id/thunderid#5830",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2273,7 +2273,7 @@
   "id": "thunder-id/thunderid#5871",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2290,7 +2290,7 @@
   "id": "thunder-id/thunderid#6678",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2307,7 +2307,7 @@
   "id": "thunder-id/thunderid#6465",
   "group": "community",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2324,7 +2324,7 @@
   "id": "thunder-id/thunderid#6671",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_not_planned",
    "label": "Closed · not planned",
@@ -2341,7 +2341,7 @@
   "id": "thunder-id/thunderid#5872",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2358,7 +2358,7 @@
   "id": "thunder-id/thunderid#6108",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2375,7 +2375,7 @@
   "id": "thunder-id/thunderid#6109",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2392,7 +2392,7 @@
   "id": "thunder-id/thunderid#6111",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2409,7 +2409,7 @@
   "id": "thunder-id/thunderid#6110",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2426,7 +2426,7 @@
   "id": "thunder-id/thunderid#6706",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2443,7 +2443,7 @@
   "id": "thunder-id/thunderid#6721",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2460,7 +2460,7 @@
   "id": "thunder-id/thunderid#6723",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2477,7 +2477,7 @@
   "id": "thunder-id/thunderid#6740",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2494,7 +2494,7 @@
   "id": "thunder-id/thunderid#6733",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2511,7 +2511,7 @@
   "id": "thunder-id/thunderid#6441",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2528,7 +2528,7 @@
   "id": "thunder-id/thunderid#6432",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2545,7 +2545,7 @@
   "id": "thunder-id/thunderid#5420",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2562,7 +2562,7 @@
   "id": "thunder-id/thunderid#6423",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2579,7 +2579,7 @@
   "id": "thunder-id/thunderid#6748",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2598,7 +2598,7 @@
   "id": "thunder-id/thunderid#6471",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2615,7 +2615,7 @@
   "id": "thunder-id/thunderid#6784",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_not_planned",
    "label": "Closed · not planned",
@@ -2632,7 +2632,7 @@
   "id": "thunder-id/thunderid#6785",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_not_planned",
    "label": "Closed · not planned",
@@ -2649,7 +2649,7 @@
   "id": "thunder-id/thunderid#6770",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_not_planned",
    "label": "Closed · not planned",
@@ -2666,7 +2666,7 @@
   "id": "thunder-id/thunderid#5156",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2686,7 +2686,7 @@
   "id": "thunder-id/thunderid#4281",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2703,7 +2703,7 @@
   "id": "thunder-id/thunderid#5153",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2720,7 +2720,7 @@
   "id": "thunder-id/thunderid#5439",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2739,7 +2739,7 @@
   "id": "thunder-id/thunderid#5159",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2759,7 +2759,7 @@
   "id": "thunder-id/thunderid#5861",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2776,7 +2776,7 @@
   "id": "thunder-id/thunderid#5904",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2793,7 +2793,7 @@
   "id": "thunder-id/thunderid#5996",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2810,7 +2810,7 @@
   "id": "thunder-id/thunderid#5997",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2827,7 +2827,7 @@
   "id": "thunder-id/thunderid#5998",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2844,7 +2844,7 @@
   "id": "thunder-id/thunderid#5999",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2861,7 +2861,7 @@
   "id": "thunder-id/thunderid#6162",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -2878,7 +2878,7 @@
   "id": "thunder-id/thunderid#6683",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2895,7 +2895,7 @@
   "id": "thunder-id/thunderid#6824",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2912,7 +2912,7 @@
   "id": "thunder-id/thunderid#6317",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -2929,7 +2929,7 @@
   "id": "thunder-id/thunderid#5842",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2946,7 +2946,7 @@
   "id": "thunder-id/thunderid#5122",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2965,7 +2965,7 @@
   "id": "thunder-id/thunderid#6042",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2982,7 +2982,7 @@
   "id": "thunder-id/thunderid#6040",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -2999,7 +2999,7 @@
   "id": "thunder-id/thunderid#6834",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3016,7 +3016,7 @@
   "id": "thunder-id/thunderid#4037",
   "group": "community",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3033,7 +3033,7 @@
   "id": "thunder-id/thunderid#3346",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3050,7 +3050,7 @@
   "id": "thunder-id/thunderid#4027",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3067,7 +3067,7 @@
   "id": "thunder-id/thunderid#6614",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3084,7 +3084,7 @@
   "id": "thunder-id/thunderid#6868",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3101,7 +3101,7 @@
   "id": "thunder-id/thunderid#6877",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3118,7 +3118,7 @@
   "id": "thunder-id/thunderid#6849",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3135,7 +3135,7 @@
   "id": "thunder-id/thunderid#6816",
   "group": "community",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3152,7 +3152,7 @@
   "id": "thunder-id/thunderid#6908",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3171,7 +3171,7 @@
   "id": "thunder-id/thunderid#6905",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3188,7 +3188,7 @@
   "id": "thunder-id/thunderid#6935",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3205,7 +3205,7 @@
   "id": "thunder-id/thunderid#6939",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3222,7 +3222,7 @@
   "id": "thunder-id/thunderid#6940",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3239,7 +3239,7 @@
   "id": "thunder-id/thunderid#6941",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3256,7 +3256,7 @@
   "id": "thunder-id/thunderid#6942",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3273,7 +3273,7 @@
   "id": "thunder-id/thunderid#6943",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3290,7 +3290,7 @@
   "id": "thunder-id/thunderid#6944",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3307,7 +3307,7 @@
   "id": "thunder-id/thunderid#6856",
   "group": "community",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3324,7 +3324,7 @@
   "id": "thunder-id/thunderid#4396",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3343,7 +3343,7 @@
   "id": "thunder-id/thunderid#5137",
   "group": "mosip",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3360,7 +3360,7 @@
   "id": "thunder-id/thunderid#4352",
   "group": "community",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3377,7 +3377,7 @@
   "id": "thunder-id/thunderid#4911",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3394,7 +3394,7 @@
   "id": "thunder-id/thunderid#3947",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3414,7 +3414,7 @@
   "id": "thunder-id/thunderid#5888",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3431,7 +3431,7 @@
   "id": "thunder-id/thunderid#6021",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3448,7 +3448,7 @@
   "id": "thunder-id/thunderid#4869",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3465,7 +3465,7 @@
   "id": "thunder-id/thunderid#4917",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3485,7 +3485,7 @@
   "id": "thunder-id/thunderid#6579",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3502,7 +3502,7 @@
   "id": "thunder-id/thunderid#5213",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3519,7 +3519,7 @@
   "id": "thunder-id/thunderid#7001",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3536,7 +3536,7 @@
   "id": "thunder-id/thunderid#6890",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3553,7 +3553,7 @@
   "id": "thunder-id/thunderid#6991",
   "group": "community",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3570,7 +3570,7 @@
   "id": "thunder-id/thunderid#6490",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3589,7 +3589,7 @@
   "id": "thunder-id/thunderid#7004",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3606,7 +3606,7 @@
   "id": "thunder-id/thunderid#5583",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3623,7 +3623,7 @@
   "id": "thunder-id/thunderid#6277",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3640,7 +3640,7 @@
   "id": "thunder-id/thunderid#7073",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3659,7 +3659,7 @@
   "id": "thunder-id/thunderid#6780",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3676,7 +3676,7 @@
   "id": "thunder-id/thunderid#6754",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3693,7 +3693,7 @@
   "id": "thunder-id/thunderid#7074",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3712,7 +3712,7 @@
   "id": "thunder-id/thunderid#6213",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3729,7 +3729,7 @@
   "id": "thunder-id/thunderid#6230",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3746,7 +3746,7 @@
   "id": "thunder-id/thunderid#2024",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3765,7 +3765,7 @@
   "id": "thunder-id/thunderid#7058",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3784,7 +3784,7 @@
   "id": "thunder-id/thunderid#5741",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3803,7 +3803,7 @@
   "id": "thunder-id/thunderid#5745",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3822,7 +3822,7 @@
   "id": "thunder-id/thunderid#2530",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3839,7 +3839,7 @@
   "id": "thunder-id/thunderid#7109",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3858,7 +3858,7 @@
   "id": "thunder-id/thunderid#6715",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3875,7 +3875,7 @@
   "id": "thunder-id/thunderid#7112",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3892,7 +3892,7 @@
   "id": "thunder-id/thunderid#5988",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3909,7 +3909,7 @@
   "id": "thunder-id/thunderid#6054",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -3926,7 +3926,7 @@
   "id": "thunder-id/thunderid#5470",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3943,7 +3943,7 @@
   "id": "thunder-id/thunderid#3230",
   "group": "community",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3960,7 +3960,7 @@
   "id": "thunder-id/thunderid#7095",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -3977,7 +3977,7 @@
   "id": "thunder-id/thunderid#5162",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -3994,7 +3994,7 @@
   "id": "thunder-id/thunderid#6112",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4011,7 +4011,7 @@
   "id": "thunder-id/thunderid#3399",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4028,7 +4028,7 @@
   "id": "thunder-id/thunderid#6790",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -4045,7 +4045,7 @@
   "id": "thunder-id/thunderid#6488",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4062,7 +4062,7 @@
   "id": "thunder-id/thunderid#5894",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -4079,7 +4079,7 @@
   "id": "thunder-id/thunderid#6184",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4096,7 +4096,7 @@
   "id": "thunder-id/thunderid#7120",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4113,7 +4113,7 @@
   "id": "thunder-id/thunderid#7157",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4130,7 +4130,7 @@
   "id": "thunder-id/thunderid#7168",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4147,7 +4147,7 @@
   "id": "thunder-id/thunderid#6249",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4164,7 +4164,7 @@
   "id": "thunder-id/thunderid#6151",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4181,7 +4181,7 @@
   "id": "thunder-id/thunderid#7033",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4198,7 +4198,7 @@
   "id": "thunder-id/thunderid#2096",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4217,7 +4217,7 @@
   "id": "thunder-id/thunderid#1714",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4236,7 +4236,7 @@
   "id": "thunder-id/thunderid#2421",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4253,7 +4253,7 @@
   "id": "thunder-id/thunderid#4654",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4272,7 +4272,7 @@
   "id": "thunder-id/thunderid#7046",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4289,7 +4289,7 @@
   "id": "thunder-id/thunderid#7170",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4306,7 +4306,7 @@
   "id": "thunder-id/thunderid#7192",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4323,7 +4323,7 @@
   "id": "thunder-id/thunderid#6979",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4340,7 +4340,7 @@
   "id": "thunder-id/thunderid#7107",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4357,7 +4357,7 @@
   "id": "thunder-id/thunderid#6852",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4374,7 +4374,7 @@
   "id": "thunder-id/thunderid#4610",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4391,7 +4391,7 @@
   "id": "thunder-id/thunderid#3661",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4408,7 +4408,7 @@
   "id": "thunder-id/thunderid#6857",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4425,7 +4425,7 @@
   "id": "thunder-id/thunderid#6888",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4442,7 +4442,7 @@
   "id": "thunder-id/thunderid#6498",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4459,7 +4459,7 @@
   "id": "thunder-id/thunderid#7171",
   "group": "community",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4476,7 +4476,7 @@
   "id": "thunder-id/thunderid#3786",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4493,7 +4493,7 @@
   "id": "thunder-id/thunderid#7130",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4510,7 +4510,7 @@
   "id": "thunder-id/thunderid#7237",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4527,7 +4527,7 @@
   "id": "thunder-id/thunderid#7044",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4544,7 +4544,7 @@
   "id": "thunder-id/thunderid#7078",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4561,7 +4561,7 @@
   "id": "thunder-id/thunderid#6623",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -4578,7 +4578,7 @@
   "id": "thunder-id/thunderid#6635",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -4595,7 +4595,7 @@
   "id": "thunder-id/thunderid#5431",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4612,7 +4612,7 @@
   "id": "thunder-id/thunderid#6617",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -4629,7 +4629,7 @@
   "id": "thunder-id/thunderid#7187",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4646,7 +4646,7 @@
   "id": "thunder-id/thunderid#7061",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4663,7 +4663,7 @@
   "id": "thunder-id/thunderid#6829",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4680,7 +4680,7 @@
   "id": "thunder-id/thunderid#7200",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4697,7 +4697,7 @@
   "id": "thunder-id/thunderid#7145",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4714,7 +4714,7 @@
   "id": "thunder-id/thunderid#7223",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4731,7 +4731,7 @@
   "id": "thunder-id/thunderid#7308",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_not_planned",
    "label": "Closed · not planned",
@@ -4748,7 +4748,7 @@
   "id": "thunder-id/thunderid#7297",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4765,7 +4765,7 @@
   "id": "thunder-id/thunderid#1361",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4784,7 +4784,7 @@
   "id": "thunder-id/thunderid#7311",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4801,7 +4801,7 @@
   "id": "thunder-id/thunderid#7314",
   "group": "mosip",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4818,7 +4818,7 @@
   "id": "thunder-id/thunderid#7319",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4835,7 +4835,7 @@
   "id": "thunder-id/thunderid#5873",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4852,7 +4852,7 @@
   "id": "thunder-id/thunderid#6528",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4869,7 +4869,7 @@
   "id": "thunder-id/thunderid#4966",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4886,7 +4886,7 @@
   "id": "thunder-id/thunderid#7352",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4903,7 +4903,7 @@
   "id": "thunder-id/thunderid#7322",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4920,7 +4920,7 @@
   "id": "thunder-id/thunderid#6682",
   "group": "wso2",
   "kind": "feature",
-  "tab": "feature",
+  "tab": "features",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · delivered",
@@ -4937,7 +4937,7 @@
   "id": "thunder-id/thunderid#7328",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -4954,7 +4954,7 @@
   "id": "thunder-id/thunderid#7134",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4971,7 +4971,7 @@
   "id": "thunder-id/thunderid#5218",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -4990,7 +4990,7 @@
   "id": "thunder-id/thunderid#6921",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5009,7 +5009,7 @@
   "id": "thunder-id/thunderid#5706",
   "group": "mosip",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5028,7 +5028,7 @@
   "id": "thunder-id/thunderid#5631",
   "group": "wso2",
   "kind": "task",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5045,7 +5045,7 @@
   "id": "thunder-id/thunderid#6869",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5062,7 +5062,7 @@
   "id": "thunder-id/thunderid#7332",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_not_planned",
    "label": "Closed · not planned",
@@ -5079,7 +5079,7 @@
   "id": "thunder-id/thunderid#7357",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5096,7 +5096,7 @@
   "id": "thunder-id/thunderid#7423",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5113,7 +5113,7 @@
   "id": "thunder-id/thunderid#7358",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5130,7 +5130,7 @@
   "id": "thunder-id/thunderid#6158",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5147,7 +5147,7 @@
   "id": "thunder-id/thunderid#7067",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5164,7 +5164,7 @@
   "id": "thunder-id/thunderid#6838",
   "group": "wso2",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5181,7 +5181,7 @@
   "id": "thunder-id/thunderid#7390",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5198,7 +5198,7 @@
   "id": "thunder-id/thunderid#6094",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5215,7 +5215,7 @@
   "id": "thunder-id/thunderid#7447",
   "group": "community",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5232,7 +5232,7 @@
   "id": "thunder-id/thunderid#7292",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5249,7 +5249,7 @@
   "id": "thunder-id/thunderid#7228",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5266,7 +5266,7 @@
   "id": "thunder-id/thunderid#6704",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5283,7 +5283,7 @@
   "id": "thunder-id/thunderid#7140",
   "group": "wso2",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5300,7 +5300,7 @@
   "id": "thunder-id/thunderid#7431",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5317,7 +5317,7 @@
   "id": "thunder-id/thunderid#7470",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5334,7 +5334,7 @@
   "id": "thunder-id/thunderid#7275",
   "group": "community",
   "kind": "improvement",
-  "tab": "improvement",
+  "tab": "improvements",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5351,7 +5351,7 @@
   "id": "thunder-id/thunderid#7478",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5368,7 +5368,7 @@
   "id": "thunder-id/thunderid#5235",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5387,7 +5387,7 @@
   "id": "thunder-id/thunderid#7454",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5404,7 +5404,7 @@
   "id": "thunder-id/thunderid#7453",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",
@@ -5421,7 +5421,7 @@
   "id": "thunder-id/thunderid#7528",
   "group": "community",
   "kind": "unclassified",
-  "tab": "other",
+  "tab": "others",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · done",
@@ -5438,7 +5438,7 @@
   "id": "thunder-id/thunderid#7054",
   "group": "wso2",
   "kind": "bug",
-  "tab": "bug",
+  "tab": "bugs",
   "outcome": {
    "key": "closed_done",
    "label": "Closed · fixed",

@@ -1,10 +1,22 @@
 {
-  "$schema": "../pr-desk.config.schema.json",
-  "title": "ThunderID PR desk",
-  "description": "Open pull requests to ThunderID, by whose turn it is. Community contributions first.",
+  "$schema": "../desk.config.schema.json",
+  "site": {
+    "title": "ThunderID Front Desk",
+    "description": "How ThunderID responds to its community: pull requests by whose turn it is, issues and discussions by where they ended up.",
+    "landing": "overview",
+    "defaultGroup": "community"
+  },
   "repos": [
     "thunder-id/thunderid"
   ],
+  "calendar": {
+    "timezone": "Asia/Colombo",
+    "weekend": [
+      "sat",
+      "sun"
+    ],
+    "holidays": []
+  },
   "groups": [
     {
       "key": "wso2",
@@ -86,33 +98,95 @@
     "label": "Community",
     "members": []
   },
-  "defaultView": "community",
-  "targets": {
-    "firstReviewDays": 2,
-    "reReviewDays": 2,
-    "mergeDays": 1
-  },
-  "businessDays": {
-    "timezone": "Asia/Colombo",
-    "weekendDays": [
-      5,
-      6
-    ]
-  },
   "bots": [
     "thunder-automation-bot"
   ],
-  "issues": {
-    "roadmap": {
-      "project": 6,
-      "statusField": "Status",
-      "fields": ["Define Status", "Track", "Adopter"],
-      "rejectedValues": ["Rejected"]
-    },
-    "triage": {
-      "project": 4,
-      "statusField": "Status"
+  "pulls": {
+    "targets": {
+      "firstReview": 2,
+      "reReview": 2,
+      "merge": 1
     }
+  },
+  "issues": {
+    "projects": {
+      "roadmap": {
+        "number": 6,
+        "statusField": "Status",
+        "fields": [
+          "Define Status",
+          "Track",
+          "Adopter"
+        ],
+        "rejectedValues": [
+          "Rejected"
+        ]
+      },
+      "triage": {
+        "number": 4,
+        "statusField": "Status"
+      }
+    },
+    "kinds": [
+      {
+        "key": "bug",
+        "tab": "Bugs",
+        "mode": "fix",
+        "types": [
+          "Bug"
+        ],
+        "labels": [
+          "Type/Bug",
+          "bug"
+        ],
+        "project": "triage",
+        "untriaged": true
+      },
+      {
+        "key": "improvement",
+        "tab": "Improvements",
+        "mode": "fix",
+        "labels": [
+          "Type/Improvement",
+          "enhancement"
+        ],
+        "project": "triage",
+        "closedLabel": "Closed · done"
+      },
+      {
+        "key": "feature",
+        "tab": "Features",
+        "mode": "roadmap",
+        "types": [
+          "Feature"
+        ],
+        "labels": [
+          "Type/New Feature"
+        ],
+        "project": "roadmap"
+      },
+      {
+        "key": "task",
+        "tab": "Others",
+        "mode": "plain",
+        "label": "Task",
+        "types": [
+          "Task"
+        ],
+        "labels": [
+          "Type/Task"
+        ]
+      },
+      {
+        "key": "question",
+        "tab": "Others",
+        "mode": "plain",
+        "label": "Question",
+        "labels": [
+          "Type/Question"
+        ]
+      }
+    ]
   },
   "discussions": {
     "categories": {
@@ -121,5 +195,8 @@
       "General": "list",
       "Q&A": "answer"
     }
+  },
+  "people": {
+    "enabled": true
   }
 }

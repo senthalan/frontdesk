@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import type { PrDeskConfig } from "../core/config";
+import type { DeskConfig } from "../core/config";
 import { COMMUNITY, groupLabel } from "../core/groups";
-import { median } from "../core/stats";
 import type { Person } from "./listPeople";
 import type { DerivedPr } from "../subjects/pulls/derive";
 import type { HistoryFile } from "../subjects/pulls/files";
@@ -10,7 +9,7 @@ import { StagePill } from "../subjects/pulls/views/parts";
 import type { IssueItem } from "../subjects/issues/derive";
 import type { DiscussionItem } from "../subjects/discussions/derive";
 import { GroupField, useGroupChanges } from "./Groups";
-import { Avatar, OutcomePill, Pill, formatHours } from "../ui/Parts";
+import { Avatar, OutcomePill, Pill } from "../ui/Parts";
 import { SidePanel } from "../ui/SidePanel";
 
 const SHOWN = 50;
@@ -63,7 +62,7 @@ export function People({
   onOpen,
 }: {
   people: Person[];
-  config: PrDeskConfig;
+  config: DeskConfig;
   group: string; // tab: a group key or "community"
   issues: Tracked;
   discussions: Tracked;
@@ -136,7 +135,7 @@ function PeopleSection({
   title: string;
   hint: string;
   people: Person[];
-  config: PrDeskConfig;
+  config: DeskConfig;
   changes: Record<string, string>;
   columns: typeof COLUMNS;
   loading: { issues: boolean; discussions: boolean };
@@ -254,7 +253,7 @@ export function PersonDrawer({
 }: {
   person: Person;
   history: HistoryFile | null;
-  config: PrDeskConfig;
+  config: DeskConfig;
   openPrs: DerivedPr[];
   repo: string | null;
   // This person's issues and discussions; null when not tracked or loading.
@@ -271,7 +270,6 @@ export function PersonDrawer({
   const mine = (discussions ?? []).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const { login } = person;
   const prs = useMemo(() => (history ? mergedByAuthor(history, config, login, repo) : []), [history, config, login, repo]);
-  const responses = prs.flatMap((p) => (p.firstResponseH == null ? [] : [p.firstResponseH]));
 
   return (
     <SidePanel label={`@${login}`} onClose={onClose}>
@@ -300,10 +298,6 @@ export function PersonDrawer({
             <dd className="text-xs">{day(prs[prs.length - 1].mergedAt)}</dd>
             <dt className="text-muted">Last merged</dt>
             <dd className="text-xs">{day(prs[0].mergedAt)}</dd>
-            <dt className="text-muted">Time to merge</dt>
-            <dd className="text-xs">median {formatHours(median(prs.map((p) => p.timeToMergeH)))}</dd>
-            <dt className="text-muted">First response</dt>
-            <dd className="text-xs">median {formatHours(median(responses))}</dd>
           </>
         )}
         {issues && (
@@ -346,6 +340,9 @@ export function PersonDrawer({
         </>
       )}
 
+      {openIssues.length > 0 && (
+        <ItemList title="Open issues" items={openIssues} config={config} onOpen={onOpenIssue} sub={(i) => <OutcomePill outcome={i.outcome} />} />
+      )}
       {prs.length > 0 && (
         <>
           <h3 className="mt-6 mb-2 text-sm font-semibold">Merged pull requests</h3>
@@ -360,7 +357,7 @@ export function PersonDrawer({
                     {p.title}
                   </span>
                   <span className="block text-xs text-muted">
-                    merged {day(p.mergedAt)} · took {formatHours(p.timeToMergeH)}
+                    merged {day(p.mergedAt)}
                   </span>
                 </button>
               </li>
@@ -370,9 +367,6 @@ export function PersonDrawer({
         </>
       )}
 
-      {openIssues.length > 0 && (
-        <ItemList title="Open issues" items={openIssues} config={config} onOpen={onOpenIssue} sub={(i) => <OutcomePill outcome={i.outcome} />} />
-      )}
       {closedIssues.length > 0 && (
         <ItemList
           title="Closed issues"
@@ -423,7 +417,7 @@ function ItemList<T extends { id: string; repo: string; number: number; title: s
 }: {
   title: string;
   items: T[];
-  config: PrDeskConfig;
+  config: DeskConfig;
   onOpen: (id: string) => void;
   sub: (item: T) => React.ReactNode;
 }) {

@@ -1,6 +1,7 @@
 // Fetches everything the desk shows and writes it under public/data/:
-//   pr-board.json        what the page reads first: open PRs and the config
-//   history.json         every merged PR, compact (Trends, People)
+//   config.json          the parsed config; the page reads it first
+//   pr-board.json        open PRs           (unless `"pulls": false`)
+//   history.json         every merged PR, compact (Insights, People)
 //   state.json           conflict tracking carried to the next run
 //   issue-board.json     open issues        (config `issues`)
 //   issue-history.json   every closed issue (config `issues`)
@@ -12,7 +13,8 @@
 
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { parseConfig, type PrDeskConfig } from "../src/core/config";
+import { parseConfig, type DeskConfig } from "../src/core/config";
+import { CONFIG_FILE_VERSION, type PublishedConfig } from "../src/core/published";
 import { SNAPSHOT_VERSION, type HistoryFile, type Snapshot, type SyncState } from "../src/subjects/pulls/files";
 import type { IssueHistoryFile } from "../src/subjects/issues/files";
 import { syncPulls } from "../src/subjects/pulls/sync";
@@ -20,7 +22,7 @@ import { syncIssues } from "../src/subjects/issues/sync";
 import { syncDiscussions } from "../src/subjects/discussions/sync";
 import { client, usage } from "./github";
 
-const CONFIG_FILE = process.env.PR_DESK_CONFIG ?? "pr-desk.config.json";
+const CONFIG_FILE = process.env.DESK_CONFIG ?? "desk.config.json";
 const OUT_DIR = path.join("public", "data");
 const out = (f: string) => path.join(OUT_DIR, f);
 
@@ -41,7 +43,7 @@ async function writeJson(file: string, value: unknown) {
 
 async function main() {
   const t0 = Date.now();
-  const config: PrDeskConfig = parseConfig(JSON.parse(await readFile(CONFIG_FILE, "utf8")));
+  const config: DeskConfig = parseConfig(JSON.parse(await readFile(CONFIG_FILE, "utf8")));
   const gql = client();
   const now = new Date().toISOString();
 
@@ -55,28 +57,34 @@ async function main() {
   issuesSync?.catch(() => {});
   discussionsSync?.catch(() => {});
 
-  const pulls = await syncPulls(gql, config, now, {
-    state: await readJson<SyncState>(out("state.json")),
-    history: await readJson<HistoryFile>(out("history.json")),
-  });
-  const snapshot: Snapshot = {
-    version: SNAPSHOT_VERSION,
+  const site: PublishedConfig = {
+    version: CONFIG_FILE_VERSION,
     generatedAt: now,
     host: process.env.GITHUB_REPOSITORY ?? null,
     config,
-    open: pulls.open,
   };
-  await writeJson(out("pr-board.json"), snapshot);
-  await writeJson(out("state.json"), pulls.state);
-  await writeJson(out("history.json"), pulls.history);
+  await writeJson(out("config.json"), site);
 
   let note = "";
+  if (config.pulls !== false) {
+    const pulls = await syncPulls(gql, config, now, {
+      state: await readJson<SyncState>(out("state.json")),
+      history: await readJson<HistoryFile>(out("history.json")),
+    });
+    const snapshot: Snapshot = { version: SNAPSHOT_VERSION, generatedAt: now, open: pulls.open };
+    await writeJson(out("pr-board.json"), snapshot);
+    await writeJson(out("state.json"), pulls.state);
+    await writeJson(out("history.json"), pulls.history);
+    const merged = Object.values(pulls.history.repos).reduce((n, h) => n + h.rows.length, 0);
+    note = `${pulls.open.length} open PRs, ${merged} merged in history`;
+  }
+
   if (issuesSync) {
     const { board, history } = await issuesSync;
     await writeJson(out("issue-board.json"), board);
     await writeJson(out("issue-history.json"), history);
     const closed = Object.values(history.repos).reduce((n, h) => n + h.rows.length, 0);
-    note = `, ${board.open.length} open and ${closed} closed issues`;
+    note += `, ${board.open.length} open and ${closed} closed issues`;
   }
   if (discussionsSync) {
     const board = await discussionsSync;
@@ -84,10 +92,9 @@ async function main() {
     note += `, ${board.discussions.length} discussions`;
   }
 
-  const merged = Object.values(pulls.history.repos).reduce((n, h) => n + h.rows.length, 0);
   const { calls, lastRemaining } = usage();
   console.log(
-    `Wrote ${OUT_DIR}: ${pulls.open.length} open PRs, ${merged} merged in history${note} ` +
+    `Wrote ${OUT_DIR}: ${note.replace(/^, /, "")} ` +
       `— ${calls} API calls in ${((Date.now() - t0) / 1000).toFixed(1)}s` +
       (lastRemaining != null ? `, ${lastRemaining} left this hour` : ""),
   );

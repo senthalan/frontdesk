@@ -1,9 +1,8 @@
-// Shape of public/data/pr-board.json — written by cli/sync.ts, read by
-// the browser. Everything the page needs is in this one file.
+// Shapes of the pull-request files under public/data/, written by
+// cli/sync.ts and read by the page.
 
-import type { PrDeskConfig } from "../../core/config";
-
-export const SNAPSHOT_VERSION = 4;
+// pr-board.json — every open PR. The config is in config.json.
+export const SNAPSHOT_VERSION = 5;
 
 export type RawPrEvent =
   | { kind: "commit"; at: string; merge: boolean }
@@ -41,10 +40,6 @@ export type RawPr = {
 export type Snapshot = {
   version: typeof SNAPSHOT_VERSION;
   generatedAt: string;
-  // "owner/name" of the repo hosting this desk (from GITHUB_REPOSITORY in CI),
-  // used for "edit the config" links.
-  host: string | null;
-  config: PrDeskConfig;
   open: RawPr[];
 };
 

@@ -3,7 +3,7 @@
 // threading props through App.
 
 import { createContext, useContext } from "react";
-import type { PrDeskConfig } from "../core/config";
+import type { DeskConfig } from "../core/config";
 import type { MonthPr } from "../subjects/pulls/insights";
 import type { DeskData } from "./data";
 
@@ -18,11 +18,12 @@ export type Panel =
   | { kind: "discussion"; id: string }
   | null;
 
-export type View = "queue" | "issues" | "discussions" | "trends" | "people";
+export type View = "overview" | "queue" | "issues" | "discussions" | "insights" | "people" | "about";
 
 export type Desk = DeskData & {
-  config: PrDeskConfig;
+  config: DeskConfig;
   host: string | null;
+  // "owner/name" of the repo hosting the desk, when known.
   // A group key, "community" or "all".
   group: string;
   setGroup: (g: string) => void;

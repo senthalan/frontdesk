@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { businessDaysBetween } from "../../../core/calendar";
-import type { PrDeskConfig } from "../../../core/config";
+import type { DeskConfig } from "../../../core/config";
 import type { Outcome } from "../../../core/outcome";
 import { middleMedian as median } from "../../../core/stats";
 import { OUTCOME_ORDER, type DiscussionItem } from "../derive";
@@ -30,7 +30,7 @@ export function Discussions({
 }: {
   // Already narrowed to the group, repo and category.
   items: DiscussionItem[];
-  config: PrDeskConfig;
+  config: DeskConfig;
   category: string;
   outcome: string | null;
   onOutcome: (o: string | null) => void;
@@ -214,11 +214,11 @@ function tilesFor(
   mode: DiscussionItem["mode"],
   items: DiscussionItem[],
   open: DiscussionItem[],
-  config: PrDeskConfig,
+  config: DeskConfig,
   now: number,
 ): Tile[] {
   const since = now - WINDOW_MS;
-  const bd = (from: string, to: string) => businessDaysBetween(Date.parse(from), Date.parse(to), config.businessDays);
+  const bd = (from: string, to: string) => businessDaysBetween(Date.parse(from), Date.parse(to), config.calendar);
   const openTile: Tile = { label: "Open", value: String(open.length) };
   if (mode === "answer") {
     const answered = items.filter((d) => d.answeredAt && Date.parse(d.answeredAt) >= since);

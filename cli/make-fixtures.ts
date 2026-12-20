@@ -5,6 +5,8 @@
 // only do that on purpose.
 //
 //   GITHUB_TOKEN=$(gh auth token) npm run sync && npx tsx cli/make-fixtures.ts
+//
+// fixtures/config.json is kept by hand (it mirrors desk.config.json).
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { derivePr } from "../src/subjects/pulls/derive";
@@ -13,6 +15,7 @@ import { deriveIssues } from "../src/subjects/issues/derive";
 import type { IssueBoard, IssueHistoryFile } from "../src/subjects/issues/files";
 import { deriveDiscussions } from "../src/subjects/discussions/derive";
 import type { DiscussionBoard } from "../src/subjects/discussions/files";
+import type { PublishedConfig } from "../src/core/published";
 
 const read = <T>(f: string) => JSON.parse(readFileSync(`public/data/${f}`, "utf8")) as T;
 const write = (f: string, v: unknown) => writeFileSync(`fixtures/${f}`, JSON.stringify(v, null, 1) + "\n");
@@ -30,7 +33,7 @@ function pick<T>(items: T[], key: (x: T) => string, per = PER): T[] {
 
 const snap = read<Snapshot>("pr-board.json");
 const now = Date.parse(snap.generatedAt);
-const config = snap.config;
+const config = read<PublishedConfig>("config.json").config;
 const prs = pick(snap.open, (p) => {
   const d = derivePr(p, { now, config });
   return `${d.stage}:${d.sla}`;

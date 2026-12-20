@@ -1,10 +1,12 @@
 // Loads the published data files and derives everything the views show.
-// The PR board loads first; history, issues and discussions load when a view
-// that shows them asks (`need`), so the queue never waits on them. Everything
+// config.json loads first (it says which subjects exist), then the PR board;
+// history, issues and discussions load when a view that shows them asks
+// (`need`), so the landing view never waits on them. Everything
 // is re-read every few minutes and re-derived every minute, so wait times
 // keep ticking between syncs.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { CONFIG_FILE_VERSION, type PublishedConfig } from "../core/published";
 import { derivePr, type DerivedPr } from "../subjects/pulls/derive";
 import { HISTORY_VERSION, SNAPSHOT_VERSION, type HistoryFile, type Snapshot } from "../subjects/pulls/files";
 import { deriveIssues, type IssueItem } from "../subjects/issues/derive";
@@ -41,8 +43,10 @@ function usePeriodic(on: boolean, load: () => Promise<void>) {
 export type Need = "history" | "issues" | "discussions";
 
 export type DeskData = {
-  snap: Snapshot | null;
+  site: PublishedConfig | null;
   loadError: string | null;
+  board: Snapshot | null;
+  boardError: string | null;
   now: number;
   prs: DerivedPr[];
   history: HistoryFile | null;
@@ -62,8 +66,10 @@ export type DeskData = {
 };
 
 export function useDeskData(): DeskData {
-  const [snap, setSnap] = useState<Snapshot | null>(null);
+  const [site, setSite] = useState<PublishedConfig | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [snap, setSnap] = useState<Snapshot | null>(null);
+  const [boardError, setBoardError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [wanted, setWanted] = useState<Record<Need, boolean>>({ history: false, issues: false, discussions: false });
   const [history, setHistory] = useState<HistoryFile | null>(null);
@@ -74,13 +80,21 @@ export function useDeskData(): DeskData {
   const [discussionBoard, setDiscussionBoard] = useState<DiscussionBoard | null>(null);
   const [discussionError, setDiscussionError] = useState<string | null>(null);
 
-  const loadBoard = useCallback(async () => {
+  const loadSite = useCallback(async () => {
     try {
-      const j = await fetchJson<Snapshot>("pr-board.json", SNAPSHOT_VERSION, "data");
-      setSnap(j);
+      setSite(await fetchJson<PublishedConfig>("config.json", CONFIG_FILE_VERSION, "data"));
       setLoadError(null);
     } catch (e) {
       setLoadError(e instanceof DataError && e.message.startsWith("no data") ? "No data yet — the first sync hasn't run." : message(e));
+    }
+  }, []);
+
+  const loadBoard = useCallback(async () => {
+    try {
+      setSnap(await fetchJson<Snapshot>("pr-board.json", SNAPSHOT_VERSION, "pull request data"));
+      setBoardError(null);
+    } catch (e) {
+      setBoardError(message(e));
     }
   }, []);
 
@@ -118,12 +132,14 @@ export function useDeskData(): DeskData {
     }
   }, []);
 
-  const config = snap?.config ?? null;
+  const config = site?.config ?? null;
+  const pullsOn = !!config && config.pulls !== false;
   const issuesOn = !!config?.issues;
   const discussionsOn = !!config?.discussions;
 
-  usePeriodic(true, loadBoard);
-  usePeriodic(wanted.history, loadHistory);
+  usePeriodic(true, loadSite);
+  usePeriodic(pullsOn, loadBoard);
+  usePeriodic(wanted.history && pullsOn, loadHistory);
   usePeriodic(wanted.issues && issuesOn, loadIssues);
   usePeriodic(wanted.discussions && discussionsOn, loadDiscussions);
 
@@ -144,7 +160,7 @@ export function useDeskData(): DeskData {
     });
   }, []);
 
-  const prs = useMemo(() => (snap ? snap.open.map((p) => derivePr(p, { now, config: snap.config })) : []), [snap, now]);
+  const prs = useMemo(() => (snap && config ? snap.open.map((p) => derivePr(p, { now, config })) : []), [snap, config, now]);
   const issues = useMemo(
     () => (config?.issues && issueBoard ? deriveIssues(issueBoard, issueHistory, config, now) : []),
     [config, issueBoard, issueHistory, now],
@@ -156,8 +172,10 @@ export function useDeskData(): DeskData {
   );
 
   return {
-    snap,
+    site,
     loadError,
+    board: snap,
+    boardError,
     now,
     prs,
     history,

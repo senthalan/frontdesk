@@ -1,7 +1,7 @@
 // public/data/issue-board.json — open issues, written only when the config
 // has an `issues` block. Loaded by the page when the Issues view opens.
 
-export const ISSUE_BOARD_VERSION = 1;
+export const ISSUE_BOARD_VERSION = 2;
 
 // An item on one of the configured (public) projects. Items on any other
 // project never reach this file.
@@ -32,9 +32,10 @@ export type RawIssue = {
 
 // What the sync learned about a configured project. `ok` is false when the
 // token couldn't read it (the built-in Actions token can't read org
-// projects); the page then shows roadmap/triage status as unknown.
+// projects); the page then shows the project's status as unknown.
 export type ProjectInfo = {
-  role: "roadmap" | "triage";
+  // The project's name in config `issues.projects`.
+  name: string;
   owner: string;
   number: number;
   ok: boolean;

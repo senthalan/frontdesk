@@ -7,7 +7,7 @@
 // (merged/50 calls).
 
 import { isBot } from "../../core/bots";
-import type { PrDeskConfig } from "../../core/config";
+import type { DeskConfig } from "../../core/config";
 import { MERGE_HEADLINE } from "./derive";
 import { HISTORY_VERSION, type HistoryFile, type HistoryRow, type RawPr, type RawPrEvent, type RepoHistory, type SyncState } from "./files";
 import { RATE, fetchByNumber, listOpenNumbers, runQuery, type Gql } from "../../../cli/github";
@@ -259,7 +259,7 @@ function applyState(prs: RawPr[], prev: SyncState): SyncState {
 
 export async function syncPulls(
   gql: Gql,
-  config: PrDeskConfig,
+  config: DeskConfig,
   now: string,
   prev: { state: SyncState | null; history: HistoryFile | null },
 ): Promise<{ open: RawPr[]; state: SyncState; history: HistoryFile }> {

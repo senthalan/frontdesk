@@ -4,7 +4,7 @@
 
 import { isBot } from "../../core/bots";
 import { DAY_MS, businessDaysBetween } from "../../core/calendar";
-import type { PrDeskConfig } from "../../core/config";
+import type { DeskConfig, PullsConfig } from "../../core/config";
 import { classifyAuthor, type GroupSource } from "../../core/groups";
 import type { RawPr, RawPrEvent } from "./files";
 
@@ -69,6 +69,12 @@ export type DerivedPr = {
   timeline: RawPrEvent[];
 };
 
+// Review targets in business days. Only read while PRs are tracked; the
+// fallback keeps types simple when `pulls` is false.
+export function targetsOf(config: DeskConfig): PullsConfig["targets"] {
+  return config.pulls === false ? { firstReview: 2, reReview: 2, merge: 1 } : config.pulls.targets;
+}
+
 export const STAGE_ORDER: Stage[] = [
   "new",
   "on_author",
@@ -123,11 +129,12 @@ function slaFor(days: number | null, limit: number | null): SlaState | null {
 
 export type DeriveContext = {
   now: number;
-  config: PrDeskConfig;
+  config: DeskConfig;
 };
 
 export function derivePr(pr: RawPr, ctx: DeriveContext): DerivedPr {
   const { config } = ctx;
+  const targets = targetsOf(config);
   const bot = (l: string | null | undefined) => isBot(l, config.bots);
   const authorL = pr.author.toLowerCase();
   const isAuthor = (l: string | null | undefined) => !!l && l.toLowerCase() === authorL;
@@ -202,7 +209,7 @@ export function derivePr(pr: RawPr, ctx: DeriveContext): DerivedPr {
     stage = "approved_conflict";
     turn = pr.maintainerCanModify ? "team" : "author";
     since = maxIso([approvedAt, pr.conflictSince]);
-    slaDays = config.targets.mergeDays;
+    slaDays = targets.merge;
   } else if (conflicting) {
     stage = "conflict";
     turn = "author";
@@ -211,18 +218,18 @@ export function derivePr(pr: RawPr, ctx: DeriveContext): DerivedPr {
     stage = "approved";
     turn = "maintainer";
     since = maxIso([approvedAt, pr.conflictResolvedAt]);
-    slaDays = config.targets.mergeDays;
+    slaDays = targets.merge;
   } else if (!hasReview) {
     stage = "new";
     turn = "reviewer";
     since = maxIso([pr.createdAt, readyAt]);
-    slaDays = config.targets.firstReviewDays;
+    slaDays = targets.firstReview;
   } else if (lastAuthorAt && (!lastReviewerAt || lastAuthorAt > lastReviewerAt)) {
     stage = "updated";
     turn = "reviewer";
     // The ball moved at the author's first action after the last review.
     since = minIso(updatesAfter(lastReviewerAt).map((e) => e.at)) ?? lastAuthorAt;
-    slaDays = config.targets.reReviewDays;
+    slaDays = targets.reReview;
   } else {
     stage = "on_author";
     turn = "author";
@@ -235,7 +242,7 @@ export function derivePr(pr: RawPr, ctx: DeriveContext): DerivedPr {
   if (!onUs) slaDays = null;
   const sinceMs = since ? Date.parse(since) : null;
   const waitingDays = sinceMs != null ? Math.max(0, (ctx.now - sinceMs) / DAY_MS) : null;
-  const waitingBusinessDays = sinceMs != null ? businessDaysBetween(sinceMs, ctx.now, config.businessDays) : null;
+  const waitingBusinessDays = sinceMs != null ? businessDaysBetween(sinceMs, ctx.now, config.calendar) : null;
   const { group, source } = classifyAuthor(pr.author, config);
   const reviewers = Array.from(
     new Set([

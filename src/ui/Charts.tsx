@@ -5,14 +5,14 @@
 // legend plus direct labels, hover tooltips.
 
 import { useEffect, useRef, useState } from "react";
-import type { PrDeskConfig } from "../core/config";
+import type { DeskConfig } from "../core/config";
 import { groupKeys, groupLabel } from "../core/groups";
 import { PERIODS, type Period } from "../core/stats";
 import { formatHours, formatSpan } from "./Parts";
 
 // Color follows the group, never its rank: community is slot 1, then groups
 // in config order. Past eight, groups share a neutral.
-export function seriesColor(config: PrDeskConfig, key: string): string {
+export function seriesColor(config: DeskConfig, key: string): string {
   const i = groupKeys(config).indexOf(key);
   return i >= 0 && i < 8 ? `var(--series-${i + 1})` : "var(--muted)";
 }
@@ -371,7 +371,7 @@ export function ChartCard({
 }
 
 // Series for the group tab: every group for "all", else just that one.
-export function groupSeries(config: PrDeskConfig, group: string): { all: Series[]; series: Series[] } {
+export function groupSeries(config: DeskConfig, group: string): { all: Series[]; series: Series[] } {
   const all = groupKeys(config).map((k) => ({ key: k, label: groupLabel(config, k), color: seriesColor(config, k) }));
   return { all, series: group === "all" ? all : all.filter((s) => s.key === group) };
 }

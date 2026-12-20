@@ -2,9 +2,10 @@
 // through this list instead of naming each subject; a subject's own code
 // lives in its folder (derive, insights, sync, files, views).
 //
-// Keys are the ones old links use (`?view=issues`, `?subject=prs`).
+// Keys are the ones links use (`?view=issues`, `?subject=prs`).
 
-import type { PrDeskConfig } from "../core/config";
+import type { DeskConfig } from "../core/config";
+import { subjectOn } from "../core/subjects";
 
 export type SubjectKey = "prs" | "issues" | "discussions";
 export type SubjectView = "queue" | "issues" | "discussions";
@@ -14,15 +15,15 @@ export type Subject = {
   view: SubjectView;
   label: string; // header tab
   trendsLabel: string; // Trends subject tab
-  enabled: (config: PrDeskConfig) => boolean;
+  enabled: (config: DeskConfig) => boolean;
 };
 
 export const SUBJECTS: Subject[] = [
-  { key: "prs", view: "queue", label: "PRs", trendsLabel: "Pull requests", enabled: () => true },
-  { key: "issues", view: "issues", label: "Issues", trendsLabel: "Issues", enabled: (c) => !!c.issues },
-  { key: "discussions", view: "discussions", label: "Discussions", trendsLabel: "Discussions", enabled: (c) => !!c.discussions },
+  { key: "prs", view: "queue", label: "PRs", trendsLabel: "Pull requests", enabled: (c) => subjectOn(c, "pulls") },
+  { key: "issues", view: "issues", label: "Issues", trendsLabel: "Issues", enabled: (c) => subjectOn(c, "issues") },
+  { key: "discussions", view: "discussions", label: "Discussions", trendsLabel: "Discussions", enabled: (c) => subjectOn(c, "discussions") },
 ];
 
-export function enabledSubjects(config: PrDeskConfig): Subject[] {
+export function enabledSubjects(config: DeskConfig): Subject[] {
   return SUBJECTS.filter((s) => s.enabled(config));
 }

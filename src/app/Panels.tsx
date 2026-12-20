@@ -19,7 +19,9 @@ export function Panels({ panel, onClose }: { panel: Panel; onClose: () => void }
 function PanelBody({ panel, onClose }: { panel: NonNullable<Panel>; onClose: () => void }) {
   const desk = useDesk();
   const { config, open, prs } = desk;
-  const showPerson = (login: string) => open({ kind: "person", login });
+  // Without the People view there's no person panel: a name opens the GitHub profile.
+  const showPerson = (login: string) =>
+    config.people.enabled ? open({ kind: "person", login }) : window.open(`https://github.com/${login}`, "_blank", "noreferrer");
 
   switch (panel.kind) {
     case "pr": {
@@ -49,7 +51,7 @@ function PanelBody({ panel, onClose }: { panel: NonNullable<Panel>; onClose: () 
       ) : null;
     }
     case "person":
-      return <PersonPanel login={panel.login} onClose={onClose} />;
+      return config.people.enabled ? <PersonPanel login={panel.login} onClose={onClose} /> : null;
   }
 }
 
