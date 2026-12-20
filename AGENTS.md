@@ -25,8 +25,9 @@ expect. Built to stop community contributions from going stale.
   they have open; speed and load are shown for the project and its groups.
   This was a deliberate decision — don't add per-person medians back.
 - This copy tracks `thunder-id/thunderid` and is published at
-  `https://senthalan.github.io/pr-desk/` (it moves to `/frontdesk/` when the
-  GitHub repo is renamed).
+  `https://senthalan.github.io/frontdesk/` (repo `senthalan/frontdesk`; it
+  was `pr-desk` until the rename, and the pre-rename main is kept on the
+  `backup/pr-desk-main` branch).
 
 ## Commands
 
