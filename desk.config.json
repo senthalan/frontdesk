@@ -201,6 +201,6 @@
     }
   },
   "people": {
-    "enabled": true
+    "enabled": false
   }
 }
