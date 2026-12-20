@@ -22,6 +22,48 @@ const GroupSchema = z.object({
   members: z.array(LOGIN).default([]),
 });
 
+// An issue is of a kind when its GitHub issue type is in `types`, or (with no
+// matching type) when it carries one of `labels`. Matching ignores case.
+const KindRule = z.object({
+  types: z.array(z.string()).default([]),
+  labels: z.array(z.string()).default([]),
+});
+
+// A GitHub Project (v2) owned by the repo owner's organization. Only public
+// projects can be used: the sync refuses a private one, because the page is
+// public and a token may see projects the public can't.
+const ProjectRef = z.object({
+  project: z.number().int().positive(),
+  // Defaults to the owner of the first repo.
+  owner: z.string().optional(),
+  // Single-select field that gives an item's status.
+  statusField: z.string().default("Status"),
+  // More single-select fields to show in the issue panel.
+  fields: z.array(z.string()).default([]),
+  // A value of any of these fields that means "rejected".
+  rejectedValues: z.array(z.string()).default([]),
+});
+
+const IssuesSchema = z.object({
+  kinds: z
+    .object({
+      bug: KindRule.default({ types: ["Bug"], labels: ["Type/Bug", "bug"] }),
+      improvement: KindRule.default({ types: [], labels: ["Type/Improvement", "enhancement"] }),
+      feature: KindRule.default({ types: ["Feature"], labels: ["Type/New Feature"] }),
+      task: KindRule.default({ types: ["Task"], labels: ["Type/Task"] }),
+      question: KindRule.default({ types: [], labels: ["Type/Question", "question"] }),
+    })
+    .prefault({}),
+  // Feature requests are "on the roadmap" when they're on this project.
+  roadmap: ProjectRef.optional(),
+  // Bugs and improvements show their status on this project, when on it.
+  triage: ProjectRef.optional(),
+  // Label prefixes that explain why an issue was closed (e.g. "Resolution/").
+  reasonLabels: z.array(z.string()).default(["Resolution/"]),
+  // Labels shown next to an issue's title in the list (prefixes, or whole names).
+  highlightLabels: z.array(z.string()).default(["Severity/", "Priority/", "good first issue"]),
+});
+
 export const ConfigSchema = z.object({
   title: z.string().min(1).default("PR desk"),
   description: z.string().optional(),
@@ -53,10 +95,14 @@ export const ConfigSchema = z.object({
     .default({ timezone: "UTC", weekendDays: [5, 6] }),
   // Extra logins to treat as bots, on top of the built-in list.
   bots: z.array(z.string()).default([]),
+  // Optional: track issues too (an Issues view). Leave out to turn it off.
+  issues: IssuesSchema.optional(),
 });
 
 export type PrDeskConfig = z.infer<typeof ConfigSchema>;
 export type GroupConfig = PrDeskConfig["groups"][number];
+export type IssuesConfig = NonNullable<PrDeskConfig["issues"]>;
+export type ProjectRefConfig = NonNullable<IssuesConfig["roadmap"]>;
 
 export function parseConfig(raw: unknown): PrDeskConfig {
   const config = ConfigSchema.parse(raw);

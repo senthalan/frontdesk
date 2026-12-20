@@ -136,6 +136,228 @@
       "items": {
         "type": "string"
       }
+    },
+    "issues": {
+      "type": "object",
+      "properties": {
+        "kinds": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "bug": {
+              "default": {
+                "types": [
+                  "Bug"
+                ],
+                "labels": [
+                  "Type/Bug",
+                  "bug"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "types": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "labels": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "improvement": {
+              "default": {
+                "types": [],
+                "labels": [
+                  "Type/Improvement",
+                  "enhancement"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "types": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "labels": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "feature": {
+              "default": {
+                "types": [
+                  "Feature"
+                ],
+                "labels": [
+                  "Type/New Feature"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "types": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "labels": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "task": {
+              "default": {
+                "types": [
+                  "Task"
+                ],
+                "labels": [
+                  "Type/Task"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "types": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "labels": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "question": {
+              "default": {
+                "types": [],
+                "labels": [
+                  "Type/Question",
+                  "question"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "types": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "labels": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "roadmap": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "owner": {
+              "type": "string"
+            },
+            "statusField": {
+              "default": "Status",
+              "type": "string"
+            },
+            "fields": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rejectedValues": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "project"
+          ]
+        },
+        "triage": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "owner": {
+              "type": "string"
+            },
+            "statusField": {
+              "default": "Status",
+              "type": "string"
+            },
+            "fields": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rejectedValues": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "project"
+          ]
+        },
+        "reasonLabels": {
+          "default": [
+            "Resolution/"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "required": [

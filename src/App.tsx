@@ -10,7 +10,17 @@ import {
   type DerivedPr,
   type Stage,
 } from "./lib/derive";
-import { HISTORY_VERSION, SNAPSHOT_VERSION, type HistoryFile, type Snapshot } from "./lib/snapshot";
+import {
+  HISTORY_VERSION,
+  ISSUE_BOARD_VERSION,
+  ISSUE_HISTORY_VERSION,
+  SNAPSHOT_VERSION,
+  type HistoryFile,
+  type IssueBoard,
+  type IssueHistoryFile,
+  type Snapshot,
+} from "./lib/snapshot";
+import { KIND_TABS, deriveIssues, type KindTab } from "./lib/issues";
 import { listPeople } from "./lib/people";
 import { computeTrends, type MonthPr } from "./lib/trends";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -20,19 +30,29 @@ import { Trends } from "./components/Trends";
 import { People, PersonDrawer } from "./components/People";
 import { MergedDrawer } from "./components/MergedDrawer";
 import { ChangesBar, GroupChangesProvider } from "./components/Groups";
+import { ISSUE_SORTS, IssueKindTabs, Issues, type IssueSort } from "./components/Issues";
+import { IssueDrawer } from "./components/IssueDrawer";
 import { STAGE_TONE, TONE_CLASSES, formatHours, formatRelative, formatSpan, reviewSide } from "./components/Parts";
 
-type View = "queue" | "trends" | "people";
+type View = "queue" | "issues" | "trends" | "people";
 const VIEWS: { key: View; label: string }[] = [
   { key: "queue", label: "Open PRs" },
+  { key: "issues", label: "Issues" },
   { key: "trends", label: "Trends" },
   { key: "people", label: "People" },
 ];
 // One side panel at a time; drawers link to each other (PR → author → their PRs).
-type Panel = { kind: "pr"; id: string } | { kind: "merged"; pr: MonthPr } | { kind: "person"; login: string } | null;
+type Panel =
+  | { kind: "pr"; id: string }
+  | { kind: "merged"; pr: MonthPr }
+  | { kind: "person"; login: string }
+  | { kind: "issue"; id: string }
+  | null;
 const ALL = "all";
 const DATA_URL = `${import.meta.env.BASE_URL}data/pr-board.json`;
 const HISTORY_URL = `${import.meta.env.BASE_URL}data/history.json`;
+const ISSUE_BOARD_URL = `${import.meta.env.BASE_URL}data/issue-board.json`;
+const ISSUE_HISTORY_URL = `${import.meta.env.BASE_URL}data/issue-history.json`;
 // Pages caches for ~10 minutes; re-reading more often buys nothing.
 const RELOAD_MS = 5 * 60_000;
 // Past this, the scheduled sync has probably stopped (GitHub pauses
@@ -82,8 +102,23 @@ export function App() {
   const [view, setView] = useState<View>(() => {
     const v = readQuery().get("view") ?? readPref("prdesk.view");
     // "board" was a view until it was dropped; old links fall back to the queue.
-    return v === "trends" || v === "people" ? v : "queue";
+    return v === "trends" || v === "people" || v === "issues" ? v : "queue";
   });
+  const [issueBoard, setIssueBoard] = useState<IssueBoard | null>(null);
+  const [issueHistory, setIssueHistory] = useState<IssueHistoryFile | null>(null);
+  const [issueError, setIssueError] = useState<string | null>(null);
+  const [issuesWanted, setIssuesWanted] = useState(false);
+  const [kindTab, setKindTab] = useState<KindTab>(() => {
+    const k = q0.get("kind") ?? readPref("prdesk.kind");
+    return KIND_TABS.some((t) => t.key === k) ? (k as KindTab) : "bug";
+  });
+  const [outcome, setOutcome] = useState<string | null>(q0.get("outcome"));
+  const [issueSort, setIssueSort] = useState<IssueSort>(() => {
+    const v = q0.get("sort");
+    return ISSUE_SORTS.some((s) => s.key === v) ? (v as IssueSort) : "oldest";
+  });
+  const [issuePage, setIssuePage] = useState(() => Math.max(1, Number(q0.get("page")) || 1));
+  const [issueSearch, setIssueSearch] = useState("");
   const [history, setHistory] = useState<HistoryFile | null>(null);
   const [historyError, setHistoryError] = useState<string | null>(null);
   const [showDrafts, setShowDrafts] = useState(false);
@@ -116,6 +151,43 @@ export function App() {
     }
   }, []);
 
+  // Issues are a separate pair of files, fetched only once the Issues view
+  // has been opened, so the PR queue never waits on them.
+  const loadIssues = useCallback(async () => {
+    try {
+      const [b, h] = await Promise.all([
+        fetch(ISSUE_BOARD_URL, { cache: "no-cache" }),
+        fetch(ISSUE_HISTORY_URL, { cache: "no-cache" }),
+      ]);
+      if (!b.ok) throw new Error(b.status === 404 ? "no issue data yet — it's written by the next sync" : `HTTP ${b.status}`);
+      const board = (await b.json()) as IssueBoard;
+      if (board.version !== ISSUE_BOARD_VERSION) throw new Error("issue data was written by a different version of pr-desk");
+      setIssueBoard(board);
+      // Closed issues only feed the closed chips and the medians; open
+      // issues still show without them.
+      const hist = h.ok ? ((await h.json()) as IssueHistoryFile) : null;
+      setIssueHistory(hist?.version === ISSUE_HISTORY_VERSION ? hist : null);
+      setIssueError(null);
+    } catch (e: any) {
+      setIssueError(e?.message ?? String(e));
+    }
+  }, []);
+
+  const issuesOn = !!snap?.config.issues;
+  useEffect(() => {
+    if (view !== "issues" || !snap) return;
+    // An old ?view=issues link on a desk that doesn't track issues.
+    if (issuesOn) setIssuesWanted(true);
+    else setView("queue");
+  }, [view, issuesOn, snap]);
+
+  useEffect(() => {
+    if (!issuesWanted) return;
+    void loadIssues();
+    const reload = window.setInterval(() => document.visibilityState === "visible" && void loadIssues(), RELOAD_MS);
+    return () => window.clearInterval(reload);
+  }, [issuesWanted, loadIssues]);
+
   useEffect(() => {
     void load();
     const reload = window.setInterval(() => document.visibilityState === "visible" && void load(), RELOAD_MS);
@@ -144,9 +216,14 @@ export function App() {
     set("repo", repo || null);
     set("reviewer", reviewer || null);
     set("view", view === "queue" ? null : view);
+    const issues = view === "issues" && !!config.issues;
+    set("kind", issues ? kindTab : null);
+    set("outcome", issues ? outcome : null);
+    set("sort", issues && issueSort !== "oldest" ? issueSort : null);
+    set("page", issues && issuePage > 1 ? String(issuePage) : null);
     const qs = q.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [config, activeGroup, stage, repo, reviewer, view]);
+  }, [config, activeGroup, stage, repo, reviewer, view, kindTab, outcome, issueSort, issuePage]);
 
   const derived = useMemo(() => {
     if (!snap) return [] as DerivedPr[];
@@ -158,6 +235,16 @@ export function App() {
   const recent = useMemo(
     () => (history && snap ? computeTrends(history, snap.config, now, "90d", repo || null) : null),
     [history, snap, now, repo],
+  );
+
+  const issues = useMemo(
+    () => (snap?.config.issues && issueBoard ? deriveIssues(issueBoard, issueHistory, snap.config, now) : []),
+    [snap, issueBoard, issueHistory, now],
+  );
+  const issuesInRepo = useMemo(() => issues.filter((i) => !repo || i.repo === repo), [issues, repo]);
+  const issuesInScope = useMemo(
+    () => issuesInRepo.filter((i) => i.tab === kindTab && (activeGroup === ALL || i.group === activeGroup)),
+    [issuesInRepo, kindTab, activeGroup],
   );
 
   const labelOf = useCallback((key: string) => (config ? groupLabel(config, key) : key), [config]);
@@ -214,6 +301,15 @@ export function App() {
       for (const p of people) c[p.group] = (c[p.group] ?? 0) + 1;
       return c;
     }
+    if (view === "issues") {
+      const c: Record<string, number> = { [ALL]: 0 };
+      for (const i of issuesInRepo) {
+        if (!i.open || i.tab !== kindTab) continue;
+        c[ALL]++;
+        c[i.group] = (c[i.group] ?? 0) + 1;
+      }
+      return c;
+    }
     const c: Record<string, number> = { [ALL]: 0 };
     for (const p of derived) {
       if (p.stage === "draft" || (repo && p.repo !== repo)) continue;
@@ -221,7 +317,7 @@ export function App() {
       c[p.group] = (c[p.group] ?? 0) + 1;
     }
     return c;
-  }, [derived, repo, view, people]);
+  }, [derived, repo, view, people, issuesInRepo, kindTab]);
 
   const kpis = useMemo(() => {
     const active = inScope.filter((p) => p.stage !== "draft");
@@ -269,6 +365,20 @@ export function App() {
     window.scrollTo({ top: 0 });
   };
 
+  const chooseKind = (k: KindTab) => {
+    setKindTab(k);
+    writePref("prdesk.kind", k);
+    setOutcome(null);
+    setIssuePage(1);
+  };
+  const chooseGroup = (g: string) => {
+    setGroup(g);
+    setIssuePage(1);
+  };
+  const views = VIEWS.filter((v) => v.key !== "issues" || snap?.config.issues);
+  const openIssue = panel?.kind === "issue" ? issues.find((i) => i.id === panel.id) ?? null : null;
+  const openPrIds = useMemo(() => new Set(derived.map((p) => p.id)), [derived]);
+
   const openPr = panel?.kind === "pr" ? derived.find((p) => p.id === panel.id) ?? null : null;
   // Someone outside the repo filter isn't in `people`; still show them.
   const openPerson =
@@ -315,7 +425,7 @@ export function App() {
         </div>
         <div className="flex items-center gap-3">
           <nav className="inline-flex rounded border border-border overflow-hidden" aria-label="View">
-            {VIEWS.map((v) => (
+            {views.map((v) => (
               <button
                 key={v.key}
                 onClick={() => switchView(v.key)}
@@ -347,11 +457,13 @@ export function App() {
         </div>
       )}
 
+      {view === "issues" && snap.config.issues && <IssueKindTabs tab={kindTab} onTab={chooseKind} />}
+
       <nav className="flex flex-wrap items-center gap-1 mb-4" aria-label="Group">
         {tabs.map((t) => (
           <button
             key={t.key}
-            onClick={() => setGroup(t.key)}
+            onClick={() => chooseGroup(t.key)}
             aria-pressed={activeGroup === t.key}
             className={`px-3 py-1.5 rounded text-sm border ${
               activeGroup === t.key ? "bg-panel border-muted text-fg font-medium" : "border-transparent text-muted hover:text-fg"
@@ -364,7 +476,10 @@ export function App() {
           {multiRepo && (
             <select
               value={repo}
-              onChange={(e) => setRepo(e.target.value)}
+              onChange={(e) => {
+                setRepo(e.target.value);
+                setIssuePage(1);
+              }}
               aria-label="Repository"
               className="px-2 py-1.5 rounded border border-border bg-panel text-sm"
             >
@@ -472,6 +587,37 @@ export function App() {
           now={now}
           onOpenPr={(pr) => setPanel({ kind: "merged", pr })}
         />
+      ) : view === "issues" && snap.config.issues ? (
+        <Issues
+          items={issuesInScope}
+          board={issueBoard}
+          config={snap.config}
+          tab={kindTab}
+          outcome={outcome}
+          onOutcome={(o) => {
+            setOutcome(o);
+            setIssuePage(1);
+          }}
+          sort={issueSort}
+          onSort={(s) => {
+            setIssueSort(s);
+            setIssuePage(1);
+          }}
+          page={issuePage}
+          onPage={setIssuePage}
+          search={issueSearch}
+          onSearch={(s) => {
+            setIssueSearch(s);
+            setIssuePage(1);
+          }}
+          now={now}
+          loading={!issueBoard && !issueError}
+          error={issueError}
+          groupLabel={labelOf}
+          showGroup={activeGroup === ALL}
+          showRepo={multiRepo}
+          onOpen={(i) => setPanel({ kind: "issue", id: i.id })}
+        />
       ) : view === "people" ? (
         <People people={people} config={snap.config} group={activeGroup} onOpen={showPerson} />
       ) : (
@@ -495,6 +641,17 @@ export function App() {
         )}
       </footer>
 
+      {openIssue && (
+        <IssueDrawer
+          issue={openIssue}
+          board={issueBoard}
+          config={snap.config}
+          openPrIds={openPrIds}
+          onOpenPr={(id) => setPanel({ kind: "pr", id })}
+          onOpenPerson={showPerson}
+          onClose={closePanel}
+        />
+      )}
       {openPr && <Drawer pr={openPr} onOpenPerson={showPerson} onClose={closePanel} />}
       {panel?.kind === "merged" && (
         <MergedDrawer pr={panel.pr} config={snap.config} onOpenPerson={showPerson} onClose={closePanel} />

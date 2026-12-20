@@ -40,5 +40,16 @@
   },
   "bots": [
     "acme-release-bot"
-  ]
+  ],
+  "issues": {
+    "roadmap": {
+      "project": 3,
+      "statusField": "Status",
+      "fields": ["Priority"],
+      "rejectedValues": ["Won't do"]
+    },
+    "triage": {
+      "project": 4
+    }
+  }
 }

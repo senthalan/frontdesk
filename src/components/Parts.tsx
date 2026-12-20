@@ -229,3 +229,46 @@ export function formatRelative(iso: string): string {
   if (h < 24) return `${h}h ago`;
   return `${Math.round(h / 24)}d ago`;
 }
+
+// Numbered pages: first, last, and one either side of the current page.
+export function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (p: number) => void }) {
+  if (pages <= 1) return null;
+  const nums: (number | "…")[] = [];
+  for (let p = 1; p <= pages; p++) {
+    if (p === 1 || p === pages || Math.abs(p - page) <= 1) nums.push(p);
+    else if (nums[nums.length - 1] !== "…") nums.push("…");
+  }
+  const btn = "min-w-[32px] px-2 py-1 rounded border text-sm";
+  return (
+    <nav className="flex items-center gap-1" aria-label="Pages">
+      <button
+        onClick={() => onPage(page - 1)}
+        disabled={page <= 1}
+        className={`${btn} border-border disabled:opacity-40 enabled:hover:border-muted`}
+      >
+        Prev
+      </button>
+      {nums.map((n, i) =>
+        n === "…" ? (
+          <span key={`gap${i}`} className="px-1 text-muted">…</span>
+        ) : (
+          <button
+            key={n}
+            onClick={() => onPage(n)}
+            aria-current={n === page ? "page" : undefined}
+            className={`${btn} ${n === page ? "bg-bg border-muted font-medium" : "border-border hover:border-muted text-muted"}`}
+          >
+            {n}
+          </button>
+        ),
+      )}
+      <button
+        onClick={() => onPage(page + 1)}
+        disabled={page >= pages}
+        className={`${btn} border-border disabled:opacity-40 enabled:hover:border-muted`}
+      >
+        Next
+      </button>
+    </nav>
+  );
+}

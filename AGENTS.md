@@ -9,6 +9,8 @@ keep the design intact.
 A public, support-queue view of a team's open pull requests: which stage each
 PR is in, whose turn it is, how long it has waited against a review target,
 and what's stuck. Built to stop community contributions from going stale.
+Optionally (config `issues`) it also tracks issues, by outcome rather than
+by turn.
 
 - **No server.** A scheduled GitHub Actions workflow fetches PR state, writes
   JSON, builds a static Vite + React site and deploys it to GitHub Pages.
@@ -42,7 +44,9 @@ pr-desk.config.schema.json   generated from src/lib/config.ts (editor autocomple
 examples/                    generic example config
 scripts/
   sync.ts                    GitHub → public/data/{pr-board,history,state}.json
-  github.ts                  GraphQL client, retries on 5xx, small concurrency pool
+  sync-issues.ts             GitHub → public/data/issue-{board,history}.json (config `issues`)
+  github.ts                  GraphQL client, retries on 5xx, small concurrency pool,
+                             list-open-numbers and aliased fetch-by-number helpers
   check-config.ts            validation + schema generation
   group-request.ts           group-request issue → edit pr-desk.config.json
 src/
@@ -50,11 +54,13 @@ src/
   lib/constants.ts           RESERVED_GROUP; split out so the page bundle doesn't pull in zod
   lib/snapshot.ts            types for the three JSON files, with version constants
   lib/derive.ts              pure: stage / turn / wait time / groups / business days
+  lib/issues.ts              pure: issue kind / outcome / ages (open and closed)
   lib/trends.ts              pure: monthly and per-group stats from history.json
   lib/people.ts              pure: everyone (open + merged authors, config members) with their group
   lib/bots.ts                bot detection (built-in list + config `bots`)
   App.tsx                    page shell, data loading, filters, URL state
-  components/                Queue, Trends, People (page + PersonDrawer), Drawer (open PR),
+  components/                Queue, Issues (kind tabs, chips, paged list), IssueDrawer,
+                             Trends, People (page + PersonDrawer), Drawer (open PR),
                              MergedDrawer, SidePanel (shared drawer shell), Groups (GroupField,
                              changes bar and their context), Parts (pills, chips, avatars)
 .github/workflows/pr-desk.yml  schedule → sync → build → deploy (+ keepalive)
@@ -70,11 +76,14 @@ every 20 min, best effort (and on push / manual run)
   npm run sync     → public/data/pr-board.json   open PRs + config      (page loads first)
                    → public/data/history.json    every merged PR        (loaded after, for Trends)
                    → public/data/state.json      conflict tracking      (only the next sync reads it)
+                   → public/data/issue-board.json    open issues          (config `issues`; Issues view only)
+                   → public/data/issue-history.json  every closed issue   (carried like history.json)
   npm run build    → dist/ (public/ is copied in)
   deploy to Pages
 browser
   fetch pr-board.json → derivePr() for every PR, in the browser
   fetch history.json  → computeTrends() / mergedInMonth()
+  fetch issue-*.json  → deriveIssues()   (only once the Issues view is opened)
 ```
 
 Key decisions:
@@ -166,6 +175,56 @@ Definitions that matter:
   dismissed/superseded), pushed after approval, changes requested, CI failing,
   merge status pending.
 
+## Issues (`scripts/sync-issues.ts`, `src/lib/issues.ts`)
+
+Off unless the config has an `issues` block (the Issues tab is hidden and an
+old `?view=issues` link falls back to the queue). Agreed with the maintainers:
+**no turn, no "waiting on us", no targets for issues** — an issue is judged by
+its outcome: bugs and improvements get closed, feature requests reach the
+roadmap project.
+
+- **Kind**: GitHub issue type first, then labels (`issues.kinds`), else
+  `unclassified`. Kind tabs: Bugs, Improvements, Features, Others (task,
+  question, unclassified). Type wins over a conflicting label (e.g. type
+  Task + `Type/Improvement` → task).
+- **Outcome**, first match wins:
+
+| Kind | Outcome | Condition |
+| --- | --- | --- |
+| any | closed_done / closed_not_planned | closed; `stateReason` COMPLETED (or null, pre-2022) vs NOT_PLANNED / DUPLICATE |
+| bug, improvement | fix_in_review | an OPEN PR in `closedByPullRequestsReferences` |
+| bug, improvement | `triage:<status>` | item on the triage project |
+| bug | untriaged | not on a readable triage project (improvements → plain `open`) |
+| feature | roadmap_unknown | roadmap project unreadable |
+| feature | rejected | any configured roadmap field value in `rejectedValues` |
+| feature | `roadmap:<status>` / not_on_roadmap | on the roadmap project or not |
+| task / question / unclassified | task / question / needs_type | |
+
+- Ages are business days (open → now, closed → close). Tiles use the last
+  90 days: median time to close (completed), median time to roadmap
+  (opened → project item `createdAt`).
+- **View hierarchy** (from the mockup review): kind tabs → group tabs →
+  outcome chips → list, 25 per page, client-side. `kind`, `outcome`, `sort`,
+  `page` live in the URL; kind also in localStorage.
+- **Sync**: list open numbers (100/page), then aliased detail batches of 25
+  (`fetchByNumber`). Closed issues: the same recent + resumable backfill walks
+  as merged PRs, upserted by number; a reopened issue's row is dropped. The
+  issue sync runs **concurrently** with the PR sync (two pools of 4): ~22 s
+  total for thunderid (~230 PRs, ~900 open issues), ~54 s with the one-time
+  closed-issue backfill.
+- **Privacy guard** (the profile lesson again): `issue.projectItems` returns
+  every project the token can see, *including private ones* (thunderid has
+  several). `keepItems` keeps only items on a configured project, owned by the
+  configured owner, with `public: true`, and only the configured fields. A
+  configured private project **fails the sync**. Never publish other
+  `projectItems` data.
+- **Token**: the built-in Actions token can't read organization Projects v2.
+  `probeProjects` reads each configured project first; if it can't, the
+  project is published with `ok: false`, project fields are left out of the
+  issue query, and the page shows "Roadmap unknown" plus a warning. The deploy
+  still succeeds. Closed rows keep an earlier run's roadmap date in that case.
+- Bot-authored issues are excluded, like bot PRs.
+
 ## Groups
 
 - Groups come **only** from the config: `groups[].members`, else Community.
@@ -214,11 +273,13 @@ Definitions that matter:
   sections; default open PRs, most first); a queued change shows as a tag by
   the login. A row opens `PersonDrawer` (group, counts,
   medians, open PRs → PR drawer, merged PRs → merged drawer).
-- The header switches views (Open PRs / Trends / People); the first-response
+- The header switches views (Open PRs / Issues / Trends / People; Issues
+  only with config `issues`); the first-response
   tile also opens Trends. There used to be a Board (kanban) view; it was
   dropped, and an old `?view=board` link opens the queue.
 - **Side panels**: one at a time (`panel` in `App.tsx`), linked: a PR's author
-  opens the person, a person's PRs open the PR. All share `SidePanel` and the
+  opens the person, a person's PRs open the PR, an issue's linked open PR
+  opens the PR panel. All share `SidePanel` and the
   same `GroupField`. The changes bar hides while a panel is open (the field
   shows the pending change).
 - **Drawer** (open PR): stage, turn, wait, conflict times, group,
@@ -246,6 +307,8 @@ Follow the dataviz rules already applied in `Trends.tsx`:
 | --- | --- | --- |
 | `pr-board.json` | `SNAPSHOT_VERSION` (4) | `{ version, generatedAt, host, config, open: RawPr[] }` |
 | `history.json` | `HISTORY_VERSION` (1) | `{ version, generatedAt, repos: { [repo]: { syncedAt, backfillCursor, backfilled, rows } } }`; row = `[number, title, author, createdAt, mergedAt, mergedBy, firstResponseAt]`, times in Unix seconds |
+| `issue-board.json` | `ISSUE_BOARD_VERSION` (1) | `{ version, generatedAt, projects: ProjectInfo[], open: RawIssue[] }` |
+| `issue-history.json` | `ISSUE_HISTORY_VERSION` (1) | like `history.json`; row = `[number, title, author, createdAt, closedAt, reason ("C"/"N"/"D"), issueType, labels, roadmapAddedAt]` |
 | `state.json` | `version: 2` | `{ prs: { "owner/name#n": { m, conflictSince?, conflictResolvedAt? } } }` |
 
 **Bump the version** when a file's shape changes incompatibly. The page shows
@@ -280,7 +343,11 @@ an error instead of misreading an old file, and the sync discards an old
   job pushes an empty commit after 50 quiet days.
 - **Pages caches for ~10 minutes**; the page re-fetches data every 5 minutes.
 - **Local tokens can see more than CI's.** Never add data to the published
-  files that only some tokens can read (see the profile lesson above).
+  files that only some tokens can read (see the profile lesson above, and the
+  project privacy guard under Issues).
+- **Stale local data after a config change**: `pr-board.json` embeds the
+  parsed config. After adding a config field, re-run `npm run sync` before
+  `npm run build`, or the page reads the old config (CI always runs both).
 - **Bot logins without `[bot]`** (for example `thunder-automation-bot`) must
   be added to config `bots`, or they count as people.
 - **Bot PRs are excluded everywhere**, so counts are slightly lower than

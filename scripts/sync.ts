@@ -3,6 +3,8 @@
 //   pr-board.json  what the page reads first: open PRs and the config
 //   history.json   every merged PR, compact (Trends view); extended each run
 //   state.json     conflict tracking carried to the next run
+// and, when the config has an `issues` block, issue-board.json and
+// issue-history.json (see sync-issues.ts).
 //
 //   GITHUB_TOKEN=$(gh auth token) npm run sync
 //
@@ -25,16 +27,19 @@ import {
   type RawPrEvent,
   type Snapshot,
   type SyncState,
+  type IssueHistoryFile,
 } from "../src/lib/snapshot";
-import { RATE, client, pool, runQuery, usage, type Gql } from "./github";
+import { syncIssues } from "./sync-issues";
+import { RATE, client, fetchByNumber, listOpenNumbers, runQuery, usage, type Gql } from "./github";
 
 const CONFIG_FILE = process.env.PR_DESK_CONFIG ?? "pr-desk.config.json";
 const OUT_DIR = path.join("public", "data");
 const BOARD_FILE = path.join(OUT_DIR, "pr-board.json");
 const STATE_FILE = path.join(OUT_DIR, "state.json");
 const HISTORY_FILE = path.join(OUT_DIR, "history.json");
+const ISSUE_BOARD_FILE = path.join(OUT_DIR, "issue-board.json");
+const ISSUE_HISTORY_FILE = path.join(OUT_DIR, "issue-history.json");
 
-const CONCURRENCY = 4;
 const DETAIL_BATCH = 10;
 const DAY_MS = 86_400_000;
 
@@ -129,57 +134,12 @@ function mapPr(repo: string, n: any, bots: string[]): RawPr | null {
   };
 }
 
-// Cursor pagination over full PR detail is slow (~6s per page of 25), so list
-// open numbers cheaply, then fetch detail in parallel aliased batches.
-async function listOpenNumbers(gql: Gql, owner: string, name: string): Promise<number[]> {
-  const q = `query($owner: String!, $name: String!, $cursor: String) { ${RATE}
-    repository(owner: $owner, name: $name) {
-      pullRequests(states: OPEN, first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { number } }
-    } }`;
-  const out: number[] = [];
-  let cursor: string | null = null;
-  for (let p = 0; p < 50; p++) {
-    const res: any = await runQuery(gql, `${owner}/${name} open list p${p}`, q, { owner, name, cursor });
-    const page = res?.repository?.pullRequests;
-    if (!page) throw new Error(`Repository ${owner}/${name} not found or not readable with this token`);
-    for (const n of page.nodes ?? []) if (n?.number) out.push(n.number);
-    if (!page.pageInfo?.hasNextPage) break;
-    cursor = page.pageInfo.endCursor;
-  }
-  return out;
-}
-
-async function fetchByNumber(
-  gql: Gql,
-  owner: string,
-  name: string,
-  numbers: number[],
-  fields: string,
-  label: string,
-  batchSize: number,
-): Promise<Map<number, any>> {
-  const batches: number[][] = [];
-  for (let i = 0; i < numbers.length; i += batchSize) batches.push(numbers.slice(i, i + batchSize));
-  const out = new Map<number, any>();
-  await pool(
-    batches.map((chunk, b) => async () => {
-      const body = chunk.map((n) => `p${Number(n)}: pullRequest(number: ${Number(n)}) { ${fields} }`).join("\n");
-      const q = `query($owner: String!, $name: String!) { ${RATE} repository(owner: $owner, name: $name) { ${body} } }`;
-      const res: any = await runQuery(gql, `${owner}/${name} ${label} b${b}`, q, { owner, name });
-      for (const n of chunk) {
-        const node = res?.repository?.[`p${n}`];
-        if (node) out.set(n, node);
-      }
-    }),
-    CONCURRENCY,
-  );
-  return out;
-}
-
 async function fetchOpen(gql: Gql, repo: string, bots: string[]): Promise<RawPr[]> {
   const { owner, name } = splitRepo(repo);
-  const numbers = await listOpenNumbers(gql, owner, name);
-  const nodes = await fetchByNumber(gql, owner, name, numbers, PR_FIELDS, "open", DETAIL_BATCH);
+  // Cursor pagination over full PR detail is slow (~6s per page of 25), so
+  // list open numbers cheaply, then fetch detail in parallel aliased batches.
+  const numbers = await listOpenNumbers(gql, owner, name, "pullRequests");
+  const nodes = await fetchByNumber(gql, owner, name, numbers, "pullRequest", PR_FIELDS, "open", DETAIL_BATCH);
   const prs = numbers.map((n) => mapPr(repo, nodes.get(n), bots)).filter((p): p is RawPr => !!p);
 
   // GitHub computes mergeability lazily: the first read after a push often
@@ -188,7 +148,7 @@ async function fetchOpen(gql: Gql, repo: string, bots: string[]): Promise<RawPr[
   if (unknown.length) {
     await new Promise((r) => setTimeout(r, 3000));
     try {
-      const res = await fetchByNumber(gql, owner, name, unknown.map((p) => p.number), "mergeable", "mergeable", 50);
+      const res = await fetchByNumber(gql, owner, name, unknown.map((p) => p.number), "pullRequest", "mergeable", "mergeable", 50);
       for (const p of unknown) p.mergeable = res.get(p.number)?.mergeable ?? p.mergeable;
     } catch (e: any) {
       console.warn(`  ! ${repo}: mergeable re-read failed: ${e?.message}`);
@@ -353,6 +313,14 @@ async function main() {
   const prevHistory = storedHistory?.version === HISTORY_VERSION ? storedHistory.repos : {};
   const history: HistoryFile = { version: HISTORY_VERSION, generatedAt: now, repos: {} };
 
+  // Issues are independent of PRs: run them alongside (at most two pools of
+  // CONCURRENCY in flight) rather than after.
+  const issuesSync = config.issues
+    ? readJson<IssueHistoryFile>(ISSUE_HISTORY_FILE).then((prev) => syncIssues(gql, config, now, prev))
+    : null;
+  // Don't leave a rejection unhandled while the PR sync is still running.
+  issuesSync?.catch(() => {});
+
   const open: RawPr[] = [];
   for (const repo of config.repos) {
     const [o, h] = await Promise.all([
@@ -377,9 +345,18 @@ async function main() {
   await writeJson(STATE_FILE, state);
   await writeJson(HISTORY_FILE, history);
 
+  let issueNote = "";
+  if (issuesSync) {
+    const { board, history: issueHistory } = await issuesSync;
+    await writeJson(ISSUE_BOARD_FILE, board);
+    await writeJson(ISSUE_HISTORY_FILE, issueHistory);
+    const closed = Object.values(issueHistory.repos).reduce((n, h) => n + h.rows.length, 0);
+    issueNote = `, ${board.open.length} open and ${closed} closed issues`;
+  }
+
   const { calls, lastRemaining } = usage();
   console.log(
-    `Wrote ${BOARD_FILE}: ${open.length} open, ${Object.values(history.repos).reduce((n, h) => n + h.rows.length, 0)} merged in history ` +
+    `Wrote ${BOARD_FILE}: ${open.length} open, ${Object.values(history.repos).reduce((n, h) => n + h.rows.length, 0)} merged in history${issueNote} ` +
       `— ${calls} API calls in ${((Date.now() - t0) / 1000).toFixed(1)}s` +
       (lastRemaining != null ? `, ${lastRemaining} left this hour` : ""),
   );

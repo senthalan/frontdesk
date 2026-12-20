@@ -57,3 +57,59 @@ export async function pool<T>(tasks: (() => Promise<T>)[], limit: number): Promi
   await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, worker));
   return results;
 }
+
+export const CONCURRENCY = 4;
+
+// Numbers of every open PR or issue. Listing is cheap (100 per page); detail
+// is fetched separately because cursor pages over full detail are slow.
+export async function listOpenNumbers(
+  gql: Gql,
+  owner: string,
+  name: string,
+  connection: "pullRequests" | "issues",
+): Promise<number[]> {
+  const q = `query($owner: String!, $name: String!, $cursor: String) { ${RATE}
+    repository(owner: $owner, name: $name) {
+      ${connection}(states: OPEN, first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { number } }
+    } }`;
+  const out: number[] = [];
+  let cursor: string | null = null;
+  for (let p = 0; p < 100; p++) {
+    const res: any = await runQuery(gql, `${owner}/${name} open ${connection} p${p}`, q, { owner, name, cursor });
+    const page = res?.repository?.[connection];
+    if (!page) throw new Error(`Repository ${owner}/${name} not found or not readable with this token`);
+    for (const n of page.nodes ?? []) if (n?.number) out.push(n.number);
+    if (!page.pageInfo?.hasNextPage) break;
+    cursor = page.pageInfo.endCursor;
+  }
+  return out;
+}
+
+// Detail for many PRs or issues: aliased batches, a few in flight.
+export async function fetchByNumber(
+  gql: Gql,
+  owner: string,
+  name: string,
+  numbers: number[],
+  field: "pullRequest" | "issue",
+  fields: string,
+  label: string,
+  batchSize: number,
+): Promise<Map<number, any>> {
+  const batches: number[][] = [];
+  for (let i = 0; i < numbers.length; i += batchSize) batches.push(numbers.slice(i, i + batchSize));
+  const out = new Map<number, any>();
+  await pool(
+    batches.map((chunk, b) => async () => {
+      const body = chunk.map((n) => `p${Number(n)}: ${field}(number: ${Number(n)}) { ${fields} }`).join("\n");
+      const q = `query($owner: String!, $name: String!) { ${RATE} repository(owner: $owner, name: $name) { ${body} } }`;
+      const res: any = await runQuery(gql, `${owner}/${name} ${label} b${b}`, q, { owner, name });
+      for (const n of chunk) {
+        const node = res?.repository?.[`p${n}`];
+        if (node) out.set(n, node);
+      }
+    }),
+    CONCURRENCY,
+  );
+  return out;
+}

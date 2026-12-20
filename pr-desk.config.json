@@ -101,5 +101,17 @@
   },
   "bots": [
     "thunder-automation-bot"
-  ]
+  ],
+  "issues": {
+    "roadmap": {
+      "project": 6,
+      "statusField": "Status",
+      "fields": ["Define Status", "Track", "Adopter"],
+      "rejectedValues": ["Rejected"]
+    },
+    "triage": {
+      "project": 4,
+      "statusField": "Status"
+    }
+  }
 }

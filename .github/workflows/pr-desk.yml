@@ -44,7 +44,7 @@ jobs:
       - name: Restore previous state from the live site
         run: |
           mkdir -p public/data
-          for f in state.json history.json; do
+          for f in state.json history.json issue-history.json; do
             curl -fsSL "${{ steps.pages.outputs.base_url }}/data/$f" -o "public/data/$f" \
               || echo "No previous $f (first run?)"
           done
@@ -53,7 +53,8 @@ jobs:
         run: npm run sync
         env:
           # The built-in token reads any public repo. Add a PR_DESK_TOKEN secret
-          # (a fine-grained PAT with read access) only to track private repos.
+          # (a fine-grained PAT with read access) to track private repos, or to
+          # read the organization projects behind issues.roadmap / issues.triage.
           GITHUB_TOKEN: ${{ secrets.PR_DESK_TOKEN || github.token }}
 
       - run: npm run build
