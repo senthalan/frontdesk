@@ -4,13 +4,15 @@
 
 import { describe, expect, it } from "vitest";
 import { derivePr } from "../src/subjects/pulls/derive";
-import { deriveIssues, issueTabs } from "../src/subjects/issues/derive";
+import { deriveIssues } from "../src/subjects/issues/derive";
 import { deriveDiscussions } from "../src/subjects/discussions/derive";
 import { listPeople } from "../src/app/listPeople";
-import { PERIODS } from "../src/core/stats";
-import { computeTrends } from "../src/subjects/pulls/insights";
-import { computeIssueTrends } from "../src/subjects/issues/insights";
-import { computeDiscussionTrends } from "../src/subjects/discussions/insights";
+import type { Insight, InsightInput } from "../src/core/insight";
+import { periodView, startColumn, within } from "../src/core/periods";
+import { mergedPrs, prStats, pullInsight } from "../src/subjects/pulls/insights";
+import { issueInsight, issueStats } from "../src/subjects/issues/insights";
+import { discussionInsight } from "../src/subjects/discussions/insights";
+import { filterDiscussions } from "../src/subjects/discussions/followup";
 import { filterIssues } from "../src/subjects/issues/sorting";
 import { buildOverview } from "../src/subjects/overview";
 import { groupKeys } from "../src/core/groups";
@@ -49,16 +51,25 @@ describe("golden", () => {
     await expect(json(out)).toMatchFileSnapshot("__snapshots__/discussions.json");
   });
 
-  it("trends", async () => {
-    const out = {
-      prs: PERIODS.map((p) => computeTrends(history, config, now, p.key)),
-      issues: ["all", ...issueTabs(config.issues!).map((t) => t.key)].map((k) => computeIssueTrends(issues, config, now, "all", k)),
-      issues90d: computeIssueTrends(issues, config, now, "90d", "all"),
-      discussions: ["all", ...Object.keys(config.discussions!.categories)].map((c) =>
-        computeDiscussionTrends(discussions, config, now, "all", c),
-      ),
-    };
-    await expect(json(out)).toMatchFileSnapshot("__snapshots__/trends.json");
+  // Everything the Insights page draws, for a long and a short period.
+  it("insights", async () => {
+    const prs = mergedPrs(history, config);
+    const out = Object.fromEntries(
+      (["90d", "30d"] as const).map((period) => {
+        const view = periodView(period, now, config.calendar.timezone, 0);
+        const groups = ["all", ...groupKeys(config)];
+        const all = (f: (input: InsightInput) => Insight) =>
+          Object.fromEntries(
+            groups.map((group) => {
+              const x = f({ config, view, group, column: startColumn(view) });
+              // Titles aren't the point here; ids are.
+              return [group, { ...x, list: { ...x.list, items: x.list.items.map((i) => `${i.id} ${i.note}`) }, table: { head: x.table.head, rows: groups.map((g) => x.table.row(g)) } }];
+            }),
+          );
+        return [period, { pulls: all((i) => pullInsight(prs, i)), issues: all((i) => issueInsight(issues, i)), discussions: all((i) => discussionInsight(discussions, i)) }];
+      }),
+    );
+    await expect(json(out)).toMatchFileSnapshot("__snapshots__/insights.json");
   });
 
   it("people", async () => {
@@ -84,7 +95,12 @@ describe("golden", () => {
       // The last month's bar is today's count.
       expect(s.openByMonth[s.openByMonth.length - 1]).toBe(s.open);
       expect(scope.discussions!.open).toBe(mine(discussions).filter((d) => d.open).length);
-      expect(scope.pulls!.recent).toEqual(computeTrends(history, config, now, "90d").byGroup[g]);
+      expect(scope.discussions!.followUp).toBe(filterDiscussions(mine(discussions), "followup", now).length);
+      // And with Insights, for the same 90 days.
+      const { now: span } = periodView("90d", now, config.calendar.timezone, 0);
+      const inSpan = within(span);
+      expect(scope.pulls!.recent).toEqual(prStats(mine(mergedPrs(history, config)).filter((p) => inSpan(p.mergedAt * 1000)), config));
+      expect(issueStats(mine(issues), span, config)).toMatchObject({ opened: s.opened, closed: s.closed });
       expect(scope.pulls!.onTime[3]).toBe(scope.pulls!.recent.withinTarget);
       expect(scope.pulls!.onTime[2]).toBe(scope.pulls!.before.withinTarget);
     }

@@ -1,7 +1,9 @@
 import type { DiscussionItem } from "../derive";
+import { useDesk } from "../../../app/desk";
 import { GroupField } from "../../../app/Groups";
-import { Avatar, AvatarStack, OutcomePill, formatSpan } from "../../../ui/Parts";
-import { SidePanel } from "../../../ui/SidePanel";
+import { discussionNeed } from "../followup";
+import { AvatarStack, OutcomePill, formatSpan } from "../../../ui/Parts";
+import { NextStep, PanelMore, PanelTitle, SidePanel } from "../../../ui/SidePanel";
 
 const MODE_HINT: Record<DiscussionItem["mode"], string> = {
   answer: "Judged by whether an answer was accepted",
@@ -20,22 +22,32 @@ export function DiscussionDrawer({
   onOpenPerson: (login: string) => void;
   onClose: () => void;
 }) {
+  const { labelOf } = useDesk();
+  const step = discussionNeed(d);
   const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : "—");
   return (
     <SidePanel label={`Discussion ${d.id}`} onClose={onClose}>
-      <div className="flex items-start justify-between gap-3">
-        <a href={d.url} target="_blank" rel="noreferrer" className="text-base font-semibold hover:underline">
-          <span className="text-muted font-mono mr-1.5">#{d.number}</span>
-          {d.title}
-        </a>
-      </div>
-      <p className="mt-1 text-xs text-muted font-mono">{d.repo} · {d.category}</p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <PanelTitle
+        number={d.number}
+        title={d.title}
+        meta={
+          <>
+            by{" "}
+            <button onClick={() => onOpenPerson(d.author)} className="hover:underline" title={`Show @${d.author}`}>
+              {d.author}
+            </button>{" "}
+            in {d.repo}
+          </>
+        }
+      />
+      <NextStep title={step.need} url={d.url}>
+        <p>{step.next}</p>
+      </NextStep>
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
         <OutcomePill outcome={d.outcome} />
         {d.reason && <span className="text-xs text-muted">closed as {d.reason.toLowerCase()}</span>}
       </div>
-      <p className="mt-2 text-xs text-muted">{MODE_HINT[d.mode]}</p>
+      <p className="mt-1.5 text-xs text-muted">{MODE_HINT[d.mode]}</p>
 
       <dl className="mt-4 grid grid-cols-[110px_1fr] gap-y-2 text-sm">
         <dt className="text-muted">{d.open ? "Open for" : "Was open"}</dt>
@@ -57,24 +69,15 @@ export function DiscussionDrawer({
             </dd>
           </>
         )}
-        <dt className="text-muted">Author</dt>
-        <dd>
-          <button onClick={() => onOpenPerson(d.author)} className="flex items-center gap-1.5 hover:underline" title={`Show @${d.author}`}>
-            <Avatar login={d.author} />
-            <span className="font-mono">@{d.author}</span>
-          </button>
-        </dd>
-        <dt className="text-muted">Group</dt>
-        <dd>
-          <GroupField login={d.author} group={d.group} source={d.groupSource} />
-        </dd>
+        <dt className="text-muted">Category</dt>
+        <dd>{d.category}</dd>
         <dt className="text-muted">Replies</dt>
         <dd className="text-xs">
           {d.replyCount} from others
           {d.firstReplyAt && <div className="text-muted">first {when(d.firstReplyAt)} · last {when(d.lastReplyAt)}</div>}
         </dd>
         <dt className="text-muted">Replied</dt>
-        <dd><AvatarStack logins={d.repliers} max={8} /></dd>
+        <dd>{d.repliers.length ? <AvatarStack logins={d.repliers} max={8} /> : <span className="text-muted">Nobody yet</span>}</dd>
         {(d.linked.length > 0 || d.otherRefs.length > 0) && (
           <>
             <dt className="text-muted">Linked issues</dt>
@@ -99,9 +102,9 @@ export function DiscussionDrawer({
         <dd className="text-xs">{d.upvotes}</dd>
       </dl>
 
-      <a href={d.url} target="_blank" rel="noreferrer" className="mt-6 inline-block px-3 py-1.5 rounded border border-border hover:border-muted text-sm">
-        Open on GitHub ↗
-      </a>
+      <PanelMore summary={`Author’s group: ${labelOf(d.group)}`}>
+        <GroupField login={d.author} group={d.group} source={d.groupSource} />
+      </PanelMore>
     </SidePanel>
   );
 }

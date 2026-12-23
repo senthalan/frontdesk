@@ -1,5 +1,5 @@
-// Generic UI pieces shared by every subject: pills, chips, avatars, the
-// pager and time formatting.
+// Generic UI pieces shared by every subject: pills, avatars and
+// time formatting.
 
 import type { Outcome } from "../core/outcome";
 
@@ -30,17 +30,6 @@ export function formatSpan(days: number | null): string {
   if (days < 1) return `${Math.max(1, Math.round(days * 24))}h`;
   if (days < 10) return `${days.toFixed(1).replace(/\.0$/, "")}d`;
   return `${Math.round(days)}d`;
-}
-
-// Hours in words, for a sentence or a headline figure: "7.4 hours", "1.4 days".
-export function durationText(h: number): string {
-  const n = h < 24 ? (h < 10 ? +h.toFixed(1) : Math.round(h)) : +(h / 24).toFixed(1);
-  const unit = h < 24 ? "hour" : "day";
-  return `${n} ${unit}${n === 1 ? "" : "s"}`;
-}
-
-export function formatHours(h: number | null): string {
-  return h == null ? "—" : formatSpan(h / 24);
 }
 
 export function Avatar({ login, size = 20 }: { login: string; size?: number }) {
@@ -95,72 +84,7 @@ export function formatRelative(iso: string): string {
   return `${Math.round(h / 24)}d ago`;
 }
 
-// Numbered pages: first, last, and one either side of the current page.
-export function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (p: number) => void }) {
-  if (pages <= 1) return null;
-  const nums: (number | "…")[] = [];
-  for (let p = 1; p <= pages; p++) {
-    if (p === 1 || p === pages || Math.abs(p - page) <= 1) nums.push(p);
-    else if (nums[nums.length - 1] !== "…") nums.push("…");
-  }
-  const btn = "min-w-[32px] px-2 py-1 rounded border text-sm";
-  return (
-    <nav className="flex items-center gap-1" aria-label="Pages">
-      <button
-        onClick={() => onPage(page - 1)}
-        disabled={page <= 1}
-        className={`${btn} border-border disabled:opacity-40 enabled:hover:border-muted`}
-      >
-        Prev
-      </button>
-      {nums.map((n, i) =>
-        n === "…" ? (
-          <span key={`gap${i}`} className="px-1 text-muted">…</span>
-        ) : (
-          <button
-            key={n}
-            onClick={() => onPage(n)}
-            aria-current={n === page ? "page" : undefined}
-            className={`${btn} ${n === page ? "bg-bg border-muted font-medium" : "border-border hover:border-muted text-muted"}`}
-          >
-            {n}
-          </button>
-        ),
-      )}
-      <button
-        onClick={() => onPage(page + 1)}
-        disabled={page >= pages}
-        className={`${btn} border-border disabled:opacity-40 enabled:hover:border-muted`}
-      >
-        Next
-      </button>
-    </nav>
-  );
-}
-
-// A filter chip (outcome filters in Issues and Discussions).
-export function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={on}
-      className={`px-2.5 py-1 rounded-full border text-xs ${on ? "bg-bg border-muted text-fg font-medium" : "border-border text-fg hover:border-muted"}`}
-    >
-      {children}
-    </button>
-  );
-}
-
 export function OutcomePill({ outcome }: { outcome: Outcome }) {
   return <Pill tone={outcome.tone}>{outcome.label}</Pill>;
 }
 
-// Shared by the issue and discussion lists.
-export type ListSort = "oldest" | "newest" | "idle" | "closed";
-export const LIST_SORTS: { key: ListSort; label: string }[] = [
-  { key: "oldest", label: "Oldest first" },
-  { key: "newest", label: "Newest first" },
-  { key: "idle", label: "Least recently updated" },
-  { key: "closed", label: "Recently closed" },
-];
-export const PAGE_SIZE = 25;

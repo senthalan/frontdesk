@@ -75,15 +75,6 @@ export function targetsOf(config: DeskConfig): PullsConfig["targets"] {
   return config.pulls === false ? { firstReview: 2, reReview: 2, merge: 1 } : config.pulls.targets;
 }
 
-export const STAGE_ORDER: Stage[] = [
-  "new",
-  "on_author",
-  "updated",
-  "approved",
-  "approved_conflict",
-  "conflict",
-];
-
 export const STAGE_LABELS: Record<Stage, string> = {
   new: "New",
   on_author: "On author",

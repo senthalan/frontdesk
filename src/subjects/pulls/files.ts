@@ -45,7 +45,7 @@ export type Snapshot = {
 
 // public/data/history.json — every merged PR, kept compact. Backfilled once
 // (resumable across runs), then extended with new merges each sync. Loaded by
-// the page separately from pr-board.json, for the Trends view.
+// the page separately from pr-board.json, for Insights and People.
 //
 // Row: [number, title, author, createdAt, mergedAt, mergedBy, firstResponseAt]
 // with times as Unix seconds (firstResponseAt null when nobody but the author

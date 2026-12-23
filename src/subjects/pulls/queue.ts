@@ -90,23 +90,34 @@ export function queueSections(prs: DerivedPr[], filter: QueueFilter): QueueSecti
   return out.filter((s) => s.prs.length > 0);
 }
 
-// What happens next, in a few words.
+// What happens next, in a few words. The About page explains these same words.
+export const NEEDS = {
+  first: "Needs a first review",
+  again: "Needs another look",
+  merge: "Ready to merge",
+  checks: "Fix checks, then merge",
+  resolve: "Resolve conflicts, then merge",
+  respond: "Author to respond",
+  conflict: "Author to fix conflicts",
+  draft: "Still a draft",
+};
+
 export function prNeed(p: DerivedPr): string {
   switch (p.stage) {
     case "new":
-      return "Needs a first review";
+      return NEEDS.first;
     case "updated":
-      return "Needs another look";
+      return NEEDS.again;
     case "approved":
-      return checksFailing(p) ? "Fix checks, then merge" : "Ready to merge";
+      return checksFailing(p) ? NEEDS.checks : NEEDS.merge;
     case "approved_conflict":
-      return p.turn === "team" ? "Resolve conflicts, then merge" : "Author to fix conflicts, then merge";
+      return p.turn === "team" ? NEEDS.resolve : `${NEEDS.conflict}, then merge`;
     case "conflict":
-      return "Author to fix conflicts";
+      return NEEDS.conflict;
     case "on_author":
-      return "Author to respond";
+      return NEEDS.respond;
     case "draft":
-      return "Still a draft";
+      return NEEDS.draft;
   }
 }
 

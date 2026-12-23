@@ -1,151 +1,136 @@
-// Issue statistics for Trends, from the page's derived items (deriveIssues),
-// which already carry group, kind, outcome and business-day ages. Medians are
-// business days. Months run continuously from the first to the last, so the
-// opened and closed charts line up.
+// Issue figures for Insights, from the derived items (deriveIssues), which
+// already carry group, type, outcome and business-day ages.
 
-import { businessDaysBetween, monthKey, monthRange } from "../../core/calendar";
+import { businessDaysBetween } from "../../core/calendar";
+import { daysText, num, plural, shortDays } from "../../core/format";
+import { FEW, cell, chartMax, figure, inColumn, periodText, unitOf, type Insight, type InsightInput } from "../../core/insight";
+import { within, type Span } from "../../core/periods";
+import { median } from "../../core/stats";
+import { issueTabs, roadmapProject, type IssueItem } from "./derive";
 import type { DeskConfig } from "../../core/config";
-import { groupKeys } from "../../core/groups";
-import { add, bucketMedians, medianOrNull, periodStartSec, sec, type Period } from "../../core/stats";
-import type { IssueItem } from "./derive";
 
-export type IssueTrendStats = {
+export type IssueStats = {
   opened: number;
   closed: number;
-  closedDone: number;
-  notPlanned: number;
-  // Share of closes that were not planned or duplicates.
-  notPlannedShare: number | null;
-  openNow: number;
-  // Issues of fix kinds closed as done.
-  medianCloseDays: number | null;
-  closeN: number;
-  // Issues of roadmap kinds added to the roadmap project.
-  medianRoadmapDays: number | null;
-  roadmapN: number;
+  done: number; // closed as done, not as not planned or a duplicate
+  medianCloseDays: number | null; // of those closed as done
+  medianRoadmapDays: number | null; // opened → added to the roadmap, for those added
 };
 
-export type IssueTrendMonth = {
-  month: string;
-  opened: Record<string, number>;
-  closed: Record<string, number>;
-  notPlanned: Record<string, number>;
-  close: { median: Record<string, number | null>; n: Record<string, number> };
-  roadmap: { median: Record<string, number | null>; n: Record<string, number> };
-};
+const ms = (iso: string) => Date.parse(iso);
 
-export type IssueTrends = { byGroup: Record<string, IssueTrendStats>; months: IssueTrendMonth[] };
-
-export function computeIssueTrends(
-  items: IssueItem[],
-  config: DeskConfig,
-  now: number,
-  period: Period,
-  kind: string, // a tab key, or "all"
-): IssueTrends {
-  const from = periodStartSec(now, period);
-  const tz = config.calendar.timezone;
-  type Acc = { opened: number; closed: number; done: number; notPlanned: number; open: number; close: number[]; roadmap: number[] };
-  const acc: Record<string, Acc> = {};
-  const get = (k: string) => (acc[k] ??= { opened: 0, closed: 0, done: 0, notPlanned: 0, open: 0, close: [], roadmap: [] });
-  for (const k of ["all", ...groupKeys(config)]) get(k);
-  type M = { opened: Record<string, number>; closed: Record<string, number>; notPlanned: Record<string, number>; close: Record<string, number[]>; roadmap: Record<string, number[]> };
-  const months = new Map<string, M>();
-  const month = (s: number) => {
-    const k = monthKey(s, tz);
-    let m = months.get(k);
-    if (!m) months.set(k, (m = { opened: {}, closed: {}, notPlanned: {}, close: {}, roadmap: {} }));
-    return m;
-  };
-
-  for (const i of items) {
-    if (kind !== "all" && i.tab !== kind) continue;
-    const groups = ["all", i.group];
-    if (i.open) for (const g of groups) get(g).open++;
-    const created = sec(i.createdAt);
-    if (created >= from) {
-      const m = month(created);
-      for (const g of groups) {
-        get(g).opened++;
-        add(m.opened, g);
-      }
-    }
-    if (i.closedAt && sec(i.closedAt) >= from) {
-      const closed = sec(i.closedAt);
-      const m = month(closed);
-      const done = i.outcome.key === "closed_done";
-      const timed = done && i.mode === "fix";
-      for (const g of groups) {
-        const a = get(g);
-        a.closed++;
-        add(m.closed, g);
-        if (done) a.done++;
-        else {
-          a.notPlanned++;
-          add(m.notPlanned, g);
-        }
-        if (timed) {
-          a.close.push(i.ageDays);
-          (m.close[g] ??= []).push(i.ageDays);
-        }
-      }
-    }
-    if (i.mode === "roadmap" && i.roadmapAddedAt && sec(i.roadmapAddedAt) >= from) {
-      const added = sec(i.roadmapAddedAt);
-      const d = businessDaysBetween(created * 1000, added * 1000, config.calendar);
-      const m = month(added);
-      for (const g of groups) {
-        get(g).roadmap.push(d);
-        (m.roadmap[g] ??= []).push(d);
-      }
-    }
-  }
-
-  const byGroup: Record<string, IssueTrendStats> = {};
-  for (const [k, a] of Object.entries(acc)) {
-    byGroup[k] = {
-      opened: a.opened,
-      closed: a.closed,
-      closedDone: a.done,
-      notPlanned: a.notPlanned,
-      notPlannedShare: a.closed ? a.notPlanned / a.closed : null,
-      openNow: a.open,
-      medianCloseDays: medianOrNull(a.close),
-      closeN: a.close.length,
-      medianRoadmapDays: medianOrNull(a.roadmap),
-      roadmapN: a.roadmap.length,
-    };
-  }
-  const empty: M = { opened: {}, closed: {}, notPlanned: {}, close: {}, roadmap: {} };
+export function issueStats(items: IssueItem[], span: Span, config: DeskConfig): IssueStats {
+  const test = within(span);
+  const closed = items.filter((i) => i.closedAt && test(ms(i.closedAt)));
+  const done = closed.filter((i) => i.outcome.key === "closed_done");
+  const added = items.filter((i) => i.mode === "roadmap" && i.roadmapAddedAt && test(ms(i.roadmapAddedAt)));
   return {
-    byGroup,
-    months: monthRange(months.keys()).map((k) => {
-      const m = months.get(k) ?? empty;
-      return { month: k, opened: m.opened, closed: m.closed, notPlanned: m.notPlanned, close: bucketMedians(m.close), roadmap: bucketMedians(m.roadmap) };
-    }),
+    opened: items.filter((i) => test(ms(i.createdAt))).length,
+    closed: closed.length,
+    done: done.length,
+    medianCloseDays: median(done.map((i) => i.ageDays)),
+    medianRoadmapDays: median(added.map((i) => businessDaysBetween(ms(i.createdAt), ms(i.roadmapAddedAt!), config.calendar))),
   };
 }
 
-// Issues opened or closed in one month, newest first.
-export function issuesInMonth(
-  items: IssueItem[],
-  config: DeskConfig,
-  month: string,
-  which: "opened" | "closed",
-  group: string,
-  kind: string, // a tab key, or "all"
-): IssueItem[] {
-  const tz = config.calendar.timezone;
-  const at = (i: IssueItem) => (which === "opened" ? i.createdAt : i.closedAt);
-  return items
-    .filter((i) => {
-      const t = at(i);
-      return (
-        !!t &&
-        (kind === "all" || i.tab === kind) &&
-        (group === "all" || i.group === group) &&
-        monthKey(sec(t), tz) === month
-      );
-    })
-    .sort((a, b) => sec(at(b)!) - sec(at(a)!));
+// Closed for every 100 opened.
+const rate = (s: IssueStats | null) => (s && s.opened >= FEW ? Math.round((s.closed / s.opened) * 100) : null);
+const net = (s: IssueStats) => s.opened - s.closed;
+const signed = (n: number) => (n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : "0");
+
+function headline(now: IssueStats, prev: IssueStats | null): string {
+  if (!now.opened && !now.closed) return "No issues were opened or closed in this period";
+  const r = rate(now);
+  if (r == null) return `${plural(now.opened, "issue")} opened and ${num(now.closed)} closed in this period`;
+  const before = rate(prev);
+  return `We closed ${num(r)} issues for every 100 opened${before == null ? "" : r === before ? ", the same as before" : `, ${r < before ? "down" : "up"} from ${num(before)}`}`;
+}
+
+export function issueInsight(all: IssueItem[], { config, view, group, column }: InsightInput): Insight {
+  const inGroup = (g: string) => (g === "all" ? all : all.filter((i) => i.group === g));
+  const both = (g: string) => {
+    const xs = inGroup(g);
+    return { now: issueStats(xs, view.now, config), prev: view.prev && issueStats(xs, view.prev, config) };
+  };
+  const mine = inGroup(group);
+  const { now, prev } = both(group);
+  const unit = unitOf(view);
+  const cols = view.columns.map((c) => issueStats(mine, c, config));
+
+  const unclassified = (i: IssueItem) => i.kind === "unclassified";
+  const types = [
+    ...issueTabs(config.issues!).map((t) => ({ label: t.label, items: mine.filter((i) => i.tab === t.key && !unclassified(i)) })),
+    { label: "No type", items: mine.filter(unclassified) },
+  ]
+    .map((t) => ({ label: t.label, s: issueStats(t.items, view.now, config) }))
+    .filter((t) => t.s.opened || t.s.closed);
+  const widest = Math.max(1, ...types.flatMap((t) => [t.s.opened, t.s.closed]));
+
+  const inCol = within(view.columns[column]);
+  const at = cols[column];
+  const backlog = figure("Backlog change", net(now), prev && net(prev), signed, "down");
+
+  return {
+    headline: headline(now, prev),
+    figures: [
+      figure("Opened", now.opened, prev?.opened, num, "flat"),
+      figure("Closed", now.closed, prev?.closed, num, "flat"),
+      { ...backlog, note: backlog.note.replace(/^(up|down) from/, "was") },
+      figure("Typical time to close", now.medianCloseDays, prev?.medianCloseDays, daysText, "down"),
+      ...(roadmapProject(config.issues!) ? [figure("Typical time to roadmap", now.medianRoadmapDays, prev?.medianRoadmapDays, daysText, "down")] : []),
+    ],
+    charts: [
+      {
+        title: "Opened and closed",
+        line: `Issues each ${unit}. The first bar is opened, the green one closed.`,
+        max: Math.max(1, ...cols.flatMap((c) => [c.opened, c.closed])),
+        columns: cols.map((c) => ({ values: [c.opened, c.closed], text: c.opened ? num(c.opened) : "", alt: `${num(c.opened)} opened, ${num(c.closed)} closed`, few: false })),
+      },
+      {
+        title: "Typical time to close",
+        line: `Median business days, for issues closed as done that ${unit}`,
+        max: chartMax(cols.map((c) => c.medianCloseDays)),
+        columns: cols.map((c) => ({
+          values: [c.medianCloseDays],
+          text: c.medianCloseDays == null ? "" : shortDays(c.medianCloseDays),
+          alt: c.medianCloseDays == null ? "none closed as done" : `${daysText(c.medianCloseDays)}, from ${plural(c.done, "issue")}`,
+          few: c.done < FEW,
+        })),
+      },
+    ],
+    split: {
+      title: "Which types are building up",
+      line: `Blue is opened, green is closed, ${periodText(view)}`,
+      rows: types.map((t) => ({
+        label: t.label,
+        bars: [
+          { share: t.s.opened / widest, text: `${num(t.s.opened)} opened`, kind: "main" as const },
+          { share: t.s.closed / widest, text: `${num(t.s.closed)} closed`, kind: "second" as const },
+        ],
+      })),
+    },
+    list: {
+      title: inColumn("Took longest to close", view, column),
+      line: `${num(at.opened)} opened and ${num(at.closed)} closed.`,
+      empty: `Nothing was closed as done this ${unit}.`,
+      items: mine
+        .filter((i) => i.outcome.key === "closed_done" && inCol(ms(i.closedAt!)))
+        .sort((a, b) => b.ageDays - a.ageDays)
+        .map((i) => ({ kind: "issue" as const, id: i.id, number: i.number, title: i.title, author: i.author, note: daysText(i.ageDays) })),
+    },
+    table: {
+      head: ["Opened", "Closed", "Backlog change", "Time to close"],
+      row: (g) => {
+        const s = both(g);
+        return [
+          cell(s.now.opened, s.prev?.opened, num),
+          cell(s.now.closed, s.prev?.closed, num),
+          cell(net(s.now), s.prev && net(s.prev), signed),
+          cell(s.now.medianCloseDays, s.prev?.medianCloseDays, daysText),
+        ];
+      },
+    },
+    few: `In the time to close chart, faded ${unit}s have fewer than ${FEW} closed issues.`,
+    foot: "Times are in business days. Time to close counts issues closed as done. Issues have no response target.",
+  };
 }

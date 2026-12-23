@@ -25,10 +25,10 @@ what they have open.
 | **Overview** | The landing page, a one-minute summary: how the project is responding compared with the 90 days before, what needs attention, and the same for each group. Every item opens the filtered view. |
 | **PRs** | Every open PR, by what it needs and how long it has waited: past target first, then the rest, then what's waiting on authors. Filters for approved, no reviewer yet and more. Search matches reviewers too, so `?view=queue&q=<login>` is a bookmarkable personal queue. |
 | **Issues** | What still needs sorting (no type, not triaged, no roadmap decision), then what's planned or in review. Filter by your types. Only with an `issues` block. |
-| **Discussions** | Discussions by category, group and outcome. Only with a `discussions` block. |
-| **Insights** | Trends for each subject over 90 days to all time, by group: merged PRs and first-response times, issues opened vs closed and time to close or reach the roadmap, discussions posted and time to first reply. Click a month to list what happened in it. |
+| **Discussions** | What needs a follow-up (no reply, no accepted answer, no issue for an idea), then the rest. Filter by category. Only with a `discussions` block. |
+| **Insights** | How each subject changes over time, for one group or all: 14 days to all time, compared with the period before. First-response times and how many PRs got none, issues opened vs closed and which types build up, discussions that got a reply. Click a week or month to list what's behind it. |
 | **People** | Optional (`people.enabled`): everyone with a PR, issue or discussion, by group, and what each has open. |
-| **About** | What contributors can expect: the targets, what every stage and outcome means, how groups and business days work. Generated from the config. |
+| **About** | A guide for contributors: how soon to expect an answer, whose move it is, and what happens to an issue or discussion. Generated from the config. |
 
 Every item opens in a side panel with its own link (`?pr=123`, `?issue=45`), so you can
 share it, and Back closes it.

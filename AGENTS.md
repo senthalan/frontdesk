@@ -48,14 +48,15 @@ Before pushing, run `npm run typecheck`, `npm run check-config` and
 (`npm run sync` then `npm run build && npm run preview`). The `Check`
 workflow runs the same on every pull request.
 
-**Tests.** `tests/golden.test.ts` derives every PR, issue, discussion, trend
-and person from `fixtures/` (a trimmed real sync, built by
+**Tests.** `tests/golden.test.ts` derives every PR, issue, discussion, Insights
+figure and person from `fixtures/` (a trimmed real sync, built by
 `cli/make-fixtures.ts`) and compares with `tests/__snapshots__/*.json`.
 Refactors and performance work must leave those files unchanged. A real
 behavior change updates them on purpose (`npm run test:update`) so the diff
 is reviewed. Hand-written cases for the stage table and business days are in
 `tests/derive.test.ts`; for filters, sections, row wording and the Overview's
-verdict in `tests/views.test.ts`.
+verdict in `tests/views.test.ts`; for periods, Insights wording and discussion
+follow-ups in `tests/insights.test.ts`.
 
 ## Layout
 
@@ -79,16 +80,19 @@ src/
   core/                      shared and pure: config (zod — sync/CI only, never imported
                              at runtime by the page), constants (RESERVED_GROUP, group
                              requests; zod-free), calendar (business days, months),
-                             groups, bots, stats (periods, medians), outcome,
+                             groups, bots, stats (medians), periods (Insights'
+                             periods and chart columns), insight (what a subject
+                             gives Insights to draw), format (numbers in words), outcome,
                              subjects (subjectOn, zod-free), published (config.json shape)
   subjects/
     index.ts                 the registry: key, view, labels, enabled(config)
     pulls/                   derive (stage/turn/wait), queue (filters, sections, row
-                             wording), insights (merged-PR stats),
+                             wording), insights (merged-PR figures),
                              files (published JSON shapes), sync, views/
     issues/                  derive (kind/outcome/ages), sorting (needs sorting,
                              filters, row wording), insights, files, sync, views/
     discussions/             derive (outcome per category mode, issue links),
+                             followup (needs a follow-up, filters, row wording),
                              insights, files, sync, views/
   app/                       App (shell, header, view switch), Overview, About,
                              data (loading + deriving),
@@ -97,8 +101,8 @@ src/
                              GroupBar (header filters), InsightsView, PeopleView,
                              People + PersonDrawer, Panels, Groups (GroupField, changes
                              bar), listPeople and verdict (pure)
-  ui/                        Charts, Bars (Overview), FilterBar (page title, chips, search,
-                             list sections and rows), Parts (pills, chips, avatars, pager),
+  ui/                        ColumnChart (Insights), Bars (Overview), FilterBar (page title, chips, search,
+                             list sections and rows), Parts (pills, avatars),
                              SidePanel (+ PanelTitle, NextStep, PanelMore), ThemeToggle
 .github/workflows/frontdesk.yml  schedule → check → sync → build → deploy (+ keepalive)
 .github/workflows/ci.yml       pull requests: typecheck, check-config, test, build
@@ -359,10 +363,15 @@ are dropped at sync.
   batches of 20 (`fetchByNumber(..., "discussion")`), concurrent with the PR
   and issue syncs; ~20 calls for thunderid's ~320, no change to total time.
   No history file: the whole set is refetched each run.
-- Times shown are business days, like issues; "Last reply" is calendar time.
-- This view still has the older layout (category tabs, tiles, outcome chips,
-  25 per page through `useListState`). The plan is to move it to the Issues
-  layout: one list, unanswered first. URL: `view=discussions&category=…`.
+- Times shown are business days, like issues, the last reply included.
+- **Needs a follow-up** (`discussions/followup.ts`) groups the open outcomes
+  that wait for someone: `no_replies`, `unanswered`, `no_issue`. Like "needs
+  sorting", it's a grouping of outcomes, not a turn or a target. The Overview
+  counts with the same rule.
+- **View**: laid out like Issues. A headline, Category / sort / search, one row
+  of filter chips, then two sections: needs a follow-up, and the rest.
+  `category`, `filter`, `sort`, `q` in the URL; the older `?outcome=` is mapped
+  (`outcomeFilter`).
 
 ## Groups
 
@@ -427,28 +436,29 @@ name, `?stage=` → the matching filter.
   in the panel. `filter` and `q` are in the URL. Search also matches reviewers,
   so `?q=<login>` is a bookmarkable personal queue; there's deliberately no
   "my reviews" button.
-- **Insights** (`app/InsightsView.tsx`; was "Trends"): subject tabs at
-  the top (like the discussion category tabs): Pull
-  requests / Issues / Discussions (enabled ones; `subject=` in the URL).
-  Shared period picker (90 d / 6 m / 12 m / all), group and repo filters. Each subject: tiles,
-  charts from `ui/Charts.tsx`, a per-group table (group "All"), a monthly
-  data table, and click a month (or Enter on a bar) to list its items, each
-  opening its side panel.
-  - *Pull requests*: merged per month, median first response (hours), first
-    response median/p90, within target, time to merge.
-  - *Issues* (`IssueTrends.tsx`, `computeIssueTrends`): tab filter; opened
-    per month and closed per month on a **shared y-scale** with opened /
-    closed / net in both tooltips; median time to close (`fix` kinds closed
-    as done); median time to roadmap (`roadmap` kinds, by the month they were
-    added); not-planned share in tiles and tables only (volumes are small).
-  - *Discussions* (`DiscussionTrends.tsx`, `computeDiscussionTrends`):
-    category filter; posted per month; median time to first reply; Q&A
-    answer rate and Ideas → issues in tiles and the group table only (9 Q&A
-    and 73 Ideas in total — monthly charts would be noise). Everything counts
-    by the month it was posted.
-  - Issue and discussion medians are business days; months run continuously
-    so the opened and closed charts line up. Stats are computed from the
-    derived items (`deriveIssues` / `deriveDiscussions`), not raw files.
+- **Insights** (`app/InsightsView.tsx`): one page for every subject (`subject=`),
+  period (`period=`) and group. Each subject's `insights.ts` returns an
+  `Insight` (`core/insight.ts`): headline, figures, two charts, a breakdown, the
+  items behind the picked column, and a row per group. The page only draws it,
+  so a new subject or figure needs no new view.
+  - **Periods** (`core/periods.ts`): 14 / 30 / 60 / 90 days, 6 / 12 months, all.
+    Each is compared with the same length before it, only when the data covers
+    all of that and the history backfill has finished.
+  - **Charts always have twelve columns**, weeks up to 60 days and months above
+    (14 days would be one monthly bar), with the picked period in blue. Weeks
+    are seven-day steps back from now, so 14 days is exactly two.
+  - **Small numbers**: under `FEW` (5) items a column is faded, and a headline
+    states the count instead of a conclusion. Short periods swing a lot; 90 days
+    is the default for judging a trend.
+  - *Pull requests* count in the month or week they merged. One merged with no
+    response from anyone else counts as **not** on time, and the breakdown shows
+    how many ("No response"). *Issues*: closed per 100 opened, backlog change by
+    type, time to close (closed as done) and to roadmap. *Discussions* count
+    when they were posted: share with a reply, time to the first one, ideas
+    linked, questions answered.
+  - There are no lines per group: the group filter and the table do that. The
+    Overview's 90-day figures come from the same functions, and a test checks
+    they agree.
 - **People** (`people.enabled`, off by default): a lookup of what each
   person has open, not a scoreboard. Everyone from `listPeople` (open-PR
   authors, merged-PR authors, issue and discussion authors when tracked,
@@ -460,9 +470,12 @@ name, `?stage=` → the matching filter.
   PRs, open issues, merged PRs, closed issues, discussions — **no medians or
   durations**. With People off there's no person panel: a name opens the
   GitHub profile.
-- **About** (`app/About.tsx`): generated from the config — targets, stage
-  meanings (`STAGE_HINTS`), each issue tab's mode, each discussion category's
-  mode, groups, business days, and the "we don't measure people" statement.
+- **About** (`app/About.tsx`): a contributor's guide, addressed to them:
+  targets and how we're doing against them, whose move each row wording means
+  (`NEEDS` in `pulls/queue.ts`, so it can't drift from the lists), what happens
+  to an issue or discussion by type and category. Business days and groups are
+  explained in the footer of every page (`App.tsx`). Generated from the config. Don't put
+  project policy here that the config doesn't say.
 - **Side panels**: one at a time (`panel` in `App.tsx`, rendered by
   `app/Panels.tsx`), linked: a PR's author opens the person, a person's PRs
   open the PR, an issue's linked open PR opens the PR panel, a discussion's
@@ -482,19 +495,16 @@ name, `?stage=` → the matching filter.
 
 ## Charts
 
-The Overview's two plain bar charts are `ui/Bars.tsx`: one series, a value on
-every bar, the latest highlighted. Every Insights chart comes from `ui/Charts.tsx` (`StackedMonthChart`,
-`MedianLineChart`, `ChartCard`, `Tile`), so the rules live in one place.
-Direct labels at line ends are pushed apart so lines that end close together
-stay readable. Follow these rules:
-- Categorical colors from `--series-1..8` in `src/index.css`, light and dark
-  values both validated against the page surfaces. **Color follows the
-  group, never its rank**: Community is slot 1, then groups in config order.
-- One y-axis per chart; never dual-axis. Bars ≤ 24 px, 4 px rounded top,
-  2 px surface gap between stacked segments; 2 px lines; legend for ≥ 2
-  series plus direct labels on line ends; hover tooltips; a data table.
-- Two light-mode slots are under 3:1 contrast, which is why the legend,
-  direct labels and table must stay.
+`ui/ColumnChart.tsx` (Insights) and `ui/Bars.tsx` (Overview), plain HTML bars,
+no chart library. Rules:
+- One series per chart, or one pair (opened / closed, posted / replied). Colors:
+  `--accent` for the picked period or latest bar, `--bar` for the rest,
+  `--bar-2` for the second of a pair. Color never stands for a group.
+- The value is printed on every column, so nothing depends on color or hover,
+  and each column is a button with its full text as the label.
+- One extreme column doesn't flatten the others: `chartMax` scales to the next
+  one and the page cuts the tall one short, with its real value on top.
+- Faded = too few items. Say so under the chart whenever one is showing.
 
 ## Data formats and versions
 
@@ -583,7 +593,7 @@ an error instead of misreading an old file, and the sync discards an old
 - TypeScript strict; plain React (no state library); Tailwind 3 with theme
   tokens defined as CSS variables in `src/index.css` (light and dark via
   `data-theme`).
-- `derive.ts`, `queue.ts`, `sorting.ts`, `insights.ts`, `core/*`, `app/listPeople.ts` and `app/verdict.ts` stay pure (no I/O) so both the page and
+- `derive.ts`, `queue.ts`, `sorting.ts`, `followup.ts`, `insights.ts`, `core/*`, `app/listPeople.ts` and `app/verdict.ts` stay pure (no I/O) so both the page and
   scripts can use them.
 - Comments explain *why* (constraints, GitHub quirks), not what.
 - Licensed Apache-2.0.

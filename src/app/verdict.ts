@@ -1,14 +1,13 @@
 // The Overview's sentence about how things are going, for the whole project or
 // one group. Pure, so the wording rules can be tested.
 
+import { pct } from "../core/format";
 import type { OverviewScope } from "../subjects/overview-file";
 
 // Percentage points of on-time responses that count as a change.
 const MOVED = 5;
 // Fewer merged PRs than this and one or two of them move the figures a lot.
 export const FEW = 30;
-
-export const pct = (x: number) => Math.round(x * 100);
 
 // Points up or down against the 90 days before; null without both.
 export function onTimeChange(s: OverviewScope): number | null {

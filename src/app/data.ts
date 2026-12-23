@@ -24,6 +24,7 @@ const RELOAD_MS = 5 * 60_000;
 
 type Manifest = { version: 1; generatedAt: string; files: Record<string, string> };
 
+const unfinished = (h: HistoryFile | IssueHistoryFile | null) => !!h && Object.values(h.repos).some((r) => !r.backfilled);
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 // One data file: fetched when `on`, and again whenever its hash in the
@@ -84,6 +85,8 @@ export type DeskData = {
   issuesLoaded: boolean;
   // Closed issues are in too (or failed to load).
   issueHistoryLoaded: boolean;
+  // Old merged PRs or closed issues are still being collected (first syncs).
+  backfilling: { pulls: boolean; issues: boolean };
   discussionBoard: DiscussionBoard | null;
   discussionError: string | null;
   discussions: DiscussionItem[];
@@ -185,6 +188,7 @@ export function useDeskData(): DeskData {
     issues,
     issuesLoaded: !!issueBoard,
     issueHistoryLoaded: !!issueHistory || !!issueHistoryFile.error,
+    backfilling: { pulls: unfinished(historyFile.data), issues: unfinished(issueHistory) },
     discussionBoard,
     discussionError: discussionFile.error,
     discussions,
