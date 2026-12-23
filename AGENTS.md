@@ -54,7 +54,8 @@ and person from `fixtures/` (a trimmed real sync, built by
 Refactors and performance work must leave those files unchanged. A real
 behavior change updates them on purpose (`npm run test:update`) so the diff
 is reviewed. Hand-written cases for the stage table and business days are in
-`tests/derive.test.ts`.
+`tests/derive.test.ts`; for filters, sections, row wording and the Overview's
+verdict in `tests/views.test.ts`.
 
 ## Layout
 
@@ -82,18 +83,23 @@ src/
                              subjects (subjectOn, zod-free), published (config.json shape)
   subjects/
     index.ts                 the registry: key, view, labels, enabled(config)
-    pulls/                   derive (stage/turn/wait), insights (merged-PR stats),
+    pulls/                   derive (stage/turn/wait), queue (filters, sections, row
+                             wording), insights (merged-PR stats),
                              files (published JSON shapes), sync, views/
-    issues/                  derive (kind/outcome/ages), insights, files, sync, views/
+    issues/                  derive (kind/outcome/ages), sorting (needs sorting,
+                             filters, row wording), insights, files, sync, views/
     discussions/             derive (outcome per category mode, issue links),
                              insights, files, sync, views/
   app/                       App (shell, header, view switch), Overview, About,
                              data (loading + deriving),
                              desk (shared context: data, group, repo, panel), url
-                             (per-view URL state), GroupBar, InsightsView, PeopleView,
+                             (URL state and history), links (PanelLink, ViewLink),
+                             GroupBar (header filters), InsightsView, PeopleView,
                              People + PersonDrawer, Panels, Groups (GroupField, changes
-                             bar), listPeople (pure)
-  ui/                        Charts, Parts (pills, chips, avatars, pager), SidePanel, ThemeToggle
+                             bar), listPeople and verdict (pure)
+  ui/                        Charts, Bars (Overview), FilterBar (page title, chips, search,
+                             list sections and rows), Parts (pills, chips, avatars, pager),
+                             SidePanel (+ PanelTitle, NextStep, PanelMore), ThemeToggle
 .github/workflows/frontdesk.yml  schedule → check → sync → build → deploy (+ keepalive)
 .github/workflows/ci.yml       pull requests: typecheck, check-config, test, build
 .github/workflows/group-request.yml  group-request issue → config PR
@@ -105,9 +111,19 @@ src/
 - Views and drawers are `React.lazy` chunks; the landing view's code loads
   first. Don't import a view module statically from the shell, or it lands
   back in the main chunk (Vite warns `INEFFECTIVE_DYNAMIC_IMPORT`).
-- Each view owns its URL keys through `useUrlState` (`app/url.ts`): written
-  while the view is shown, removed when it goes away, so leaving a view
-  resets its filters. Group, repo and view are shared and live in `App`.
+- **URL and history** (`app/url.ts`). Each view owns its URL keys through
+  `useUrlState`; group, repo, view and the open panel are shared and live in
+  `App`. Changing a filter *replaces* the history entry. Switching views
+  (`desk.go`) and opening a panel (`desk.open`) *push* one, so Back undoes
+  them. A pushed view URL is built from scratch, so one view's keys never leak
+  into another. Never call `setQuery` for another view's keys: pass them to
+  `go(view, params)`.
+- **Panels are links**: `?pr=123`, `?issue=45`, `?discussion=6`, `?person=login`
+  (`owner/name#n` when the desk has several repos). `history.state.panel` counts
+  how deep a chain of linked panels is, and closing goes back that many entries.
+  A `?pr=` that isn't open any more resolves to its merged record.
+- **Rows and tabs are real `<a href>`s** (`PanelLink`, `ViewLink`): keyboard,
+  new tab and copy link work. Don't put `onClick` on a `<tr>`.
 
 ## Data flow
 
@@ -142,11 +158,12 @@ Key decisions:
   changes take effect as soon as the site redeploys.
 - **The Overview is precomputed, the queue isn't.** `overview.json`
   (`subjects/overview.ts`, built by the sync from the same derive functions)
-  holds only what doesn't change between syncs: issue and discussion outcome
-  counts per tab/category, group and repo, 12-month series for the
-  sparklines, and the PR 90-day stats. Open PR waits tick, so they stay
-  derived from `pr-board.json`. A test checks the precomputed counts equal
-  what the views derive.
+  holds only what doesn't change between syncs, per group and repo: PR stats
+  for the last 90 days and the 90 before, on-time share for four 90-day
+  periods, issues to sort by reason, opened / closed, open issues at each
+  month's end, and discussions needing a follow-up. Open PR waits tick, so
+  they stay derived from `pr-board.json`. A test checks the precomputed counts
+  equal what the views derive.
 - **Incremental fetch, daily full refetch.** Open PRs and discussions are
   re-fetched in detail only when `updatedAt` changed since the previous run
   (whose files are restored from the live site). Mergeability and CI state
@@ -261,6 +278,14 @@ issue is judged by its outcome.
   no kind are `unclassified`, shown in the **last** tab as "Needs a type".
   Type wins over a conflicting label (type Task + `Type/Improvement` → task).
   Tab keys in the URL are the slugged tab names (`bugs`, `others`).
+- The Issues view shows every kind in one list; the config's tabs are the
+  choices in its Type filter ("No type" = matched no kind).
+- **Needs sorting** (`issues/sorting.ts`) groups the open outcomes that wait
+  for someone to make a call: `needs_type`, triage (`untriaged`, or on the
+  board of an `untriaged` kind but still in its first column),
+  `not_on_roadmap`, and `rejected` but still open. It's a grouping of
+  outcomes, **not** a turn or a target. Everything else open is "planned or in
+  review" (a project status, or an open linked PR) or "no plan yet".
 - `issueTabs(cfg)`, `roadmapProject(cfg)` (the first roadmap kind's project:
   "time to roadmap" and history's `roadmapAddedAt` use it) and
   `projectInfo(board, name)` are the helpers; views branch on `mode`, never
@@ -279,14 +304,13 @@ issue is judged by its outcome.
 | plain | `<kind key>` (its `label`) | |
 | — | needs_type | no kind matched |
 
-- Ages are business days (open → now, closed → close). Tiles use the last
-  90 days: median time to close (completed), median time to roadmap
-  (opened → project item `createdAt`).
-- **View hierarchy** (from the mockup review): kind tabs → group tabs →
-  outcome chips → list, 25 per page, client-side. `kind`, `outcome`, `sort`,
-  `page` live in the URL; kind also in localStorage. Tiles depend on the
-  tab's mode (fix with `untriaged`: awaiting triage; fix: fix in review;
-  roadmap: not on roadmap and time to roadmap; plain: needs a type).
+- Ages are business days (open → now, closed → close). Median time to close
+  and to roadmap are in Insights.
+- **View**: a headline (how many still need sorting, and why), Type / sort /
+  search, one row of filter chips, then sections: needs sorting, planned or in
+  review, no plan yet. `kind`, `filter`, `sort`, `q` live in the URL; the older
+  `?outcome=` is mapped (`outcomeFilter`). "Recently closed" is 90 days; older
+  ones are in Insights and by link.
 - **Sync**: list open numbers (100/page), then aliased detail batches of 25
   (`fetchByNumber`). Closed issues: the same recent + resumable backfill walks
   as merged PRs, upserted by number; a reopened issue's row is dropped. The
@@ -336,8 +360,9 @@ are dropped at sync.
   and issue syncs; ~20 calls for thunderid's ~320, no change to total time.
   No history file: the whole set is refetched each run.
 - Times shown are business days, like issues; "Last reply" is calendar time.
-- The view shares `outcome` / `sort` / `page` / search state with Issues;
-  switching views resets them. URL: `view=discussions&category=…`.
+- This view still has the older layout (category tabs, tiles, outcome chips,
+  25 per page through `useListState`). The plan is to move it to the Issues
+  layout: one list, unanswered first. URL: `view=discussions&category=…`.
 
 ## Groups
 
@@ -373,30 +398,40 @@ are dropped at sync.
 
 ## Views
 
-The header: **Overview**, then one tab per enabled subject (PRs, Issues,
-Discussions; from `subjects/index.ts`), **Insights**, **People** (only with
-`people.enabled`) and **About**. `site.landing` picks the view a link
-without `view=` opens (default Overview). Old links still land: `view=trends`
-→ Insights, `view=board` → the queue, and a queue filter without a view
-(`?reviewer=<login>`, `?stage=`) → the queue.
+The header is one row: the site title, **Overview**, then one tab per enabled
+subject (PRs, Issues, Discussions; from `subjects/index.ts`), **Insights**,
+**People** (only with `people.enabled`) and **About**; then how old the data
+is, the group and repo filters, and the theme. Each view renders its own
+`GroupBar` into the header (a portal to `desk.filterSlot`), because the options
+differ by view. The group filter shows **no counts**: beside a page's headline
+they read as a second, different total; Overview compares the groups. `site.landing` picks the view a link without `view=`
+opens (default Overview). Old links still land: `view=trends` → Insights,
+`view=board` → the queue, `?reviewer=<login>` → the queue searched for that
+name, `?stage=` → the matching filter.
 
-- **Overview** (`app/Overview.tsx`): for the selected group, one card per
-  subject. PRs: waiting on us, past target, approved · conflicts, waiting on
-  author, the five most urgent PRs on us, and a 90-day line (merged, first
-  response median, share within target). Issues: per tab, open count and the
-  outcomes that need attention (warn/danger tone) as chips. Discussions: the
-  same per category. Every number opens the filtered view: `go(view,
-  params)` writes the target view's URL keys, then switches.
-- **Queue** (the **PRs** tab): open PRs only (drafts behind a toggle). No
-  merged PRs — those live in Insights. Sections: *Approved · conflicts*
-  pinned first, then *Waiting on us*, then *Waiting on author*; sorted
-  past-target first, then longest wait.
-- **Insights** (`app/InsightsView.tsx`; was "Trends"): subject tabs **above**
-  the group tabs (like the issue kind and discussion category tabs): Pull
+- **Overview** (`app/Overview.tsx`): an executive summary, for someone with a
+  minute. A sentence on how things are going (`app/verdict.ts`: on-time share
+  against the 90 days before, 5 points or more counts as a change; opened vs
+  closed issues, a tenth or more), four figures, what needs attention (each
+  opens the filtered view), the same for each group, then two trends. It covers
+  the **whole project and shows every group at once, so it has no group
+  filter**; its links carry the group. Groups are compared, people never.
+  Agreed in the redesign review; a "Where's my PR?" lookup and a "what to
+  expect" box were tried in the mockup and dropped (About has the targets).
+- **Queue** (the **PRs** tab): open PRs only. No merged PRs — those live in
+  Insights. A headline, one row of filters (`pulls/queue.ts`: waiting on us,
+  past target, approved, no reviewer yet, first review, another look, waiting
+  on author, drafts), then sections: *Approved, blocked by conflicts* pinned
+  first, *Past target*, *Within target*, and *Waiting on the author*, closed.
+  Longest wait first. A row says what the PR needs, not its stage; the stage is
+  in the panel. `filter` and `q` are in the URL. Search also matches reviewers,
+  so `?q=<login>` is a bookmarkable personal queue; there's deliberately no
+  "my reviews" button.
+- **Insights** (`app/InsightsView.tsx`; was "Trends"): subject tabs at
+  the top (like the discussion category tabs): Pull
   requests / Issues / Discussions (enabled ones; `subject=` in the URL).
-  Shared period picker (90 d / 6 m / 12 m / all), group tab and repo filter;
-  the group tabs count what's open in the subject. Each subject: tiles,
-  charts from `ui/Charts.tsx`, a per-group table (group tab "All"), a monthly
+  Shared period picker (90 d / 6 m / 12 m / all), group and repo filters. Each subject: tiles,
+  charts from `ui/Charts.tsx`, a per-group table (group "All"), a monthly
   data table, and click a month (or Enter on a bar) to list its items, each
   opening its side panel.
   - *Pull requests*: merged per month, median first response (hours), first
@@ -418,7 +453,7 @@ without `view=` opens (default Overview). Old links still land: `view=trends`
   person has open, not a scoreboard. Everyone from `listPeople` (open-PR
   authors, merged-PR authors, issue and discussion authors when tracked,
   config members; bots left out), one group at a time: on People the group
-  tabs have **no "All"** (a mixed list read as a different page and made it
+  filter has **no "All"** (a mixed list read as a different page and made it
   long); an "All" carried over from another view shows the default group.
   Columns are counts only: Open PRs, Merged, Open issues, Closed issues,
   Discussions, Last active. A row opens `PersonDrawer`: group, counts, open
@@ -433,21 +468,22 @@ without `view=` opens (default Overview). Old links still land: `view=trends`
   open the PR, an issue's linked open PR opens the PR panel, a discussion's
   linked issue opens the issue panel. All share `SidePanel` and the same
   `GroupField`. The changes bar hides while a panel is open (the field shows
-  the pending change).
-- **Drawer** (open PR): stage, turn, wait, conflict times, group,
-  approvers / reviewers / commenters / requested, last 60 timeline events.
-- Filters live in the URL (`group`, `repo`, `view`; the queue's `stage`,
-  `reviewer`; Issues and Discussions' `kind` / `category`, `outcome`,
-  `sort`, `page`; Insights' `subject`), so `?reviewer=<login>` is a
-  bookmarkable personal queue. Reviewer and issue tab are also remembered in
-  localStorage (`desk.*`, falling back to the old `prdesk.*`; wrapped in
-  try/catch). The last view is **not** remembered: a plain link opens the
-  landing view.
-- The page warns when data is > 3 h old (the schedule has probably stopped).
+  the pending change). A panel opened from a list gets Previous / Next through
+  that list. Focus moves in, stays in, and returns to the row on close.
+- **PR and issue panels** open with the next step (`NextStep`: what it needs,
+  Open on GitHub, Copy link), then the facts, then activity; the group control
+  is last, closed (`PanelMore`).
+- Every filter lives in the URL (see "URL and history"), so any view can be
+  bookmarked or shared. Nothing about the last visit is remembered except the
+  theme: a plain link opens the landing view.
+- The page warns when data is > 12 h old (the schedule has probably stopped).
+  It was 3 h, but scheduled runs are often 5-7 h apart, so it was nearly always
+  showing. The header always says how old the data is.
 
 ## Charts
 
-Every Insights chart comes from `ui/Charts.tsx` (`StackedMonthChart`,
+The Overview's two plain bar charts are `ui/Bars.tsx`: one series, a value on
+every bar, the latest highlighted. Every Insights chart comes from `ui/Charts.tsx` (`StackedMonthChart`,
 `MedianLineChart`, `ChartCard`, `Tile`), so the rules live in one place.
 Direct labels at line ends are pushed apart so lines that end close together
 stay readable. Follow these rules:
@@ -470,7 +506,7 @@ stay readable. Follow these rules:
 | `issue-board.json` | `ISSUE_BOARD_VERSION` (2) | `{ version, generatedAt, projects: ProjectInfo[] (by config name), open: RawIssue[] }` |
 | `issue-history.json` | `ISSUE_HISTORY_VERSION` (1) | like `history.json`; row = `[number, title, author, createdAt, closedAt, reason ("C"/"N"/"D"), issueType, labels, roadmapAddedAt]` |
 | `discussion-board.json` | `DISCUSSION_BOARD_VERSION` (1) | `{ version, generatedAt, fullAt?, signature?, discussions: RawDiscussion[] }` (replies as `{at, author}`, `refs` as issue numbers) |
-| `overview.json` | `OVERVIEW_VERSION` (1) | `{ version, generatedAt, months, scopes: { [repo or ""]: { [group or "all"]: { pulls?, issues?, discussions? } } } }` (`subjects/overview-file.ts`) |
+| `overview.json` | `OVERVIEW_VERSION` (2) | `{ version, generatedAt, months, periods, scopes: { [repo or ""]: { [group or "all"]: { pulls?, issues?, discussions? } } } }` (`subjects/overview-file.ts`) |
 | `manifest.json` | `version: 1` | `{ version, generatedAt, files: { [name]: hash } }` (not `state.json`) |
 | `state.json` | `version: 2` | `{ fullAt?, bots?, prs: { "owner/name#n": { m, conflictSince?, conflictResolvedAt? } } }` |
 
@@ -547,7 +583,7 @@ an error instead of misreading an old file, and the sync discards an old
 - TypeScript strict; plain React (no state library); Tailwind 3 with theme
   tokens defined as CSS variables in `src/index.css` (light and dark via
   `data-theme`).
-- `derive.ts`, `insights.ts`, `core/*` and `app/listPeople.ts` stay pure (no I/O) so both the page and
+- `derive.ts`, `queue.ts`, `sorting.ts`, `insights.ts`, `core/*`, `app/listPeople.ts` and `app/verdict.ts` stay pure (no I/O) so both the page and
   scripts can use them.
 - Comments explain *why* (constraints, GitHub quirks), not what.
 - Licensed Apache-2.0.

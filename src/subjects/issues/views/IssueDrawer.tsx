@@ -2,9 +2,11 @@ import type { DeskConfig } from "../../../core/config";
 import { issueTabs, projectInfo, roadmapProject, type IssueItem } from "../derive";
 import type { IssueBoard, RawProjectItem } from "../files";
 import { GroupField } from "../../../app/Groups";
-import { IssueBadges } from "./Issues";
-import { Avatar, AvatarStack, OutcomePill, formatSpan } from "../../../ui/Parts";
-import { SidePanel } from "../../../ui/SidePanel";
+import { groupLabel } from "../../../core/groups";
+import { issueNeed } from "../sorting";
+import { IssueBadges } from "./parts";
+import { AvatarStack, OutcomePill, formatSpan } from "../../../ui/Parts";
+import { NextStep, PanelMore, PanelTitle, SidePanel } from "../../../ui/SidePanel";
 
 const PR_URL = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)/;
 
@@ -30,30 +32,37 @@ export function IssueDrawer({
   const cfg = config.issues!;
   const tabLabel = issueTabs(cfg).find((t) => t.key === issue.tab)?.label ?? issue.tab;
   const roadmap = roadmapProject(cfg);
+  const step = issueNeed(issue, board, config);
   const title = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 
   return (
     <SidePanel label={`Issue ${issue.id}`} onClose={onClose}>
-      <div className="flex items-start justify-between gap-3">
-        <a href={issue.url} target="_blank" rel="noreferrer" className="text-base font-semibold hover:underline">
-          <span className="text-muted font-mono mr-1.5">#{issue.number}</span>
-          {issue.title}
-        </a>
-        <button onClick={onClose} className="text-muted hover:text-fg text-lg leading-none" aria-label="Close">
-          ×
-        </button>
-      </div>
-      <p className="mt-1 text-xs text-muted font-mono">{issue.repo}</p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <PanelTitle
+        number={issue.number}
+        title={issue.title}
+        meta={
+          <>
+            by{" "}
+            <button onClick={() => onOpenPerson(issue.author)} className="hover:underline" title={`Show @${issue.author}`}>
+              {issue.author}
+            </button>{" "}
+            in {issue.repo}
+          </>
+        }
+      />
+      <NextStep title={step.need} url={issue.url}>
+        <p>{step.next}</p>
+      </NextStep>
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
         <OutcomePill outcome={issue.outcome} />
         <IssueBadges issue={issue} />
       </div>
 
       <dl className="mt-4 grid grid-cols-[110px_1fr] gap-y-2 text-sm">
-        <dt className="text-muted">Kind</dt>
+        <dt className="text-muted">Type</dt>
         <dd>
-          {issue.kind === "unclassified" ? "No type" : issue.kindLabel} <span className="text-xs text-muted">· {tabLabel} tab</span>
+          {issue.kind === "unclassified" ? "No type" : issue.kindLabel}
+          {tabLabel !== issue.kindLabel && <span className="text-xs text-muted"> · under {tabLabel}</span>}
           <div className="text-xs text-muted">
             {issue.issueType ? `Issue type “${issue.issueType}”` : "No issue type"}
             {issue.kind === "unclassified" && " and no kind label"}
@@ -78,17 +87,6 @@ export function IssueDrawer({
             <dd className="text-xs">{when(issue.updatedAt)}</dd>
           </>
         )}
-        <dt className="text-muted">Author</dt>
-        <dd>
-          <button onClick={() => onOpenPerson(issue.author)} className="flex items-center gap-1.5 hover:underline" title={`Show @${issue.author}`}>
-            <Avatar login={issue.author} />
-            <span className="font-mono">@{issue.author}</span>
-          </button>
-        </dd>
-        <dt className="text-muted">Group</dt>
-        <dd>
-          <GroupField login={issue.author} group={issue.group} source={issue.groupSource} />
-        </dd>
         {issue.project && (issue.open || issue.mode === "roadmap") && (
           <ProjectRow
             label={title(issue.project)}
@@ -125,7 +123,7 @@ export function IssueDrawer({
         {issue.open && (
           <>
             <dt className="text-muted">Assignees</dt>
-            <dd><AvatarStack logins={issue.assignees} max={8} /></dd>
+            <dd>{issue.assignees.length ? <AvatarStack logins={issue.assignees} max={8} /> : <span className="text-muted">Nobody yet</span>}</dd>
             <dt className="text-muted">Activity</dt>
             <dd className="text-xs">
               {issue.comments ?? 0} comment{issue.comments === 1 ? "" : "s"} · {issue.reactions ?? 0} reaction{issue.reactions === 1 ? "" : "s"}
@@ -150,9 +148,9 @@ export function IssueDrawer({
       {!issue.open && (
         <p className="mt-4 text-xs text-muted">Closed issues keep a short record here. Open it on GitHub for the full thread.</p>
       )}
-      <a href={issue.url} target="_blank" rel="noreferrer" className="mt-6 inline-block px-3 py-1.5 rounded border border-border hover:border-muted text-sm">
-        Open on GitHub ↗
-      </a>
+      <PanelMore summary={`Author’s group: ${groupLabel(config, issue.group)}`}>
+        <GroupField login={issue.author} group={issue.group} source={issue.groupSource} />
+      </PanelMore>
     </SidePanel>
   );
 }

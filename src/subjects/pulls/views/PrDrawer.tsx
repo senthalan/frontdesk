@@ -1,92 +1,86 @@
-import { STAGE_HINTS, type DerivedPr } from "../derive";
+import { useState } from "react";
+import { useDesk } from "../../../app/desk";
 import { GroupField } from "../../../app/Groups";
-import { Avatar, AvatarStack } from "../../../ui/Parts";
-import { SidePanel } from "../../../ui/SidePanel";
-import { PrBadges, StagePill, TURN_HINTS, TURN_LABELS, WaitChip, eventLabel } from "./parts";
+import { AvatarStack, Avatar, formatSpan } from "../../../ui/Parts";
+import { NextStep, PanelMore, PanelTitle, SidePanel } from "../../../ui/SidePanel";
+import { STAGE_HINTS, type DerivedPr } from "../derive";
+import { isUnassigned, prDue, prNeed, prWho } from "../queue";
+import { PrBadges, StagePill, TONE_TEXT, eventLabel } from "./parts";
 
-export function PrDrawer({
-  pr,
-  onOpenPerson,
-  onClose,
-}: {
-  pr: DerivedPr;
-  onOpenPerson: (login: string) => void;
-  onClose: () => void;
-}) {
+const EVENTS = 6;
+const CHECKS: Record<string, string> = { SUCCESS: "Passing", FAILURE: "Failing", ERROR: "Failing", PENDING: "Running", EXPECTED: "Running" };
+
+export function PrDrawer({ pr, onOpenPerson, onClose }: { pr: DerivedPr; onOpenPerson: (login: string) => void; onClose: () => void }) {
+  const { labelOf } = useDesk();
+  const [allEvents, setAllEvents] = useState(false);
   const events = pr.timeline.slice().reverse();
-  const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : "—");
+  const when = (iso: string) => new Date(iso).toLocaleString();
+  const due = prDue(pr);
+  const wait = formatSpan(pr.onUs ? pr.waitingBusinessDays : pr.waitingDays);
 
   return (
     <SidePanel label={`Pull request ${pr.id}`} onClose={onClose}>
-      <div className="flex items-start justify-between gap-3">
-        <a href={pr.url} target="_blank" rel="noreferrer" className="text-base font-semibold hover:underline">
-          <span className="text-muted font-mono mr-1.5">#{pr.number}</span>
-          {pr.title}
-        </a>
-        <button onClick={onClose} className="text-muted hover:text-fg text-lg leading-none" aria-label="Close">
-          ×
-        </button>
-      </div>
-      <p className="mt-1 text-xs text-muted font-mono">{pr.repo}</p>
+      <PanelTitle
+        number={pr.number}
+        title={pr.title}
+        meta={
+          <>
+            by{" "}
+            <button onClick={() => onOpenPerson(pr.author)} className="hover:underline" title={`Show @${pr.author}`}>
+              {pr.author}
+            </button>{" "}
+            in {pr.repo}
+          </>
+        }
+      />
+      <NextStep title={prNeed(pr)} url={pr.url}>
+        <p>
+          {wait} waiting, <span className={TONE_TEXT[due.tone]}>{due.text}</span>
+          {pr.slaDays != null && <span className="text-muted"> ({pr.slaDays}-day target)</span>}
+        </p>
+        <p className="text-muted">{isUnassigned(pr) ? "No reviewer has been asked." : prWho(pr) || STAGE_HINTS[pr.stage]}</p>
+      </NextStep>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
         <StagePill stage={pr.stage} />
         <PrBadges pr={pr} />
       </div>
-      <p className="mt-2 text-xs text-muted">{STAGE_HINTS[pr.stage]}</p>
+      <p className="mt-1.5 text-xs text-muted">{STAGE_HINTS[pr.stage]}</p>
 
-      <dl className="mt-4 grid grid-cols-[110px_1fr] gap-y-2 text-sm">
-        <>
-            <dt className="text-muted">Turn</dt>
-            <dd title={TURN_HINTS[pr.turn]}>{TURN_LABELS[pr.turn]}</dd>
-            <dt className="text-muted">Waiting</dt>
-            <dd className="flex items-center gap-2">
-              <WaitChip pr={pr} />
-              <span className="text-xs text-muted">
-                {pr.since ? `since ${when(pr.since)}` : ""}
-                {pr.slaDays != null ? ` · target ${pr.slaDays} business day${pr.slaDays === 1 ? "" : "s"}` : ""}
-              </span>
-            </dd>
-            {pr.conflictSince && (
-              <>
-                <dt className="text-muted">Conflict</dt>
-                <dd className="text-xs">since {when(pr.conflictSince)}</dd>
-              </>
-            )}
-            {pr.conflictResolvedAt && !pr.conflictSince && (
-              <>
-                <dt className="text-muted">Conflict</dt>
-                <dd className="text-xs">resolved {when(pr.conflictResolvedAt)}</dd>
-              </>
-            )}
-        </>
-        <dt className="text-muted">Author</dt>
-        <dd>
-          <button onClick={() => onOpenPerson(pr.author)} className="flex items-center gap-1.5 hover:underline" title={`Show @${pr.author}`}>
-            <Avatar login={pr.author} />
-            <span className="font-mono">@{pr.author}</span>
-          </button>
-        </dd>
-        <dt className="text-muted">Group</dt>
-        <dd>
-          <GroupField login={pr.author} group={pr.group} source={pr.groupSource} />
-        </dd>
+      <dl className="mt-4 grid grid-cols-[110px_minmax(0,1fr)] gap-y-2 text-sm">
+        {pr.since && (
           <>
-            <dt className="text-muted">Approved by</dt>
-            <dd><AvatarStack logins={pr.approvers} max={8} /></dd>
-            <dt className="text-muted">Reviewed by</dt>
-            <dd><AvatarStack logins={pr.reviewers} max={8} /></dd>
-            <dt className="text-muted">Commented</dt>
-            <dd><AvatarStack logins={pr.commenters} max={8} /></dd>
-            <dt className="text-muted">Requested</dt>
-            <dd><AvatarStack logins={pr.requestedReviewers} max={8} /></dd>
-            <dt className="text-muted">Size</dt>
-            <dd className="font-mono text-xs">
-              <span className="text-ok-fg">+{pr.additions}</span> <span className="text-danger-fg">−{pr.deletions}</span>
-            </dd>
-            <dt className="text-muted">Checks</dt>
-            <dd className="text-xs">{pr.ciState ? pr.ciState.toLowerCase() : "none"}</dd>
+            <dt className="text-muted">Since</dt>
+            <dd>{when(pr.since)}</dd>
           </>
+        )}
+        {pr.conflictSince ? (
+          <>
+            <dt className="text-muted">Conflict</dt>
+            <dd>since {when(pr.conflictSince)}</dd>
+          </>
+        ) : (
+          pr.conflictResolvedAt && (
+            <>
+              <dt className="text-muted">Conflict</dt>
+              <dd>resolved {when(pr.conflictResolvedAt)}</dd>
+            </>
+          )
+        )}
+        <dt className="text-muted">Checks</dt>
+        <dd>{pr.ciState ? CHECKS[pr.ciState] ?? pr.ciState.toLowerCase() : "None"}</dd>
+        <dt className="text-muted">Size</dt>
+        <dd>
+          <span className="text-ok-fg">+{pr.additions}</span> <span className="text-danger-fg">−{pr.deletions}</span>
+        </dd>
+        <dt className="text-muted">Approved</dt>
+        <dd><Names logins={pr.approvers} /></dd>
+        <dt className="text-muted">Reviewed</dt>
+        <dd><Names logins={pr.reviewers} /></dd>
+        <dt className="text-muted">Asked</dt>
+        <dd><Names logins={pr.requestedReviewers} /></dd>
+        <dt className="text-muted">Commented</dt>
+        <dd><Names logins={pr.commenters} /></dd>
         {pr.labels.length > 0 && (
           <>
             <dt className="text-muted">Labels</dt>
@@ -104,9 +98,9 @@ export function PrDrawer({
 
       {events.length > 0 && (
         <>
-          <h3 className="mt-6 mb-2 text-sm font-semibold">Recent activity</h3>
+          <h3 className="mt-6 mb-2 text-sm font-semibold">Latest activity</h3>
           <ol className="relative border-l border-border ml-1.5 space-y-2.5">
-            {events.map((e, i) => {
+            {(allEvents ? events : events.slice(0, EVENTS)).map((e, i) => {
               const { text, side } = eventLabel(e, pr.author);
               const dot = side === "author" ? "bg-violet-border" : side === "reviewer" ? "bg-info-border" : "bg-border";
               return (
@@ -120,14 +114,34 @@ export function PrDrawer({
           </ol>
           <p className="mt-3 text-xs text-muted">
             <span className="inline-block w-2 h-2 rounded-full bg-violet-border mr-1" />author side
-            <span className="inline-block w-2 h-2 rounded-full bg-info-border ml-3 mr-1" />reviewer side · last 60 events
+            <span className="inline-block w-2 h-2 rounded-full bg-info-border ml-3 mr-1" />reviewer side
+            {events.length > EVENTS && (
+              <button onClick={() => setAllEvents(!allEvents)} className="ml-3 text-accent hover:underline">
+                {allEvents ? "Show less" : `Show all ${events.length}`}
+              </button>
+            )}
           </p>
         </>
       )}
 
-      <a href={pr.url} target="_blank" rel="noreferrer" className="mt-6 inline-block px-3 py-1.5 rounded border border-border hover:border-muted text-sm">
-        Open on GitHub ↗
-      </a>
+      <PanelMore summary={`Author’s group: ${labelOf(pr.group)}`}>
+        <GroupField login={pr.author} group={pr.group} source={pr.groupSource} />
+      </PanelMore>
     </SidePanel>
+  );
+}
+
+function Names({ logins }: { logins: string[] }) {
+  if (!logins.length) return <span className="text-muted">Nobody yet</span>;
+  if (logins.length > 4) return <AvatarStack logins={logins} max={10} />;
+  return (
+    <span className="flex flex-wrap gap-x-3 gap-y-1">
+      {logins.map((l) => (
+        <span key={l} className="inline-flex items-center gap-1.5 [overflow-wrap:anywhere]">
+          <Avatar login={l} size={16} />
+          {l}
+        </span>
+      ))}
+    </span>
   );
 }

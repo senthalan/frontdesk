@@ -32,6 +32,13 @@ export function formatSpan(days: number | null): string {
   return `${Math.round(days)}d`;
 }
 
+// Hours in words, for a sentence or a headline figure: "7.4 hours", "1.4 days".
+export function durationText(h: number): string {
+  const n = h < 24 ? (h < 10 ? +h.toFixed(1) : Math.round(h)) : +(h / 24).toFixed(1);
+  const unit = h < 24 ? "hour" : "day";
+  return `${n} ${unit}${n === 1 ? "" : "s"}`;
+}
+
 export function formatHours(h: number | null): string {
   return h == null ? "—" : formatSpan(h / 24);
 }

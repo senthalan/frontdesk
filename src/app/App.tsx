@@ -1,6 +1,7 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COMMUNITY, groupLabel } from "../core/groups";
 import type { DeskConfig } from "../core/config";
+import { subjectOn } from "../core/subjects";
 import { enabledSubjects } from "../subjects";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { formatRelative } from "../ui/Parts";
@@ -8,7 +9,8 @@ import { useDeskData } from "./data";
 import { DeskContext, type Desk, type Panel, type View } from "./desk";
 import { ChangesBar, GroupChangesProvider } from "./Groups";
 import { Panels } from "./Panels";
-import { readQuery, setQuery } from "./url";
+import { ViewLink } from "./links";
+import { PANEL_KEYS, dropPanelUrl, onPopState, openPanelUrl, panelDepth, panelUrl, pushUrl, readQuery, setQuery, viewUrl, type PanelKey } from "./url";
 
 // Views load on demand: the landing view's code comes first, the rest
 // (charts, issue and discussion lists, people) when they're opened.
@@ -49,7 +51,32 @@ function linkedView(): View | null {
 
 // Past this, the scheduled sync has probably stopped (GitHub pauses
 // schedules on inactive repos) — say so instead of showing stale data quietly.
-const STALE_MS = 3 * 60 * 60_000;
+// Scheduled runs are often 5-7 h apart, so a shorter limit cried wolf; the
+// header always says how old the data is.
+const STALE_MS = 12 * 60 * 60_000;
+
+// Items are "owner/name#12" everywhere; a desk with one repo writes just the
+// number in links.
+const panelValue = (id: string, config: DeskConfig) => (config.repos.length === 1 ? id.split("#")[1] : id);
+
+// Where a panel lives in the URL. A merged PR uses ?pr= like an open one.
+function panelKeyValue(p: NonNullable<Panel>, config: DeskConfig): [PanelKey, string] {
+  if (p.kind === "person") return ["person", p.login];
+  if (p.kind === "merged") return ["pr", panelValue(`${p.pr.repo}#${p.pr.number}`, config)];
+  return [p.kind, panelValue(p.id, config)];
+}
+
+function linkedPanel(config: DeskConfig): Panel {
+  for (const k of PANEL_KEYS) {
+    const v = readQuery(k);
+    if (!v) continue;
+    if (k === "person") return config.people.enabled ? { kind: "person", login: v } : null;
+    if (!subjectOn(config, k === "pr" ? "pulls" : k === "issue" ? "issues" : "discussions")) return null;
+    const id = v.includes("#") ? v : `${config.repos[0]}#${v}`;
+    return /^[^#]+#\d+$/.test(id) ? { kind: k, id } : null;
+  }
+  return null;
+}
 
 export function App() {
   const data = useDeskData();
@@ -61,6 +88,12 @@ export function App() {
   const [groupChoice, setGroup] = useState<string | null>(readQuery("group"));
   const [repo, setRepo] = useState(readQuery("repo") ?? "");
   const [panel, setPanel] = useState<Panel>(null);
+  const [panelList, setPanelList] = useState<string[]>([]);
+  // Changes on every move between views, so the view re-reads its URL keys.
+  const [visit, setVisit] = useState(0);
+  const [filterSlot, setFilterSlot] = useState<HTMLElement | null>(null);
+  // What had focus when the panel opened, to go back to.
+  const opener = useRef<Element | null>(null);
 
   const group = groupChoice ?? config?.site.defaultGroup ?? COMMUNITY;
   const views = useMemo(() => (config ? viewsFor(config) : []), [config]);
@@ -68,9 +101,10 @@ export function App() {
   // A link to a view this desk doesn't have falls back to the landing view.
   const shownView: View = view && views.some((v) => v.key === view) ? view : landing;
 
+  const viewLabel = views.find((v) => v.key === shownView)?.label;
   useEffect(() => {
-    if (config) document.title = config.site.title;
-  }, [config]);
+    if (config) document.title = shownView === landing ? config.site.title : `${viewLabel} · ${config.site.title}`;
+  }, [config, shownView, landing, viewLabel]);
 
   // Keep the shared filters in the URL; each view keeps its own keys.
   useEffect(() => {
@@ -78,13 +112,65 @@ export function App() {
     setQuery("group", group === config.site.defaultGroup ? null : group);
     setQuery("repo", repo || null);
     setQuery("view", shownView === landing ? null : shownView);
-  }, [config, group, repo, shownView, landing]);
+  }, [config, group, repo, shownView, landing, visit]);
 
-  const switchView = useCallback((v: View) => {
+  // A link can name a panel; Back and Forward can too.
+  useEffect(() => {
+    if (!config) return;
+    setPanel(linkedPanel(config));
+    return onPopState((moved) => {
+      setPanel(linkedPanel(config));
+      if (!moved) return;
+      setView(linkedView());
+      setGroup(readQuery("group"));
+      setRepo(readQuery("repo") ?? "");
+      setVisit((n) => n + 1);
+    });
+  }, [config]);
+
+  const go = useCallback((v: View, params: Record<string, string> = {}) => {
+    pushUrl(viewUrl(v, params));
     setView(v);
+    if (params.group) setGroup(params.group);
+    setPanel(null);
+    setVisit((n) => n + 1);
     window.scrollTo({ top: 0 });
   }, []);
-  const closePanel = useCallback(() => setPanel(null), []);
+
+  const open = useCallback(
+    (p: NonNullable<Panel>, list: string[] = []) => {
+      if (!config) return;
+      setPanel((cur) => {
+        if (!cur) opener.current = document.activeElement;
+        return p;
+      });
+      setPanelList(list);
+      openPanelUrl(...panelKeyValue(p, config), "push");
+    },
+    [config],
+  );
+  const step = useCallback(
+    (id: string) => {
+      if (!config || !panel || !("id" in panel)) return;
+      const p = { ...panel, id };
+      setPanel(p);
+      openPanelUrl(...panelKeyValue(p, config), "replace");
+    },
+    [config, panel],
+  );
+  // Closing undoes the entries that opening pushed, so Back afterwards leaves
+  // the list rather than reopening the panel.
+  const closePanel = useCallback(() => {
+    const depth = panelDepth();
+    setPanel(null);
+    if (depth > 0) window.history.go(-depth);
+    else dropPanelUrl();
+  }, []);
+  useEffect(() => {
+    if (panel || !opener.current) return;
+    if (opener.current.isConnected) (opener.current as HTMLElement).focus?.({ preventScroll: true });
+    opener.current = null;
+  }, [panel]);
 
   const desk: Desk | null = useMemo(
     () =>
@@ -99,11 +185,13 @@ export function App() {
             setRepo,
             multiRepo: config.repos.length > 1,
             labelOf: (key: string) => groupLabel(config, key),
-            open: setPanel,
-            switchView,
+            open,
+            hrefFor: (p) => panelUrl(...panelKeyValue(p, config)),
+            go,
+            filterSlot,
           }
         : null,
-    [data, config, site, group, repo, switchView],
+    [data, config, site, group, repo, open, go, filterSlot],
   );
 
   if (!site || !desk || !config) {
@@ -123,37 +211,29 @@ export function App() {
   return (
     <DeskContext.Provider value={desk}>
       <GroupChangesProvider config={config} host={site.host}>
-        <main className="min-h-screen px-4 sm:px-6 pt-6 pb-24 max-w-7xl mx-auto">
-          <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
-            <div className="min-w-0">
-              <h1 className="text-2xl font-semibold">{config.site.title}</h1>
-              {config.site.description && <p className="text-sm text-muted mt-0.5">{config.site.description}</p>}
-              <p className="text-xs text-muted mt-1 flex flex-wrap gap-x-3">
-                {config.repos.map((r) => (
-                  <a key={r} href={`https://github.com/${r}`} target="_blank" rel="noreferrer" className="font-mono hover:text-fg">
-                    {r}
-                  </a>
-                ))}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <nav className="inline-flex rounded border border-border overflow-hidden" aria-label="View">
-                {views.map((v) => (
-                  <button
-                    key={v.key}
-                    onClick={() => switchView(v.key)}
-                    aria-pressed={shownView === v.key}
-                    className={`px-3 py-1.5 text-sm border-l border-border first:border-l-0 ${
-                      shownView === v.key ? "bg-panel text-fg font-medium" : "text-muted hover:text-fg"
-                    }`}
-                  >
-                    {v.label}
-                  </button>
-                ))}
-              </nav>
-              <span className="text-xs text-muted" title={new Date(site.generatedAt).toLocaleString()}>
+        <main className="min-h-screen px-4 sm:px-6 pb-24 max-w-7xl mx-auto">
+          {/* One row on a wide screen; on a phone the tabs scroll under the title. */}
+          <header className="-mx-4 sm:-mx-6 px-4 sm:px-6 mb-7 bg-panel border-b border-border flex flex-wrap items-center gap-x-2 sm:gap-x-3">
+            <strong className="py-3 sm:mr-2 text-[15px] sm:text-base font-semibold">{config.site.title}</strong>
+            <nav className="order-last lg:order-none w-full lg:w-auto lg:flex-1 -mx-2 lg:mx-0 flex overflow-x-auto no-scrollbar" aria-label="Views">
+              {views.map((v) => (
+                <ViewLink
+                  key={v.key}
+                  view={v.key}
+                  current={shownView === v.key}
+                  className={`shrink-0 px-2.5 py-2.5 lg:py-4 text-sm border-b-2 focus-visible:-outline-offset-2 ${
+                    shownView === v.key ? "border-fg text-fg font-semibold" : "border-transparent text-muted hover:text-fg"
+                  }`}
+                >
+                  {v.label}
+                </ViewLink>
+              ))}
+            </nav>
+            <div className="ml-auto py-1.5 flex items-center gap-2 min-w-0">
+              <span className="hidden sm:inline text-xs text-muted whitespace-nowrap" title={new Date(site.generatedAt).toLocaleString()}>
                 Synced {formatRelative(site.generatedAt)}
               </span>
+              <div ref={setFilterSlot} className="contents" />
               <ThemeToggle />
             </div>
           </header>
@@ -171,7 +251,7 @@ export function App() {
           )}
 
           <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
-            <ViewComponent key={shownView} />
+            <ViewComponent key={`${shownView}${visit}`} />
           </Suspense>
 
           <footer className="mt-10 pt-4 border-t border-border text-xs text-muted flex flex-wrap gap-x-4 gap-y-1">
@@ -191,7 +271,7 @@ export function App() {
             )}
           </footer>
 
-          <Panels panel={panel} onClose={closePanel} />
+          <Panels panel={panel} list={panelList} onStep={step} onClose={closePanel} />
           <ChangesBar hidden={panel !== null} />
         </main>
       </GroupChangesProvider>

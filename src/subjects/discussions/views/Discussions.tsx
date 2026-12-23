@@ -4,6 +4,7 @@ import type { DeskConfig } from "../../../core/config";
 import type { Outcome } from "../../../core/outcome";
 import { middleMedian as median } from "../../../core/stats";
 import { OUTCOME_ORDER, type DiscussionItem } from "../derive";
+import { PanelLink } from "../../../app/links";
 import { Avatar, Chip, LIST_SORTS, OutcomePill, PAGE_SIZE, Pager, Pill, formatRelative, formatSpan, type ListSort } from "../../../ui/Parts";
 
 const WINDOW_MS = 90 * 86_400_000;
@@ -26,7 +27,6 @@ export function Discussions({
   groupLabel,
   showGroup,
   showRepo,
-  onOpen,
 }: {
   // Already narrowed to the group, repo and category.
   items: DiscussionItem[];
@@ -46,7 +46,6 @@ export function Discussions({
   groupLabel: (key: string) => string;
   showGroup: boolean;
   showRepo: boolean;
-  onOpen: (d: DiscussionItem) => void;
 }) {
   const mode = config.discussions?.categories[category] ?? "list";
   const open = useMemo(() => items.filter((d) => d.open), [items]);
@@ -155,11 +154,11 @@ export function Discussions({
             </thead>
             <tbody>
               {slice.map((d) => (
-                <tr key={d.id} onClick={() => onOpen(d)} className="border-b border-border last:border-b-0 hover:bg-bg/60 cursor-pointer align-top">
+                <tr key={d.id} className="relative border-b border-border last:border-b-0 hover:bg-bg/60 align-top">
                   <td className="px-3 py-2.5 min-w-0">
                     <div className="truncate" title={d.title}>
                       <span className="text-muted font-mono text-xs mr-1.5">{showRepo ? d.repo.split("/")[1] : ""}#{d.number}</span>
-                      {d.title}
+                      <PanelLink row panel={{ kind: "discussion", id: d.id }} list={list.map((x) => x.id)}>{d.title}</PanelLink>
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
                       <Avatar login={d.author} size={16} />

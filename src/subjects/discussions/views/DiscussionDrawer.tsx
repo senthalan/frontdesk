@@ -28,9 +28,6 @@ export function DiscussionDrawer({
           <span className="text-muted font-mono mr-1.5">#{d.number}</span>
           {d.title}
         </a>
-        <button onClick={onClose} className="text-muted hover:text-fg text-lg leading-none" aria-label="Close">
-          ×
-        </button>
       </div>
       <p className="mt-1 text-xs text-muted font-mono">{d.repo} · {d.category}</p>
 

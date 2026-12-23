@@ -84,8 +84,8 @@ export default function About() {
             </tbody>
           </table>
           <p className="mt-2 text-muted">
-            An issue&apos;s kind comes from its GitHub issue type, else its labels. One that matches no kind is listed under the
-            last tab as “Needs a type”.
+            An issue&apos;s kind comes from its GitHub issue type, else its labels. “Needs sorting” means someone still has to make a
+            call on it: it matches no kind, a bug hasn&apos;t been triaged, or a request has no roadmap decision.
           </p>
         </section>
       )}

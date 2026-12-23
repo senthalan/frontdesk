@@ -135,17 +135,6 @@ function openOutcome(kind: IssueKindConfig | undefined, issue: RawIssue, item: R
   return { key: kind.key, label: kindLabel(kind), tone: "neutral", open: true };
 }
 
-// Chip order for a tab: open outcomes first (project statuses in board
-// order), then closed. Chips with no issues are left out by the view.
-export function outcomeOrder(tab: IssueTab, board: IssueBoard | null): string[] {
-  const closed = ["closed_done", "closed_not_planned"];
-  const name = tab.kinds.find((k) => k.project)?.project ?? null;
-  const statuses = (projectInfo(board, name)?.statusOptions ?? []).map((s) => `${name}:${s}`);
-  if (tab.mode === "fix") return ["untriaged", "open", ...statuses, `${name}:`, "fix_in_review", ...closed];
-  if (tab.mode === "roadmap") return ["not_on_roadmap", "roadmap_unknown", "open", ...statuses, `${name}:`, "rejected", ...closed];
-  return ["needs_type", ...tab.kinds.map((k) => k.key), ...closed];
-}
-
 export function deriveIssues(
   board: IssueBoard | null,
   history: IssueHistoryFile | null,
