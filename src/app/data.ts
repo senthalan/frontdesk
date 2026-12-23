@@ -82,6 +82,8 @@ export type DeskData = {
   // Open and closed; empty until the issue files load.
   issues: IssueItem[];
   issuesLoaded: boolean;
+  // Closed issues are in too (or failed to load).
+  issueHistoryLoaded: boolean;
   discussionBoard: DiscussionBoard | null;
   discussionError: string | null;
   discussions: DiscussionItem[];
@@ -182,6 +184,7 @@ export function useDeskData(): DeskData {
     issueError: issueBoardFile.error,
     issues,
     issuesLoaded: !!issueBoard,
+    issueHistoryLoaded: !!issueHistory || !!issueHistoryFile.error,
     discussionBoard,
     discussionError: discussionFile.error,
     discussions,

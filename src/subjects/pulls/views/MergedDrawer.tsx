@@ -29,9 +29,6 @@ export function MergedDrawer({
           <span className="text-muted font-mono mr-1.5">#{pr.number}</span>
           {pr.title}
         </a>
-        <button onClick={onClose} className="text-muted hover:text-fg text-lg leading-none" aria-label="Close">
-          ×
-        </button>
       </div>
       <p className="mt-1 text-xs text-muted font-mono">{pr.repo}</p>
       <p className="mt-3 text-xs text-muted">Merged {when(pr.mergedAt)}.</p>

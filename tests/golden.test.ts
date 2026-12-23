@@ -11,6 +11,7 @@ import { PERIODS } from "../src/core/stats";
 import { computeTrends } from "../src/subjects/pulls/insights";
 import { computeIssueTrends } from "../src/subjects/issues/insights";
 import { computeDiscussionTrends } from "../src/subjects/discussions/insights";
+import { filterIssues } from "../src/subjects/issues/sorting";
 import { buildOverview } from "../src/subjects/overview";
 import { groupKeys } from "../src/core/groups";
 import { config, discussionBoard, history, issueBoard, issueHistory, now, round, snap } from "./load";
@@ -75,13 +76,17 @@ describe("golden", () => {
     const out = buildOverview(config, now, { history, issueBoard, issueHistory, discussionBoard });
     for (const g of ["all", ...groupKeys(config)]) {
       const scope = out.scopes[""][g];
-      const mine = <T extends { group: string; open: boolean }>(xs: T[]) => xs.filter((x) => x.open && (g === "all" || x.group === g));
-      for (const [tab, s] of Object.entries(scope.issues!.tabs)) {
-        expect(s.open).toBe(mine(issues).filter((i) => i.tab === tab).length);
-      }
-      for (const [c, s] of Object.entries(scope.discussions!.categories)) {
-        expect(s.open).toBe(mine(discussions).filter((d) => d.category === c).length);
-      }
+      const mine = <T extends { group: string }>(xs: T[]) => xs.filter((x) => g === "all" || x.group === g);
+      const s = scope.issues!;
+      expect(s.open).toBe(filterIssues(mine(issues), "open", issueBoard, config, now).length);
+      expect(s.toSort.type + s.toSort.triage + s.toSort.roadmap + s.toSort.rejected).toBe(filterIssues(mine(issues), "sort", issueBoard, config, now).length);
+      expect(s.closed).toBe(filterIssues(mine(issues), "closed", issueBoard, config, now).length);
+      // The last month's bar is today's count.
+      expect(s.openByMonth[s.openByMonth.length - 1]).toBe(s.open);
+      expect(scope.discussions!.open).toBe(mine(discussions).filter((d) => d.open).length);
+      expect(scope.pulls!.recent).toEqual(computeTrends(history, config, now, "90d").byGroup[g]);
+      expect(scope.pulls!.onTime[3]).toBe(scope.pulls!.recent.withinTarget);
+      expect(scope.pulls!.onTime[2]).toBe(scope.pulls!.before.withinTarget);
     }
   });
 });

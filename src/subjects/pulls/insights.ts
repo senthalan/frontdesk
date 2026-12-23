@@ -66,6 +66,8 @@ export function computeTrends(
     if (repo && r !== repo) continue;
     for (const [, , author, created, mergedAt, , firstAt] of h.rows) {
       if (isBot(author, config.bots)) continue;
+      // With an earlier `now`, this is the figure as it was then.
+      if (mergedAt > now / 1000) continue;
       total++;
       if (firstMergedAt == null || mergedAt < firstMergedAt) firstMergedAt = mergedAt;
       if (mergedAt < fromSec) continue;
@@ -179,4 +181,11 @@ export function mergedByAuthor(history: HistoryFile, config: DeskConfig, login: 
     for (const row of h.rows) if (row[2].toLowerCase() === l) out.push(toMonthPr(r, row, g));
   }
   return out.sort((a, b) => b.mergedAt - a.mergedAt);
+}
+
+// One merged PR by id ("owner/name#n"), for a link to a PR that has since merged.
+export function findMerged(history: HistoryFile, config: DeskConfig, id: string): MonthPr | null {
+  const [repo, number] = id.split("#");
+  const row = history.repos[repo]?.rows.find((r) => r[0] === Number(number));
+  return row && !isBot(row[2], config.bots) ? toMonthPr(repo, row, classifyAuthor(row[2], config).group) : null;
 }

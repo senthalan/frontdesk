@@ -16,6 +16,8 @@ export default {
         muted: "var(--muted)",
         fg: "var(--fg)",
         accent: "var(--accent)",
+        "on-accent": "var(--on-accent)",
+        bar: "var(--bar)",
         ...tone("warn"),
         ...tone("danger"),
         ...tone("ok"),

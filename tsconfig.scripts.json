@@ -19,6 +19,7 @@
     "src/core",
     "src/subjects/**/*.ts",
     "src/app/listPeople.ts",
+    "src/app/verdict.ts",
     "tests"
   ]
 }

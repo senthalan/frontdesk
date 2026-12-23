@@ -1,7 +1,7 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import type { Period } from "../core/stats";
 import { enabledSubjects, type SubjectKey } from "../subjects";
-import { countByGroup, inRepo, useDesk } from "./desk";
+import { inRepo, useDesk } from "./desk";
 import { GroupBar, SubjectTabs } from "./GroupBar";
 import { useUrlState } from "./url";
 
@@ -9,9 +9,9 @@ const PrTrends = lazy(() => import("../subjects/pulls/views/PrTrends"));
 const IssueTrends = lazy(() => import("../subjects/issues/views/IssueTrends"));
 const DiscussionTrends = lazy(() => import("../subjects/discussions/views/DiscussionTrends"));
 
-// Insights: one subject at a time (subject tabs above the group tabs, like the
-// issue kind and discussion category tabs), sharing the period, the group
-// tabs and the repo filter. The group tabs count what's open in the subject.
+// Insights: one subject at a time (tabs at the top, like the discussion
+// category tabs), sharing the period and
+// the group and repo filters.
 export default function TrendsView() {
   const desk = useDesk();
   const { config, group, repo, now, need, prs, open } = desk;
@@ -21,12 +21,6 @@ export default function TrendsView() {
   const [period, setPeriod] = useState<Period>("12m");
 
   useEffect(() => need(subject === "prs" ? ["history"] : [subject]), [need, subject]);
-
-  const counts = useMemo(() => {
-    if (subject === "issues") return countByGroup(inRepo(desk.issues, repo), (i) => i.open);
-    if (subject === "discussions") return countByGroup(inRepo(desk.discussions, repo), (d) => d.open);
-    return countByGroup(inRepo(prs, repo), (p) => p.stage !== "draft");
-  }, [subject, desk.issues, desk.discussions, prs, repo]);
 
   const common = { config, group, now, period, onPeriod: setPeriod };
   return (
@@ -39,7 +33,7 @@ export default function TrendsView() {
           onChange={setSubject}
         />
       )}
-      <GroupBar counts={counts} />
+      <GroupBar />
       <div className="space-y-5">
         <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
           {subject === "issues" ? (

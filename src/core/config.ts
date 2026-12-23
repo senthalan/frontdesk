@@ -30,7 +30,7 @@ const SiteSchema = z
     defaultGroup: z
       .string()
       .default(RESERVED_GROUP)
-      .describe('Group tab selected when the page opens: a group key, "community" or "all".'),
+      .describe('Group selected first on every view that has a group filter: a group key, "community" or "all".'),
   })
   .describe("How the page introduces itself.");
 
@@ -87,7 +87,7 @@ const ProjectSchema = z.object({
 //   plain    open or closed
 const KindSchema = z.object({
   key: KEY.describe("Short id for the kind (in links and the data)."),
-  tab: z.string().min(1).describe("Tab it's listed under. Kinds sharing a tab must share a mode."),
+  tab: z.string().min(1).describe("Its name in the Type filter (and the Insights tabs). Kinds sharing one must share a mode."),
   mode: z.enum(["fix", "roadmap", "plain"]).describe("How its issues are judged: fix, roadmap or plain."),
   label: z.string().optional().describe("Outcome label for open issues of a plain kind. Defaults to the key."),
   types: z.array(z.string()).default([]).describe("GitHub issue types of this kind (checked first)."),
@@ -114,7 +114,7 @@ const IssuesSchema = z
     kinds: z
       .array(KindSchema)
       .default(() => DEFAULT_KINDS.map((k) => KindSchema.parse(k)))
-      .describe("Issue kinds, in tab order. Unmatched issues go to the last tab as “Needs a type”."),
+      .describe("Issue kinds, in the order they are listed. Issues that match none show as “Needs a type”."),
     labels: z
       .object({
         closeReason: z

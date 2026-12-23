@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "generatedAt": "2026-12-20T16:47:24.865Z",
  "months": [
   "2026-01",
@@ -15,6 +15,24 @@
   "2026-11",
   "2026-12"
  ],
+ "periods": [
+  {
+   "from": "2025-12-25T16:47:24.865Z",
+   "to": "2026-03-25T16:47:24.865Z"
+  },
+  {
+   "from": "2026-03-25T16:47:24.865Z",
+   "to": "2026-06-23T16:47:24.865Z"
+  },
+  {
+   "from": "2026-06-23T16:47:24.865Z",
+   "to": "2026-09-21T16:47:24.865Z"
+  },
+  {
+   "from": "2026-09-21T16:47:24.865Z",
+   "to": "2026-12-20T16:47:24.865Z"
+  }
+ ],
  "scopes": {
   "": {
    "all": {
@@ -27,172 +45,49 @@
       "medianTimeToMergeH": 59.035,
       "withinTarget": 0.604
      },
-     "merged": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      75,
-      165
+     "before": {
+      "merged": 0,
+      "responded": 0,
+      "medianFirstResponseH": null,
+      "p90FirstResponseH": null,
+      "medianTimeToMergeH": null,
+      "withinTarget": null
+     },
+     "onTime": [
+      null,
+      null,
+      null,
+      0.604
      ]
     },
     "issues": {
-     "tabs": {
-      "bugs": {
-       "open": 25,
-       "attention": [
-        {
-         "outcome": {
-          "key": "untriaged",
-          "label": "Not on triage board",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 5
-        }
-       ]
-      },
-      "improvements": {
-       "open": 13,
-       "attention": []
-      },
-      "features": {
-       "open": 27,
-       "attention": [
-        {
-         "outcome": {
-          "key": "not_on_roadmap",
-          "label": "Not on roadmap",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 5
-        }
-       ]
-      },
-      "others": {
-       "open": 10,
-       "attention": [
-        {
-         "outcome": {
-          "key": "needs_type",
-          "label": "Needs a type",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 5
-        }
-       ]
-      }
+     "open": 75,
+     "toSort": {
+      "type": 5,
+      "triage": 10,
+      "roadmap": 5,
+      "rejected": 0
      },
-     "opened": [
-      5,
-      1,
-      8,
-      4,
-      4,
-      20,
-      11,
+     "opened": 170,
+     "closed": 200,
+     "openByMonth": [
+      24,
       25,
-      10,
-      42,
-      91,
-      35
-     ],
-     "closed": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      115,
-      85
+      33,
+      37,
+      41,
+      61,
+      72,
+      97,
+      107,
+      149,
+      126,
+      75
      ]
     },
     "discussions": {
-     "categories": {
-      "Design": {
-       "open": 12,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_replies",
-          "label": "No replies",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 6
-        }
-       ]
-      },
-      "Ideas": {
-       "open": 9,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_issue",
-          "label": "No issue yet",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 8
-        }
-       ]
-      },
-      "General": {
-       "open": 12,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_replies",
-          "label": "No replies",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 6
-        }
-       ]
-      },
-      "Q&A": {
-       "open": 4,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_replies",
-          "label": "No replies",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 1
-        }
-       ]
-      }
-     },
-     "posted": [
-      1,
-      2,
-      1,
-      1,
-      6,
-      2,
-      8,
-      4,
-      9,
-      3,
-      6,
-      13
-     ]
+     "open": 37,
+     "followUp": 21
     }
    },
    "community": {
@@ -205,122 +100,49 @@
       "medianTimeToMergeH": 84.259,
       "withinTarget": 0.455
      },
-     "merged": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      3,
-      8
+     "before": {
+      "merged": 0,
+      "responded": 0,
+      "medianFirstResponseH": null,
+      "p90FirstResponseH": null,
+      "medianTimeToMergeH": null,
+      "withinTarget": null
+     },
+     "onTime": [
+      null,
+      null,
+      null,
+      0.455
      ]
     },
     "issues": {
-     "tabs": {
-      "bugs": {
-       "open": 2,
-       "attention": [
-        {
-         "outcome": {
-          "key": "untriaged",
-          "label": "Not on triage board",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 1
-        }
-       ]
-      },
-      "improvements": {
-       "open": 0,
-       "attention": []
-      },
-      "features": {
-       "open": 3,
-       "attention": []
-      },
-      "others": {
-       "open": 0,
-       "attention": []
-      }
+     "open": 5,
+     "toSort": {
+      "type": 0,
+      "triage": 2,
+      "roadmap": 0,
+      "rejected": 0
      },
-     "opened": [
+     "opened": 8,
+     "closed": 11,
+     "openByMonth": [
       1,
-      0,
-      0,
       1,
-      0,
-      4,
+      1,
       2,
-      0,
-      0,
-      0,
-      4,
-      4
-     ],
-     "closed": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      7,
-      4
+      2,
+      6,
+      8,
+      8,
+      8,
+      8,
+      5,
+      5
      ]
     },
     "discussions": {
-     "categories": {
-      "Design": {
-       "open": 1,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_replies",
-          "label": "No replies",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 1
-        }
-       ]
-      },
-      "Ideas": {
-       "open": 0,
-       "attention": []
-      },
-      "General": {
-       "open": 0,
-       "attention": []
-      },
-      "Q&A": {
-       "open": 1,
-       "attention": []
-      }
-     },
-     "posted": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      2
-     ]
+     "open": 2,
+     "followUp": 1
     }
    },
    "wso2": {
@@ -333,172 +155,49 @@
       "medianTimeToMergeH": 52.867,
       "withinTarget": 0.619
      },
-     "merged": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      69,
-      141
+     "before": {
+      "merged": 0,
+      "responded": 0,
+      "medianFirstResponseH": null,
+      "p90FirstResponseH": null,
+      "medianTimeToMergeH": null,
+      "withinTarget": null
+     },
+     "onTime": [
+      null,
+      null,
+      null,
+      0.619
      ]
     },
     "issues": {
-     "tabs": {
-      "bugs": {
-       "open": 23,
-       "attention": [
-        {
-         "outcome": {
-          "key": "untriaged",
-          "label": "Not on triage board",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 4
-        }
-       ]
-      },
-      "improvements": {
-       "open": 13,
-       "attention": []
-      },
-      "features": {
-       "open": 24,
-       "attention": [
-        {
-         "outcome": {
-          "key": "not_on_roadmap",
-          "label": "Not on roadmap",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 5
-        }
-       ]
-      },
-      "others": {
-       "open": 10,
-       "attention": [
-        {
-         "outcome": {
-          "key": "needs_type",
-          "label": "Needs a type",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 5
-        }
-       ]
-      }
+     "open": 70,
+     "toSort": {
+      "type": 5,
+      "triage": 8,
+      "roadmap": 5,
+      "rejected": 0
      },
-     "opened": [
-      4,
-      1,
-      8,
-      3,
-      4,
-      16,
-      9,
+     "opened": 160,
+     "closed": 186,
+     "openByMonth": [
+      23,
       24,
-      10,
-      41,
-      87,
-      30
-     ],
-     "closed": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      107,
-      79
+      32,
+      35,
+      39,
+      55,
+      64,
+      88,
+      98,
+      139,
+      120,
+      70
      ]
     },
     "discussions": {
-     "categories": {
-      "Design": {
-       "open": 11,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_replies",
-          "label": "No replies",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 5
-        }
-       ]
-      },
-      "Ideas": {
-       "open": 8,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_issue",
-          "label": "No issue yet",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 7
-        }
-       ]
-      },
-      "General": {
-       "open": 12,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_replies",
-          "label": "No replies",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 6
-        }
-       ]
-      },
-      "Q&A": {
-       "open": 3,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_replies",
-          "label": "No replies",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 1
-        }
-       ]
-      }
-     },
-     "posted": [
-      1,
-      2,
-      1,
-      1,
-      6,
-      2,
-      8,
-      4,
-      9,
-      2,
-      6,
-      11
-     ]
+     "open": 34,
+     "followUp": 19
     }
    },
    "mosip": {
@@ -511,41 +210,32 @@
       "medianTimeToMergeH": 75.029,
       "withinTarget": 0.526
      },
-     "merged": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      3,
-      16
+     "before": {
+      "merged": 0,
+      "responded": 0,
+      "medianFirstResponseH": null,
+      "p90FirstResponseH": null,
+      "medianTimeToMergeH": null,
+      "withinTarget": null
+     },
+     "onTime": [
+      null,
+      null,
+      null,
+      0.526
      ]
     },
     "issues": {
-     "tabs": {
-      "bugs": {
-       "open": 0,
-       "attention": []
-      },
-      "improvements": {
-       "open": 0,
-       "attention": []
-      },
-      "features": {
-       "open": 0,
-       "attention": []
-      },
-      "others": {
-       "open": 0,
-       "attention": []
-      }
+     "open": 0,
+     "toSort": {
+      "type": 0,
+      "triage": 0,
+      "roadmap": 0,
+      "rejected": 0
      },
-     "opened": [
+     "opened": 2,
+     "closed": 3,
+     "openByMonth": [
       0,
       0,
       0,
@@ -554,69 +244,15 @@
       0,
       0,
       1,
-      0,
       1,
-      0,
-      1
-     ],
-     "closed": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      2,
       1,
-      2
+      0
      ]
     },
     "discussions": {
-     "categories": {
-      "Design": {
-       "open": 0,
-       "attention": []
-      },
-      "Ideas": {
-       "open": 1,
-       "attention": [
-        {
-         "outcome": {
-          "key": "no_issue",
-          "label": "No issue yet",
-          "tone": "warn",
-          "open": true
-         },
-         "n": 1
-        }
-       ]
-      },
-      "General": {
-       "open": 0,
-       "attention": []
-      },
-      "Q&A": {
-       "open": 0,
-       "attention": []
-      }
-     },
-     "posted": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0
-     ]
+     "open": 1,
+     "followUp": 1
     }
    }
   }

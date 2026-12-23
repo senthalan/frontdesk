@@ -32,7 +32,7 @@
         },
         "defaultGroup": {
           "default": "community",
-          "description": "Group tab selected when the page opens: a group key, \"community\" or \"all\".",
+          "description": "Group selected first on every view that has a group filter: a group key, \"community\" or \"all\".",
           "type": "string"
         }
       },
@@ -308,7 +308,7 @@
               "untriaged": false
             }
           ],
-          "description": "Issue kinds, in tab order. Unmatched issues go to the last tab as “Needs a type”.",
+          "description": "Issue kinds, in the order they are listed. Issues that match none show as “Needs a type”.",
           "type": "array",
           "items": {
             "type": "object",
@@ -321,7 +321,7 @@
               "tab": {
                 "type": "string",
                 "minLength": 1,
-                "description": "Tab it's listed under. Kinds sharing a tab must share a mode."
+                "description": "Its name in the Type filter (and the Insights tabs). Kinds sharing one must share a mode."
               },
               "mode": {
                 "type": "string",

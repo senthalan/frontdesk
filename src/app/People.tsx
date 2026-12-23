@@ -278,9 +278,6 @@ export function PersonDrawer({
           <Avatar login={login} size={36} />
           <span className="text-base font-semibold font-mono">@{login}</span>
         </a>
-        <button onClick={onClose} className="text-muted hover:text-fg text-lg leading-none" aria-label="Close">
-          ×
-        </button>
       </div>
 
       <dl className="mt-4 grid grid-cols-[110px_1fr] gap-y-2 text-sm">

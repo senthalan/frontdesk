@@ -1,16 +1,15 @@
 // Builds overview.json (see overview-file.ts) from the synced data. Runs in
 // the sync; pure, so the tests can run it too.
 
-import { isBot } from "../core/bots";
 import { monthKey } from "../core/calendar";
 import type { DeskConfig } from "../core/config";
-import { classifyAuthor, groupKeys } from "../core/groups";
-import type { Outcome } from "../core/outcome";
-import { OVERVIEW_MONTHS, OVERVIEW_VERSION, type OpenSummary, type OverviewFile, type OverviewScope } from "./overview-file";
+import { groupKeys } from "../core/groups";
+import { OVERVIEW_MONTHS, OVERVIEW_PERIODS, OVERVIEW_VERSION, PERIOD_DAYS, type OverviewFile, type OverviewScope } from "./overview-file";
 import { subjectOn } from "../core/subjects";
 import { computeTrends } from "./pulls/insights";
 import type { HistoryFile } from "./pulls/files";
-import { deriveIssues, issueTabs, type IssueItem } from "./issues/derive";
+import { deriveIssues, type IssueItem } from "./issues/derive";
+import { sortReason, type SortReason } from "./issues/sorting";
 import type { IssueBoard, IssueHistoryFile } from "./issues/files";
 import { deriveDiscussions } from "./discussions/derive";
 import type { DiscussionBoard } from "./discussions/files";
@@ -28,17 +27,17 @@ function lastMonths(nowMs: number, timeZone: string, n: number): string[] {
   return out;
 }
 
-function summarize<T extends { open: boolean; outcome: Outcome }>(items: T[]): OpenSummary {
-  const open = items.filter((i) => i.open);
-  const m = new Map<string, { outcome: Outcome; n: number }>();
-  for (const { outcome } of open) {
-    if (outcome.tone !== "warn" && outcome.tone !== "danger") continue;
-    const e = m.get(outcome.key);
-    if (e) e.n++;
-    else m.set(outcome.key, { outcome, n: 1 });
-  }
-  return { open: open.length, attention: [...m.values()] };
+// When a calendar month ends: the first instant whose month is later. Found by
+// stepping back from a safe upper bound, so time zones need no special case.
+function monthEnd(month: string, timeZone: string): number {
+  const [y, m] = month.split("-").map(Number);
+  const HOUR = 3_600_000;
+  let t = Date.UTC(y, m, 1) + 24 * HOUR;
+  while (monthKey((t - HOUR) / 1000, timeZone) > month) t -= HOUR;
+  return t;
 }
+
+const FOLLOW_UP = new Set(["no_replies", "unanswered", "no_issue"]);
 
 export function buildOverview(
   config: DeskConfig,
@@ -47,21 +46,19 @@ export function buildOverview(
 ): OverviewFile {
   const tz = config.calendar.timezone;
   const months = lastMonths(nowMs, tz, OVERVIEW_MONTHS);
-  const index = new Map(months.map((m, i) => [m, i]));
-  const series = () => new Array<number>(months.length).fill(0);
-  const bump = (arr: number[], sec: number) => {
-    const i = index.get(monthKey(sec, tz));
-    if (i != null) arr[i]++;
-  };
-  const sec = (iso: string) => Date.parse(iso) / 1000;
+  const ends = months.map((m) => Math.min(monthEnd(m, tz), nowMs));
+  const PERIOD = PERIOD_DAYS * 86_400_000;
+  const periods = Array.from({ length: OVERVIEW_PERIODS }, (_, i) => {
+    const to = nowMs - (OVERVIEW_PERIODS - 1 - i) * PERIOD;
+    return { from: to - PERIOD, to };
+  });
+  const ms = (iso: string) => Date.parse(iso);
 
   const issues: IssueItem[] = config.issues && data.issueBoard ? deriveIssues(data.issueBoard, data.issueHistory, config, nowMs) : [];
   const byId = new Map(issues.map((i) => [i.id, i]));
   const discussions = config.discussions && data.discussionBoard
     ? deriveDiscussions(data.discussionBoard, config, config.issues ? byId : null, nowMs)
     : [];
-  const tabs = config.issues ? issueTabs(config.issues) : [];
-  const categories = Object.keys(config.discussions?.categories ?? {});
   const groups = ["all", ...groupKeys(config)];
   const repos = config.repos.length > 1 ? ["", ...config.repos] : [""];
   const inScope = (repo: string, group: string) => (x: { repo: string; group: string }) =>
@@ -70,46 +67,37 @@ export function buildOverview(
   const scopes: OverviewFile["scopes"] = {};
   for (const repo of repos) {
     scopes[repo] = {};
-    const trends = subjectOn(config, "pulls") && data.history ? computeTrends(data.history, config, nowMs, "90d", repo || null) : null;
+    const { history, issueBoard } = data;
+    const trends = subjectOn(config, "pulls") && history ? periods.map((p) => computeTrends(history, config, p.to, "90d", repo || null)) : null;
     for (const group of groups) {
       const scope: OverviewScope = {};
-      if (trends && data.history) {
-        const merged = series();
-        for (const [r, h] of Object.entries(data.history.repos)) {
-          if (repo && r !== repo) continue;
-          for (const [, , author, , mergedAt] of h.rows) {
-            if (isBot(author, config.bots)) continue;
-            if (group !== "all" && classifyAuthor(author, config).group !== group) continue;
-            bump(merged, mergedAt);
-          }
-        }
-        scope.pulls = { recent: trends.byGroup[group], merged };
+      if (trends) {
+        const stats = trends.map((t) => t.byGroup[group]);
+        scope.pulls = { recent: stats[stats.length - 1], before: stats[stats.length - 2], onTime: stats.map((s) => s.withinTarget) };
       }
-      if (config.issues && data.issueBoard) {
+      if (config.issues && issueBoard) {
         const mine = issues.filter(inScope(repo, group));
-        const opened = series();
-        const closed = series();
+        const since = nowMs - PERIOD;
+        const toSort: Record<SortReason, number> = { type: 0, triage: 0, roadmap: 0, rejected: 0 };
         for (const i of mine) {
-          bump(opened, sec(i.createdAt));
-          if (i.closedAt) bump(closed, sec(i.closedAt));
+          const r = sortReason(i, issueBoard, config);
+          if (r) toSort[r]++;
         }
+        const openAt = (t: number) => mine.filter((i) => ms(i.createdAt) <= t && (!i.closedAt || ms(i.closedAt) > t)).length;
         scope.issues = {
-          tabs: Object.fromEntries(tabs.map((t) => [t.key, summarize(mine.filter((i) => i.tab === t.key))])),
-          opened,
-          closed,
+          open: mine.filter((i) => i.open).length,
+          toSort,
+          opened: mine.filter((i) => ms(i.createdAt) >= since).length,
+          closed: mine.filter((i) => i.closedAt && ms(i.closedAt) >= since).length,
+          openByMonth: ends.map(openAt),
         };
       }
       if (config.discussions && data.discussionBoard) {
-        const mine = discussions.filter(inScope(repo, group));
-        const posted = series();
-        for (const d of mine) bump(posted, sec(d.createdAt));
-        scope.discussions = {
-          categories: Object.fromEntries(categories.map((c) => [c, summarize(mine.filter((d) => d.category === c))])),
-          posted,
-        };
+        const open = discussions.filter(inScope(repo, group)).filter((d) => d.open);
+        scope.discussions = { open: open.length, followUp: open.filter((d) => FOLLOW_UP.has(d.outcome.key)).length };
       }
       scopes[repo][group] = scope;
     }
   }
-  return { version: OVERVIEW_VERSION, generatedAt: new Date(nowMs).toISOString(), months, scopes };
+  return { version: OVERVIEW_VERSION, generatedAt: new Date(nowMs).toISOString(), months, periods: periods.map((p) => ({ from: new Date(p.from).toISOString(), to: new Date(p.to).toISOString() })), scopes };
 }

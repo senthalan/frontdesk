@@ -22,13 +22,16 @@ what they have open.
 
 | View | Shows |
 | --- | --- |
-| **Overview** | The landing page: for the selected group, what's waiting on us in each subject, the most urgent PRs, and the last 90 days at a glance. Every number opens the filtered view. |
-| **PRs** | Every open PR in one stage, by whose move it is (drafts behind a toggle). A reviewer filter makes `?reviewer=<login>` a bookmarkable personal queue. |
-| **Issues** | Open and closed issues by kind (your tabs), group and outcome. Only with an `issues` block. |
+| **Overview** | The landing page, a one-minute summary: how the project is responding compared with the 90 days before, what needs attention, and the same for each group. Every item opens the filtered view. |
+| **PRs** | Every open PR, by what it needs and how long it has waited: past target first, then the rest, then what's waiting on authors. Filters for approved, no reviewer yet and more. Search matches reviewers too, so `?view=queue&q=<login>` is a bookmarkable personal queue. |
+| **Issues** | What still needs sorting (no type, not triaged, no roadmap decision), then what's planned or in review. Filter by your types. Only with an `issues` block. |
 | **Discussions** | Discussions by category, group and outcome. Only with a `discussions` block. |
 | **Insights** | Trends for each subject over 90 days to all time, by group: merged PRs and first-response times, issues opened vs closed and time to close or reach the roadmap, discussions posted and time to first reply. Click a month to list what happened in it. |
 | **People** | Optional (`people.enabled`): everyone with a PR, issue or discussion, by group, and what each has open. |
 | **About** | What contributors can expect: the targets, what every stage and outcome means, how groups and business days work. Generated from the config. |
+
+Every item opens in a side panel with its own link (`?pr=123`, `?issue=45`), so you can
+share it, and Back closes it.
 
 Every open PR is placed in one stage, by whose move it is:
 
@@ -103,7 +106,7 @@ subject has its own block, and a block being there turns the subject on.
 | --- | --- | --- |
 | `site.title`, `site.description` | `"Front desk"` | Page heading. |
 | `site.landing` | `"overview"` | View the page opens on: `overview`, `pulls`, `issues` or `discussions`. |
-| `site.defaultGroup` | `"community"` | Group tab selected first: a group key, `community` or `all`. |
+| `site.defaultGroup` | `"community"` | Group selected first on PRs, Issues, Discussions and Insights (Overview shows them all): a group key, `community` or `all`. |
 | `repos` | required | `owner/name` of each repository to track. |
 | `calendar.timezone` | `"UTC"` | IANA timezone that defines your working days and months. |
 | `calendar.weekend` | `["sat", "sun"]` | Days off, by name (`mon` … `sun`). |
@@ -249,7 +252,7 @@ browser
   for a full run and 60 for a usual one, for a repo with 230 open PRs, 900
   open issues and 320 discussions: well within the built-in token's hourly
   limit.
-- **Landing page:** about 57 KB of JavaScript and 40 KB of data, gzipped,
+- **Landing page:** about 61 KB of JavaScript and 40 KB of data, gzipped,
   for that repo; other views load their code and data when opened. The
   page only re-downloads a data file when its content changed.
 - **History:** the first run backfills every merged PR and closed issue
