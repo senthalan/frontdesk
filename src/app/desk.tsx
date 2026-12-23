@@ -4,7 +4,7 @@
 
 import { createContext, useContext } from "react";
 import type { DeskConfig } from "../core/config";
-import type { MonthPr } from "../subjects/pulls/insights";
+import type { MergedPr } from "../subjects/pulls/insights";
 import type { DeskData } from "./data";
 
 export const ALL = "all";
@@ -13,7 +13,7 @@ export const ALL = "all";
 // A "pr" that isn't open any more resolves to its merged record (see Panels).
 export type Panel =
   | { kind: "pr"; id: string }
-  | { kind: "merged"; pr: MonthPr }
+  | { kind: "merged"; pr: MergedPr }
   | { kind: "person"; login: string }
   | { kind: "issue"; id: string }
   | { kind: "discussion"; id: string }

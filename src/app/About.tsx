@@ -1,139 +1,169 @@
+import { useEffect, type ReactNode } from "react";
+import type { IssueKindConfig } from "../core/config";
+import { pctText, plural } from "../core/format";
 import { subjectOn } from "../core/subjects";
-import { OUTCOME_ORDER } from "../subjects/discussions/derive";
-import { issueTabs } from "../subjects/issues/derive";
-import { STAGE_HINTS, STAGE_LABELS, STAGE_ORDER, targetsOf } from "../subjects/pulls/derive";
-import { formatRelative } from "../ui/Parts";
-import { useDesk } from "./desk";
+import { issueTabs, type IssueTab } from "../subjects/issues/derive";
+import { targetsOf } from "../subjects/pulls/derive";
+import { NEEDS, inFilter } from "../subjects/pulls/queue";
+import { PageTitle } from "../ui/FilterBar";
+import { ALL, useDesk } from "./desk";
+import { ViewLink } from "./links";
 
-const DAY_NAMES: Record<string, string> = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
+const LINK = "text-accent hover:underline";
 
-const MODE_TEXT = {
-  fix: "Judged by whether it gets fixed: closed, a fix in review (an open pull request closes it), or its status on the triage board.",
-  roadmap: "Judged by whether it reaches the roadmap: on the roadmap project (and its status there), rejected, or not on it yet.",
-  plain: "Open or closed.",
+function issueText(t: IssueTab): string {
+  const kind: IssueKindConfig | undefined = t.kinds.find((k) => k.project) ?? t.kinds[0];
+  if (t.mode === "roadmap") return "It needs a roadmap decision first. Once it’s on the roadmap, its status shows here.";
+  if (t.mode === "plain") return "It stays open until it’s done. If a pull request is open for it, that shows here.";
+  const fix = "When a fix is in review, that shows here, and merging it closes the issue.";
+  if (!kind?.project) return fix;
+  return kind.untriaged ? `It’s triaged first. ${fix}` : `It can get a status on the ${kind.project} board. ${fix}`;
+}
+
+const DISCUSSION_TEXT = {
+  answer: "It needs a follow-up until a reply is marked as the answer.",
+  idea: "It needs a follow-up until a reply links an issue for it.",
+  list: "It needs a follow-up until someone other than you replies.",
 };
 
-const CATEGORY_TEXT = {
-  answer: "Answered (an answer was marked), replied but not answered, or no replies yet.",
-  idea: "Linked to an issue (a reply links one), or no issue yet.",
-  list: "Replied to by someone other than the author, or no replies yet.",
-};
-
-// What the page shows and what contributors can expect. Plain language,
-// generated from the config so it can't drift from what the page does.
+// A contributor's guide to the page: how fast to expect an answer, whose move
+// it is, what happens to an issue or a discussion. Plain language, and
+// generated from the config and the same wording the lists use, so it can't
+// drift from what the page does.
 export default function About() {
-  const { config, site, host } = useDesk();
+  const { config, need, overview, prs, board } = useDesk();
+  useEffect(() => need(["overview"]), [need]);
+  const pullsOn = subjectOn(config, "pulls");
   const targets = targetsOf(config);
-  const cal = config.calendar;
-  return (
-    <article className="max-w-3xl space-y-6 text-sm leading-relaxed">
-      <section>
-        <h2 className="text-base font-semibold mb-1">What this page is</h2>
-        <p>
-          {config.site.description ?? "A public view of how this project responds to its community."} It covers{" "}
-          {config.repos.map((r, i) => (
-            <span key={r}>
-              {i > 0 && (i === config.repos.length - 1 ? " and " : ", ")}
-              <a href={`https://github.com/${r}`} className="font-mono underline" target="_blank" rel="noreferrer">{r}</a>
-            </span>
-          ))}
-          . It's rebuilt from GitHub on a schedule; the data shown is from {site ? formatRelative(site.generatedAt) : "the last sync"}.
-        </p>
-        <p className="mt-2">
-          <strong>We measure how the project responds, not individuals.</strong> Speed and load are only ever shown for the
-          project and its groups. People appear by name only to show what they have open.
-        </p>
-      </section>
+  const stats = overview?.scopes[""]?.[ALL]?.pulls?.recent;
+  const us = inFilter(prs, "us").length;
+  const past = inFilter(prs, "past").length;
 
-      {subjectOn(config, "pulls") && (
-        <section>
-          <h2 className="text-base font-semibold mb-1">Pull requests: what to expect</h2>
-          <p>Our targets, in business days:</p>
-          <ul className="list-disc pl-5 my-2">
-            <li>a first review or comment within <strong>{targets.firstReview}</strong> day{targets.firstReview === 1 ? "" : "s"} of opening</li>
-            <li>another look within <strong>{targets.reReview}</strong> day{targets.reReview === 1 ? "" : "s"} after you update it</li>
-            <li>a merge within <strong>{targets.merge}</strong> day{targets.merge === 1 ? "" : "s"} of approval</li>
-          </ul>
-          <p>A wait turns amber at half the target and red past it. Each open pull request is in one stage, by whose move it is:</p>
-          <table className="mt-2 w-full">
-            <tbody>
-              {[...STAGE_ORDER, "draft" as const].map((s) => (
-                <tr key={s} className="border-t border-border align-top">
-                  <td className="py-1.5 pr-3 font-medium whitespace-nowrap">{STAGE_LABELS[s]}</td>
-                  <td className="py-1.5 text-muted">{STAGE_HINTS[s]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-2 text-muted">Bots never move a pull request between stages, and their comments don&apos;t count as a review.</p>
-        </section>
+  return (
+    <article className="text-sm leading-relaxed">
+      <PageTitle title="What to expect when you contribute">
+        How this page tracks{" "}
+        {config.repos.map((r, i) => (
+          <span key={r}>
+            {i > 0 && (i === config.repos.length - 1 ? " and " : ", ")}
+            <a href={`https://github.com/${r}`} className={LINK} target="_blank" rel="noreferrer">{r}</a>
+          </span>
+        ))}
+        , and what its words mean.
+      </PageTitle>
+
+      {pullsOn && (
+        <>
+          <Section title="How soon we answer">
+            <dl className="grid sm:grid-cols-3 gap-x-8 gap-y-4">
+              <Target days={targets.firstReview}>for a first review or comment</Target>
+              <Target days={targets.reReview}>for another look after you update it</Target>
+              <Target days={targets.merge}>to merge once it’s approved</Target>
+            </dl>
+            <p className="mt-4 text-muted">
+              These are targets for pull requests, not promises, in business days.
+              {stats?.withinTarget != null && ` Over the last 90 days, ${pctText(stats.withinTarget)} of first responses came on time.`}
+              {board && us > 0 && ` Right now, ${past} of the ${us} pull requests waiting on us ${past === 1 ? "is" : "are"} past target.`}{" "}
+              <ViewLink view="insights" params={{ group: ALL }} className={LINK}>See how that’s changing</ViewLink>
+            </p>
+          </Section>
+
+          <Section title="Whose move it is">
+            <p>
+              Every open pull request says what it needs next. To find yours, search for your GitHub username on the{" "}
+              <ViewLink view="queue" params={{ group: ALL }} className={LINK}>PRs page</ViewLink>.
+            </p>
+            <div className="mt-4 grid md:grid-cols-2 gap-4">
+              <Moves
+                title="Our move"
+                rows={[
+                  [NEEDS.first, "Nobody but you has reviewed it or commented yet."],
+                  [NEEDS.again, "You pushed or replied after the last review."],
+                  [NEEDS.merge, "It’s approved and nothing is in the way."],
+                  [NEEDS.checks, "It’s approved, but its checks are failing."],
+                  [NEEDS.resolve, "It’s approved, and you let maintainers edit the branch, so we can fix the conflicts."],
+                ]}
+              />
+              <Moves
+                title="Your move"
+                rows={[
+                  [NEEDS.respond, "A reviewer spoke last. Push a change or reply, and it comes back to us."],
+                  [NEEDS.conflict, "It conflicts with the base branch. Update it, and it comes back to us."],
+                  [NEEDS.draft, "Mark it ready for review when you want us to look."],
+                ]}
+              />
+            </div>
+            <p className="mt-3 text-muted">
+              Bots don&apos;t count: their reviews and comments never move a pull request or stop the clock.
+            </p>
+          </Section>
+        </>
       )}
 
       {config.issues && (
-        <section>
-          <h2 className="text-base font-semibold mb-1">Issues</h2>
-          <p>Issues have no turn or target: each is judged by where it ended up.</p>
-          <table className="mt-2 w-full">
-            <tbody>
-              {issueTabs(config.issues).map((t) => (
-                <tr key={t.key} className="border-t border-border align-top">
-                  <td className="py-1.5 pr-3 font-medium whitespace-nowrap">{t.label}</td>
-                  <td className="py-1.5 text-muted">{MODE_TEXT[t.mode]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-2 text-muted">
-            An issue&apos;s kind comes from its GitHub issue type, else its labels. “Needs sorting” means someone still has to make a
-            call on it: it matches no kind, a bug hasn&apos;t been triaged, or a request has no roadmap decision.
+        <Section title="What happens to an issue">
+          <p>
+            Issues have no response target. Each shows where it stands, and a new one usually starts under “Needs sorting” until someone
+            gives it a type{config.issues.kinds.some((k) => k.untriaged || k.mode === "roadmap") ? " and makes the first call on it" : ""}.
           </p>
-        </section>
+          <Rows rows={issueTabs(config.issues).map((t) => [t.label, issueText(t)])} />
+        </Section>
       )}
 
       {config.discussions && (
-        <section>
-          <h2 className="text-base font-semibold mb-1">Discussions</h2>
-          <table className="mt-2 w-full">
-            <tbody>
-              {Object.entries(config.discussions.categories).map(([c, mode]) => (
-                <tr key={c} className="border-t border-border align-top">
-                  <td className="py-1.5 pr-3 font-medium whitespace-nowrap">{c}</td>
-                  <td className="py-1.5 text-muted" title={OUTCOME_ORDER[mode].join(", ")}>{CATEGORY_TEXT[mode]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      )}
-
-      <section>
-        <h2 className="text-base font-semibold mb-1">Groups</h2>
-        <p>
-          Authors are split into the groups listed in the config ({config.groups.map((g) => g.label).join(", ") || "none"}); everyone
-          else is <strong>{config.community.label}</strong>, shown first. Groups come only from those lists, never from GitHub
-          profiles. If you&apos;re in the wrong group, any side panel lets you request a change; it opens an issue that a
-          maintainer reviews.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-base font-semibold mb-1">Business days</h2>
-        <p>
-          Times are counted in business days in {cal.timezone}, leaving out{" "}
-          {cal.weekend.map((d) => DAY_NAMES[d]).join(" and ") || "no weekdays"}
-          {cal.holidays.length ? ` and ${cal.holidays.length} listed holiday${cal.holidays.length === 1 ? "" : "s"}` : ""}.
-        </p>
-      </section>
-
-      {host && (
-        <p className="text-xs text-muted">
-          Configured in{" "}
-          <a className="underline" href={`https://github.com/${host}/blob/main/desk.config.json`} target="_blank" rel="noreferrer">
-            desk.config.json
-          </a>
-          .
-        </p>
+        <Section title="What happens to a discussion">
+          <p>Discussions have no response target either. What counts as followed up depends on the category.</p>
+          <Rows rows={Object.entries(config.discussions.categories).map(([c, mode]) => [c, DISCUSSION_TEXT[mode]])} />
+        </Section>
       )}
     </article>
+  );
+}
+
+// The heading beside its text on a wide screen, above it on a narrow one.
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="py-7 border-t border-border grid lg:grid-cols-[260px_minmax(0,1fr)] gap-x-10 gap-y-3">
+      <h2 className="text-lg leading-snug font-semibold">{title}</h2>
+      <div className="min-w-0 max-w-[860px]">{children}</div>
+    </section>
+  );
+}
+
+function Target({ days, children }: { days: number; children: ReactNode }) {
+  return (
+    <div className="flex flex-col-reverse justify-end">
+      <dt>{children}</dt>
+      <dd className="text-3xl font-semibold tracking-tight">{plural(days, "day")}</dd>
+    </div>
+  );
+}
+
+function Moves({ title, rows }: { title: string; rows: [string, string][] }) {
+  return (
+    <section className="rounded-lg border border-border bg-panel p-5">
+      <h3 className="text-base font-semibold">{title}</h3>
+      <dl className="mt-2">
+        {rows.map(([what, why]) => (
+          <div key={what} className="py-2.5 border-t border-border first:border-t-0">
+            <dt className="font-medium">{what}</dt>
+            <dd className="text-muted">{why}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Rows({ rows }: { rows: [string, string][] }) {
+  return (
+    <dl className="mt-3 first:mt-0">
+      {rows.map(([what, text]) => (
+        <div key={what} className="py-2.5 border-t border-border first:border-t-0 sm:grid sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-4">
+          <dt className="font-medium">{what}</dt>
+          <dd className="text-muted">{text}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

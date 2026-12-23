@@ -18,6 +18,7 @@ export default {
         accent: "var(--accent)",
         "on-accent": "var(--on-accent)",
         bar: "var(--bar)",
+        "bar-2": "var(--bar-2)",
         ...tone("warn"),
         ...tone("danger"),
         ...tone("ok"),

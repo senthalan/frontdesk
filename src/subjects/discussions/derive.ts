@@ -48,12 +48,6 @@ export type DiscussionItem = {
   otherRefs: number[];
 };
 
-export const OUTCOME_ORDER: Record<DiscussionMode, string[]> = {
-  answer: ["no_replies", "unanswered", "answered", "closed"],
-  idea: ["no_issue", "linked", "closed"],
-  list: ["no_replies", "replied", "closed"],
-};
-
 const REASONS: Record<string, string> = { RESOLVED: "Resolved", OUTDATED: "Outdated", DUPLICATE: "Duplicate" };
 
 export function deriveDiscussions(

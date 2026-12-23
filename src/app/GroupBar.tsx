@@ -56,34 +56,3 @@ function RepoSelect() {
     </select>
   );
 }
-
-// Subject-level tabs (issue kind, discussion category, Trends subject) that
-// sit at the top of the view.
-export function SubjectTabs<T extends string>({
-  label,
-  tabs,
-  value,
-  onChange,
-}: {
-  label: string;
-  tabs: { key: T; label: string }[];
-  value: T;
-  onChange: (v: T) => void;
-}) {
-  return (
-    <nav className="flex flex-wrap gap-1 border-b border-border mb-3" aria-label={label}>
-      {tabs.map((t) => (
-        <button
-          key={t.key}
-          onClick={() => onChange(t.key)}
-          aria-pressed={value === t.key}
-          className={`px-3 py-2 text-sm -mb-px border-b-2 ${
-            value === t.key ? "border-fg text-fg font-medium" : "border-transparent text-muted hover:text-fg"
-          }`}
-        >
-          {t.label}
-        </button>
-      ))}
-    </nav>
-  );
-}

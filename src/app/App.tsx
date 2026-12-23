@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { daysOffText } from "../core/format";
 import { COMMUNITY, groupLabel } from "../core/groups";
 import type { DeskConfig } from "../core/config";
 import { subjectOn } from "../core/subjects";
@@ -205,6 +206,7 @@ export function App() {
 
   const ViewComponent = VIEWS[shownView];
   const configUrl = site.host ? `https://github.com/${site.host}/edit/main/desk.config.json` : null;
+  const daysOff = daysOffText(config.calendar);
   const stale = now - Date.parse(site.generatedAt) > STALE_MS;
   const reloadError = loadError ?? data.boardError;
 
@@ -256,8 +258,8 @@ export function App() {
 
           <footer className="mt-10 pt-4 border-t border-border text-xs text-muted flex flex-wrap gap-x-4 gap-y-1">
             <span>
-              Times are in business days ({config.calendar.timezone}). Groups come from the member lists in the config. We
-              measure how the project responds, not individuals.
+              Times are in business days ({config.calendar.timezone}){daysOff && `, leaving out ${daysOff}`}.
+              {config.groups.length > 0 && " Groups come from the member lists in the config."}
             </span>
             {configUrl && (
               <a href={configUrl} target="_blank" rel="noreferrer" className="underline hover:text-fg">

@@ -4,7 +4,7 @@ import { COMMUNITY, groupLabel } from "../core/groups";
 import type { Person } from "./listPeople";
 import type { DerivedPr } from "../subjects/pulls/derive";
 import type { HistoryFile } from "../subjects/pulls/files";
-import { mergedByAuthor, type MonthPr } from "../subjects/pulls/insights";
+import { mergedByAuthor, type MergedPr } from "../subjects/pulls/insights";
 import { StagePill } from "../subjects/pulls/views/parts";
 import type { IssueItem } from "../subjects/issues/derive";
 import type { DiscussionItem } from "../subjects/discussions/derive";
@@ -260,7 +260,7 @@ export function PersonDrawer({
   issues: IssueItem[] | null;
   discussions: DiscussionItem[] | null;
   onOpenPr: (id: string) => void;
-  onOpenMerged: (pr: MonthPr) => void;
+  onOpenMerged: (pr: MergedPr) => void;
   onOpenIssue: (id: string) => void;
   onOpenDiscussion: (id: string) => void;
   onClose: () => void;

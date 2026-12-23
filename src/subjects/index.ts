@@ -1,4 +1,4 @@
-// The subjects the desk tracks. The header, Trends and the data loader go
+// The subjects the desk tracks. The header, Insights and the data loader go
 // through this list instead of naming each subject; a subject's own code
 // lives in its folder (derive, insights, sync, files, views).
 //
@@ -14,14 +14,14 @@ export type Subject = {
   key: SubjectKey;
   view: SubjectView;
   label: string; // header tab
-  trendsLabel: string; // Trends subject tab
+  insightsLabel: string; // Insights subject button
   enabled: (config: DeskConfig) => boolean;
 };
 
 export const SUBJECTS: Subject[] = [
-  { key: "prs", view: "queue", label: "PRs", trendsLabel: "Pull requests", enabled: (c) => subjectOn(c, "pulls") },
-  { key: "issues", view: "issues", label: "Issues", trendsLabel: "Issues", enabled: (c) => subjectOn(c, "issues") },
-  { key: "discussions", view: "discussions", label: "Discussions", trendsLabel: "Discussions", enabled: (c) => subjectOn(c, "discussions") },
+  { key: "prs", view: "queue", label: "PRs", insightsLabel: "Pull requests", enabled: (c) => subjectOn(c, "pulls") },
+  { key: "issues", view: "issues", label: "Issues", insightsLabel: "Issues", enabled: (c) => subjectOn(c, "issues") },
+  { key: "discussions", view: "discussions", label: "Discussions", insightsLabel: "Discussions", enabled: (c) => subjectOn(c, "discussions") },
 ];
 
 export function enabledSubjects(config: DeskConfig): Subject[] {

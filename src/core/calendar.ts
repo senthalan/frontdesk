@@ -84,22 +84,13 @@ export function monthKey(sec: number, timeZone: string): string {
   return f.format(new Date(sec * 1000)).slice(0, 7);
 }
 
-// Every month from the first to the last key, so charts have no gaps.
-export function monthRange(keys: Iterable<string>): string[] {
-  const sorted = [...new Set(keys)].sort();
-  if (!sorted.length) return [];
-  const out: string[] = [];
-  let [y, m] = sorted[0].split("-").map(Number);
-  const last = sorted[sorted.length - 1];
-  for (let guard = 0; guard < 600; guard++) {
-    const k = `${y}-${String(m).padStart(2, "0")}`;
-    out.push(k);
-    if (k >= last) break;
-    if (++m > 12) {
-      m = 1;
-      y++;
-    }
-  }
-  return out;
+// When a calendar month ends: the first instant whose month is later. Found by
+// stepping back from a safe upper bound, so time zones need no special case.
+// Quarter hours, because some zones are off by 30 or 45 minutes.
+export function monthEnd(month: string, timeZone: string): number {
+  const [y, m] = month.split("-").map(Number);
+  const STEP = 15 * 60_000;
+  let t = Date.UTC(y, m, 1) + DAY_MS;
+  while (monthKey((t - STEP) / 1000, timeZone) > month) t -= STEP;
+  return t;
 }
-

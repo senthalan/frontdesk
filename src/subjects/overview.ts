@@ -1,17 +1,18 @@
 // Builds overview.json (see overview-file.ts) from the synced data. Runs in
 // the sync; pure, so the tests can run it too.
 
-import { monthKey } from "../core/calendar";
+import { monthEnd, monthKey } from "../core/calendar";
 import type { DeskConfig } from "../core/config";
 import { groupKeys } from "../core/groups";
 import { OVERVIEW_MONTHS, OVERVIEW_PERIODS, OVERVIEW_VERSION, PERIOD_DAYS, type OverviewFile, type OverviewScope } from "./overview-file";
 import { subjectOn } from "../core/subjects";
-import { computeTrends } from "./pulls/insights";
+import { mergedPrs, prStats } from "./pulls/insights";
 import type { HistoryFile } from "./pulls/files";
 import { deriveIssues, type IssueItem } from "./issues/derive";
 import { sortReason, type SortReason } from "./issues/sorting";
 import type { IssueBoard, IssueHistoryFile } from "./issues/files";
 import { deriveDiscussions } from "./discussions/derive";
+import { needsFollowUp } from "./discussions/followup";
 import type { DiscussionBoard } from "./discussions/files";
 
 function lastMonths(nowMs: number, timeZone: string, n: number): string[] {
@@ -26,18 +27,6 @@ function lastMonths(nowMs: number, timeZone: string, n: number): string[] {
   }
   return out;
 }
-
-// When a calendar month ends: the first instant whose month is later. Found by
-// stepping back from a safe upper bound, so time zones need no special case.
-function monthEnd(month: string, timeZone: string): number {
-  const [y, m] = month.split("-").map(Number);
-  const HOUR = 3_600_000;
-  let t = Date.UTC(y, m, 1) + 24 * HOUR;
-  while (monthKey((t - HOUR) / 1000, timeZone) > month) t -= HOUR;
-  return t;
-}
-
-const FOLLOW_UP = new Set(["no_replies", "unanswered", "no_issue"]);
 
 export function buildOverview(
   config: DeskConfig,
@@ -68,11 +57,12 @@ export function buildOverview(
   for (const repo of repos) {
     scopes[repo] = {};
     const { history, issueBoard } = data;
-    const trends = subjectOn(config, "pulls") && history ? periods.map((p) => computeTrends(history, config, p.to, "90d", repo || null)) : null;
+    const merged = subjectOn(config, "pulls") && history ? mergedPrs(history, config, repo || null) : null;
     for (const group of groups) {
       const scope: OverviewScope = {};
-      if (trends) {
-        const stats = trends.map((t) => t.byGroup[group]);
+      if (merged) {
+        const mine = merged.filter(inScope(repo, group));
+        const stats = periods.map((p) => prStats(mine.filter((x) => x.mergedAt * 1000 >= p.from && x.mergedAt * 1000 <= p.to), config));
         scope.pulls = { recent: stats[stats.length - 1], before: stats[stats.length - 2], onTime: stats.map((s) => s.withinTarget) };
       }
       if (config.issues && issueBoard) {
@@ -94,7 +84,7 @@ export function buildOverview(
       }
       if (config.discussions && data.discussionBoard) {
         const open = discussions.filter(inScope(repo, group)).filter((d) => d.open);
-        scope.discussions = { open: open.length, followUp: open.filter((d) => FOLLOW_UP.has(d.outcome.key)).length };
+        scope.discussions = { open: open.length, followUp: open.filter((d) => needsFollowUp(d)).length };
       }
       scopes[repo][group] = scope;
     }

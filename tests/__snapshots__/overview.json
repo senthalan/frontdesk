@@ -41,7 +41,6 @@
       "merged": 240,
       "responded": 195,
       "medianFirstResponseH": 18.512,
-      "p90FirstResponseH": 192.39,
       "medianTimeToMergeH": 59.035,
       "withinTarget": 0.604
      },
@@ -49,7 +48,6 @@
       "merged": 0,
       "responded": 0,
       "medianFirstResponseH": null,
-      "p90FirstResponseH": null,
       "medianTimeToMergeH": null,
       "withinTarget": null
      },
@@ -81,7 +79,7 @@
       97,
       107,
       149,
-      126,
+      125,
       75
      ]
     },
@@ -96,7 +94,6 @@
       "merged": 11,
       "responded": 10,
       "medianFirstResponseH": 81.287,
-      "p90FirstResponseH": 2322.261,
       "medianTimeToMergeH": 84.259,
       "withinTarget": 0.455
      },
@@ -104,7 +101,6 @@
       "merged": 0,
       "responded": 0,
       "medianFirstResponseH": null,
-      "p90FirstResponseH": null,
       "medianTimeToMergeH": null,
       "withinTarget": null
      },
@@ -151,7 +147,6 @@
       "merged": 210,
       "responded": 171,
       "medianFirstResponseH": 15.268,
-      "p90FirstResponseH": 192.39,
       "medianTimeToMergeH": 52.867,
       "withinTarget": 0.619
      },
@@ -159,7 +154,6 @@
       "merged": 0,
       "responded": 0,
       "medianFirstResponseH": null,
-      "p90FirstResponseH": null,
       "medianTimeToMergeH": null,
       "withinTarget": null
      },
@@ -191,7 +185,7 @@
       88,
       98,
       139,
-      120,
+      119,
       70
      ]
     },
@@ -206,7 +200,6 @@
       "merged": 19,
       "responded": 14,
       "medianFirstResponseH": 37.739,
-      "p90FirstResponseH": 133.842,
       "medianTimeToMergeH": 75.029,
       "withinTarget": 0.526
      },
@@ -214,7 +207,6 @@
       "merged": 0,
       "responded": 0,
       "medianFirstResponseH": null,
-      "p90FirstResponseH": null,
       "medianTimeToMergeH": null,
       "withinTarget": null
      },

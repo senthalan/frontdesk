@@ -1,121 +1,140 @@
-// Discussion statistics for Trends, from the derived items
-// (deriveDiscussions). Everything counts by the month a discussion was posted.
+// Discussion figures for Insights, from the derived items
+// (deriveDiscussions). Everything counts in the week or month a discussion
+// was posted.
 
-import { businessDaysBetween, monthKey, monthRange } from "../../core/calendar";
+import { businessDaysBetween } from "../../core/calendar";
 import type { DeskConfig } from "../../core/config";
-import { groupKeys } from "../../core/groups";
-import { add, bucketMedians, medianOrNull, periodStartSec, sec, type Period } from "../../core/stats";
+import { daysText, num, pctText, plural, shortDays } from "../../core/format";
+import { FEW, cell, chartMax, figure, inColumn, periodText, unitOf, type Insight, type InsightInput } from "../../core/insight";
+import { within, type Span } from "../../core/periods";
+import { median } from "../../core/stats";
 import type { DiscussionItem } from "./derive";
 
-export type DiscussionTrendStats = {
+export type DiscussionStats = {
   posted: number;
-  withReply: number;
-  medianFirstReplyDays: number | null;
-  qa: number;
-  qaAnswered: number;
-  medianAnswerDays: number | null;
+  replied: number;
+  medianReplyDays: number | null;
+  questions: number;
+  answered: number;
   ideas: number;
-  ideasLinked: number;
-  // Ideas whose linked issue was closed as done.
-  ideasDone: number;
+  linked: number;
 };
 
-export type DiscussionTrendMonth = {
-  month: string;
-  posted: Record<string, number>;
-  firstReply: { median: Record<string, number | null>; n: Record<string, number> };
-};
-
-export type DiscussionTrends = { byGroup: Record<string, DiscussionTrendStats>; months: DiscussionTrendMonth[] };
-
-// Everything counts by the month a discussion was posted.
-export function computeDiscussionTrends(
-  items: DiscussionItem[],
-  config: DeskConfig,
-  now: number,
-  period: Period,
-  category: string | "all",
-): DiscussionTrends {
-  const from = periodStartSec(now, period);
-  const tz = config.calendar.timezone;
-  const bd = (a: string, b: string) => businessDaysBetween(Date.parse(a), Date.parse(b), config.calendar);
-  type Acc = { posted: number; replied: number; first: number[]; qa: number; answered: number; answer: number[]; ideas: number; linked: number; done: number };
-  const acc: Record<string, Acc> = {};
-  const get = (k: string) => (acc[k] ??= { posted: 0, replied: 0, first: [], qa: 0, answered: 0, answer: [], ideas: 0, linked: 0, done: 0 });
-  for (const k of ["all", ...groupKeys(config)]) get(k);
-  const months = new Map<string, { posted: Record<string, number>; first: Record<string, number[]> }>();
-
-  for (const d of items) {
-    if (category !== "all" && d.category !== category) continue;
-    const created = sec(d.createdAt);
-    if (created < from) continue;
-    const k = monthKey(created, tz);
-    let m = months.get(k);
-    if (!m) months.set(k, (m = { posted: {}, first: {} }));
-    const first = d.firstReplyAt ? bd(d.createdAt, d.firstReplyAt) : null;
-    for (const g of ["all", d.group]) {
-      const a = get(g);
-      a.posted++;
-      add(m.posted, g);
-      if (first != null) {
-        a.replied++;
-        a.first.push(first);
-        (m.first[g] ??= []).push(first);
-      }
-      if (d.mode === "answer") {
-        a.qa++;
-        if (d.answerDays != null) {
-          a.answered++;
-          a.answer.push(d.answerDays);
-        }
-      }
-      if (d.mode === "idea") {
-        a.ideas++;
-        if (d.outcome.key === "linked") {
-          a.linked++;
-          if (d.linked.some((i) => i.outcome.key === "closed_done")) a.done++;
-        }
-      }
-    }
-  }
-
-  const byGroup: Record<string, DiscussionTrendStats> = {};
-  for (const [k, a] of Object.entries(acc)) {
-    byGroup[k] = {
-      posted: a.posted,
-      withReply: a.replied,
-      medianFirstReplyDays: medianOrNull(a.first),
-      qa: a.qa,
-      qaAnswered: a.answered,
-      medianAnswerDays: medianOrNull(a.answer),
-      ideas: a.ideas,
-      ideasLinked: a.linked,
-      ideasDone: a.done,
-    };
-  }
+export function discussionStats(items: DiscussionItem[], span: Span, config: DeskConfig): DiscussionStats {
+  const test = within(span);
+  const posted = items.filter((d) => test(Date.parse(d.createdAt)));
+  const replied = posted.filter((d) => d.firstReplyAt);
+  const questions = posted.filter((d) => d.mode === "answer");
+  const ideas = posted.filter((d) => d.mode === "idea");
   return {
-    byGroup,
-    months: monthRange(months.keys()).map((k) => {
-      const m = months.get(k) ?? { posted: {}, first: {} };
-      return { month: k, posted: m.posted, firstReply: bucketMedians(m.first) };
-    }),
+    posted: posted.length,
+    replied: replied.length,
+    medianReplyDays: median(replied.map((d) => businessDaysBetween(Date.parse(d.createdAt), Date.parse(d.firstReplyAt!), config.calendar))),
+    questions: questions.length,
+    answered: questions.filter((d) => d.answeredAt).length,
+    ideas: ideas.length,
+    linked: ideas.filter((d) => d.outcome.key === "linked").length,
   };
 }
 
-export function discussionsInMonth(
-  items: DiscussionItem[],
-  config: DeskConfig,
-  month: string,
-  group: string,
-  category: string | "all",
-): DiscussionItem[] {
-  const tz = config.calendar.timezone;
-  return items
-    .filter(
-      (d) =>
-        (category === "all" || d.category === category) &&
-        (group === "all" || d.group === group) &&
-        monthKey(sec(d.createdAt), tz) === month,
-    )
-    .sort((a, b) => sec(b.createdAt) - sec(a.createdAt));
+const share = (s: DiscussionStats | null) => (s && s.posted ? s.replied / s.posted : null);
+const of = (n: number, total: number) => (total ? `${num(n)} of ${num(total)}` : "–");
+
+function headline(now: DiscussionStats, prev: DiscussionStats | null): string {
+  if (!now.posted) return "No discussions were posted in this period";
+  if (now.posted < FEW) return `Only ${plural(now.posted, "discussion")} ${now.posted === 1 ? "was" : "were"} posted in this period`;
+  const text = pctText(share(now));
+  const before = prev && prev.posted >= FEW ? pctText(share(prev)) : null;
+  const change = before == null ? "" : before === text ? ", the same as before" : `, ${share(now)! < share(prev)! ? "down" : "up"} from ${before}`;
+  return `${text} of new discussions got a reply${change}`;
+}
+
+export function discussionInsight(all: DiscussionItem[], { config, view, group, column }: InsightInput): Insight {
+  const inGroup = (g: string) => (g === "all" ? all : all.filter((d) => d.group === g));
+  const both = (g: string) => {
+    const xs = inGroup(g);
+    return { now: discussionStats(xs, view.now, config), prev: view.prev && discussionStats(xs, view.prev, config) };
+  };
+  const mine = inGroup(group);
+  const { now, prev } = both(group);
+  const unit = unitOf(view);
+  const cols = view.columns.map((c) => discussionStats(mine, c, config));
+  const cats = Object.entries(config.discussions!.categories);
+  const byCategory = cats
+    .map(([c]) => ({ label: c, s: discussionStats(mine.filter((d) => d.category === c), view.now, config) }))
+    .filter((c) => c.s.posted);
+  const widest = Math.max(1, ...byCategory.map((c) => c.s.posted));
+  const hasIdeas = cats.some(([, m]) => m === "idea");
+  const ratio = (label: string, n: number, total: number, pn?: number, ptotal?: number) => ({
+    label,
+    value: of(n, total),
+    note: ptotal ? `was ${of(pn!, ptotal)}` : "",
+    tone: "flat" as const,
+  });
+  const inCol = within(view.columns[column]);
+  const at = cols[column];
+
+  return {
+    headline: headline(now, prev),
+    figures: [
+      figure("Got a reply", share(now), share(prev), (x) => pctText(x), "up"),
+      figure("Typical first reply", now.medianReplyDays, prev?.medianReplyDays, daysText, "down"),
+      figure("Posted", now.posted, prev?.posted, num, "flat"),
+      ...(hasIdeas ? [ratio("Ideas linked to an issue", now.linked, now.ideas, prev?.linked, prev?.ideas)] : []),
+      ...(now.questions ? [ratio("Questions answered", now.answered, now.questions, prev?.answered, prev?.questions)] : []),
+    ],
+    charts: [
+      {
+        title: "Posted and replied to",
+        line: `Discussions each ${unit}. The first bar is posted, the green one got a reply.`,
+        max: Math.max(1, ...cols.map((c) => c.posted)),
+        columns: cols.map((c) => ({ values: [c.posted, c.replied], text: c.posted ? num(c.posted) : "", alt: `${num(c.posted)} posted, ${num(c.replied)} got a reply`, few: false })),
+      },
+      {
+        title: "Typical first reply",
+        line: "Median business days, for those that got a reply",
+        max: chartMax(cols.map((c) => c.medianReplyDays)),
+        columns: cols.map((c) => ({
+          values: [c.medianReplyDays],
+          text: c.medianReplyDays == null ? "" : shortDays(c.medianReplyDays),
+          alt: c.medianReplyDays == null ? "no replies" : `${daysText(c.medianReplyDays)}, from ${plural(c.replied, "discussion")}`,
+          few: c.replied < FEW,
+        })),
+      },
+    ],
+    split: {
+      title: "By category",
+      line: `Blue is posted, green got a reply, ${periodText(view)}`,
+      rows: byCategory.map((c) => ({
+        label: c.label,
+        bars: [
+          { share: c.s.posted / widest, text: `${num(c.s.posted)} posted`, kind: "main" as const },
+          { share: c.s.replied / widest, text: `${num(c.s.replied)} replied`, kind: "second" as const },
+        ],
+      })),
+    },
+    list: {
+      title: view.weekly ? `Still no reply, posted ${view.columns[column].name}` : inColumn("Still no reply, posted", view, column),
+      line: `${num(at.posted)} posted, ${num(at.replied)} got a reply.`,
+      empty: at.posted ? "Every one got a reply." : `Nothing was posted this ${unit}.`,
+      items: mine
+        .filter((d) => !d.firstReplyAt && inCol(Date.parse(d.createdAt)))
+        .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))
+        .map((d) => ({ kind: "discussion" as const, id: d.id, number: d.number, title: d.title, author: d.author, note: d.open ? d.category : `${d.category}, closed` })),
+    },
+    table: {
+      head: ["Got a reply", "Typical first reply", "Posted", ...(hasIdeas ? ["Ideas linked"] : [])],
+      row: (g) => {
+        const s = both(g);
+        return [
+          cell(share(s.now), share(s.prev), (x) => pctText(x)),
+          cell(s.now.medianReplyDays, s.prev?.medianReplyDays, daysText),
+          cell(s.now.posted, s.prev?.posted, num),
+          ...(hasIdeas ? [{ value: of(s.now.linked, s.now.ideas), was: s.prev?.ideas ? `was ${of(s.prev.linked, s.prev.ideas)}` : "" }] : []),
+        ];
+      },
+    },
+    few: `In the first reply chart, faded ${unit}s have fewer than ${FEW} replies.`,
+    foot: `Everything counts in the ${unit} it was posted, in business days. A reply is from anyone but the author and bots.`,
+  };
 }

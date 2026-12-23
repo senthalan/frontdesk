@@ -1,18 +1,18 @@
 import { useEffect, useMemo, type ReactNode } from "react";
+import { durationText, pct } from "../core/format";
 import { groupKeys } from "../core/groups";
+import { MONTHS } from "../core/periods";
 import { subjectOn } from "../core/subjects";
 import { targetsOf, type DerivedPr } from "../subjects/pulls/derive";
 import { checksFailing, inFilter, isUnassigned } from "../subjects/pulls/queue";
 import type { OverviewScope } from "../subjects/overview-file";
 import { Bars } from "../ui/Bars";
 import { EmptyList, PageTitle } from "../ui/FilterBar";
-import { durationText } from "../ui/Parts";
 import { ALL, inGroup, inRepo, useDesk, type View } from "./desk";
 import { RepoBar } from "./GroupBar";
 import { ViewLink } from "./links";
-import { FEW, onTimeChange, pct, verdict } from "./verdict";
+import { FEW, onTimeChange, verdict } from "./verdict";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const GOOD = "text-ok-fg";
 const BAD = "text-danger-fg";
 const FLAT = "text-muted";
@@ -137,7 +137,7 @@ export default function Overview() {
       what: scope.discussions?.followUp === 1 ? "discussion needs a follow-up" : "discussions need a follow-up",
       why: `No reply, no accepted answer or no linked issue, out of ${scope.discussions?.open ?? 0} open.`,
       view: "discussions",
-      params: {},
+      params: { filter: "followup" },
     },
   ];
   const asks = all.filter((a) => a.n > 0);
